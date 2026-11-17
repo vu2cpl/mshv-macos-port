@@ -15,6 +15,9 @@
 #include "main_ms.h"
 #include "config.h"
 #include "mshv_userbands.h"
+#if defined _MACOS_
+#include "mshv_mac_appearance.h"// keep LAST: the Objective-C runtime headers define YES, NO, nil
+#endif
 //#include <unistd.h> //usleep
 
 //#define TXT_CODEC_LIN "UTF-8"
@@ -68,6 +71,11 @@ int main(int argc, char ** argv)
     QTextCodec::setCodecForTr(QTextCodec::codecForName(TXT_CODEC_LIN));*/
 
     _ReadSSAndSet_();
+#if defined _MACOS_
+    // The normal (light) MSHV style on a Mac in Dark appearance was partly unreadable.
+    // Before the first widget: see mshv_mac_appearance.h.
+    if (_NormalStyle_()) mshv_mac_use_light_appearance();
+#endif
     QString inst0 = "";
     if (argc>1)//multi-instance
     {

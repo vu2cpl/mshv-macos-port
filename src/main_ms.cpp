@@ -70,6 +70,12 @@ static void MshvAddControlKeyTwins(QMenuBar *mb)
 QTranslator _translator_;
 static int lid = 0;
 static int styid = 0;
+#if defined _MACOS_
+bool _NormalStyle_()
+{
+    return styid!=1;// the same test as dsty in Main_Ms::Main_Ms()
+}
+#endif
 void _ReadSSAndSet_()
 {
     QString app_p = mshv_app_data_path();

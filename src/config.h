@@ -39,7 +39,7 @@
 // release list` + `git ls-remote --tags origin` before picking the next
 // number.
 #define MSHV_MAC_REV 14
-#define MSHV_MAC_RC 1
+#define MSHV_MAC_RC 2
 #if MSHV_MAC_RC > 0
 #define MSHV_RC_SUFFIX " rc" TOSTR0(MSHV_MAC_RC)
 #else

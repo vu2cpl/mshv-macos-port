@@ -45,6 +45,9 @@ typedef void (WINAPI *PGNSI)(LPSYSTEM_INFO);
 #include "HvMsProc/hvmsproc.h"
 #include "HvDecodeList/hvfilterdialog.h"
 void _ReadSSAndSet_();
+#if defined _MACOS_
+bool _NormalStyle_();// macOS: true unless MSHV Dark Style is selected (def_style in ms_start), see mshv_mac_appearance.h
+#endif
 
 #include "config_str_sk.h" 
 class Main_Ms : public QWidget

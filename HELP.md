@@ -342,6 +342,17 @@ Capture the crash report from **Console.app → Crash Reports**
 - Your Mac's chip (Apple Silicon vs Intel) and which release you
   downloaded (mac10 is the last one that runs on Intel)
 
+### The window is light although my Mac is in Dark mode
+
+MSHV has two looks of its own and does not follow the macOS appearance.
+The normal style is light. For a dark window choose
+**Palette ▸ MSHV Dark Style** and restart MSHV.
+
+Up to mac13 the normal style on a Dark-mode Mac was partly unreadable
+(decode text you could not see, empty Speed / Start / BW boxes). That is
+fixed in the release after mac13; until you have it, use
+*MSHV Dark Style*.
+
 ### CPU widget shows wrong / weird values
 
 Per-CPU usage uses `host_processor_info(PROCESSOR_CPU_LOAD_INFO)`

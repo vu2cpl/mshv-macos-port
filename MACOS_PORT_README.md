@@ -87,10 +87,11 @@ open --stderr /tmp/mshv.stderr bin/MSHV.app
 | `v2.76.7-mac13` | **The update check in the row above, released** — *Check for Updates...* and *Check for Updates Automatically* in the MSHV application menu; the first release that can tell you about the next one. Window title `MSHV macOS 2.76.7 mac13`. Apple Silicon only — Intel Macs stay on mac10. |
 | *(2026-10-14, next release)* | **A new install starts with *Use Selected Constant TX Audio Frequency* OFF.** The settings seed came from LZ2HV's rc013 package with this Interface Control option ticked (`static_tx_parms=1#1500`), so on a fresh install with CAT the radio's dial moved on every FT8 / FT4 / FT2 / Q65 transmission: MSHV sends the tone at 1500 Hz and moves the dial by the difference. The signal still landed on the TX marker, but an operator sees the dial jump (reported as 28.074.0 on RX, 28.074.9 on TX with the marker high in the passband). LZ2HV's own seed ships it off (2.76.7: `0#1500`); ours now matches. Only a fresh install is affected; an existing `ms_settings` keeps its own choice, and the box is under *Options → Interface Control*. The same seed hid the decode lists' **Time column in FT8 and FT4** (`def_show_lcols`); it is shown again, as in LZ2HV's seed (*Options → Decode Lists Options → Show/Hide Time Column FT*, saved per mode). |
 | *(2026-10-19, next release)* | **A build given out between releases says which candidate it is.** The window title of a test build now names the release it leads up to and its candidate number — e.g. `MSHV macOS 2.76.7 mac14 rc1` — and the release itself is plain `mac14`. Before, every build after mac13 still called itself mac13. *Check for Updates* counts a candidate as older than its release, so someone running mac14 rc1 is told when mac14 is out, and is not offered mac13. |
+| *(2026-11-17, next release)* | **MSHV's normal style is readable on a Mac in Dark mode.** MSHV has two looks: the normal (light) style and *Palette ▸ MSHV Dark Style*. In the normal style on a Mac whose system appearance is Dark, the decode-list text could not be read, the Speed / Start / BW boxes looked empty and several labels were dark on dark: the style drew its light backgrounds under the system's dark-mode text colours. A new install starts in the normal style, so a Dark-mode Mac showed this at first launch. MSHV now takes the light appearance for itself whenever the normal style is selected (title bar, menus and file dialogs included); the system setting is not changed. *MSHV Dark Style* is unchanged and looks the same in both system appearances. For a dark window, tick *Palette ▸ MSHV Dark Style* and restart MSHV. |
 
 Plus a number of small fixes during the same sessions: the
 band-switcher list (just edit `def_band_bt_sw` in `ms_settings`),
-Helvetica Neue + Menlo font defaults, dark theme by default, etc.
+Helvetica Neue + Menlo font defaults, etc.
 
 ## Updating from a new LZ2HV release
 
@@ -191,7 +192,8 @@ Run a full RX cycle, hit TUNE, check:
 - RUMlog (or whichever logger) gets QSO logs and DXSpots
 - TX audio is clean (no flutter)
 - `Options ▸ Macros` saves the callsign
-- Dark theme, Menlo decode columns
+- The window is readable in the style in use (normal style: light, also on a
+  Mac in Dark mode; *MSHV Dark Style*: dark), Menlo decode columns
 
 If all of that works, you're done.
 
@@ -212,6 +214,8 @@ git push origin main   # bring along any new commits on upstream main too
   `Contents/Resources/`
 - `src/mac_complex_shim.h` — C99 complex.h surface for libc++
 - `src/mshv_thread_helper.h` — 8 MB pthread stacks
+- `src/mshv_mac_appearance.h` — the light macOS appearance for the app while MSHV's normal style is
+  selected (the normal style was partly unreadable on a Mac in Dark appearance); called once from `main()`
 - `src/mshv_update_check.{h,cpp}` — the update check against this port's
   GitHub releases (Check for Updates... in the application menu; state in
   `settings/ms_update.ini`)
