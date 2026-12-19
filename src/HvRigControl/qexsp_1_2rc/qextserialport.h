@@ -203,7 +203,9 @@ public:
 
     ulong lastError() const;
     ulong lineStatus();
-    QString errorString();
+#if !defined(Q_OS_WIN)    
+    QString errorString();//2.76.8 stop
+#endif    
 
 public Q_SLOTS:
     void setPortName(const QString &name);

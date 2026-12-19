@@ -322,7 +322,7 @@ QString GenSFox::foxgen2(int nslots,QStringList SlMsgs)
     	//mygrid = "";
         msg = SlMsgs.at(i);
         QStringList l = msg.split(' ');
-        if (msg.midRef(0,3) == "CQ ")
+        if (msg.mid(0,3) == "CQ ")
         {
             ntype = 1;
             mycall=l.at(1);
@@ -331,14 +331,14 @@ QString GenSFox::foxgen2(int nslots,QStringList SlMsgs)
         else if (msg.indexOf(";") > -1)
         {
             ntype = 4;
-            mycall=l.at(3).mid(1,l.at(3).count()-2);
+            mycall=l.at(3).mid(1,l.at(3).size()-2);
         }
-        else if (msg.indexOf(" RR73") >-1 && l.count()==3)
+        else if (msg.indexOf(" RR73") >-1 && l.size()==3)
         {
             ntype = 2;
             mycall=l.at(1);
         }
-        else if (l.count()==3 && l.at(2).count()==3)
+        else if (l.size()==3 && l.at(2).size()==3)
         {
             QString s = l.at(2);
             if (s.at(0)=='-' || s.at(0)=='+')
@@ -435,7 +435,7 @@ QString GenSFox::sfox_unpack(unsigned char *x,bool notp)
         for (int i = 0; i < 71; ++i) c77[i]=msgbits[i+231];
         TPackUnpackMsg77.unpacktext77(c77,freeTextMsg1);//call unpacktext77(msgbits(232:302),freeTextMsg(14:26))
         freeTextMsg.append(freeTextMsg1);
-        for (int i = freeTextMsg.count()-1; i >= 0; --i)
+        for (int i = freeTextMsg.size()-1; i >= 0; --i)
         {//do i=26,1,-1
             if (freeTextMsg.at(i)!='.') break;
             freeTextMsg[i]=' ';
@@ -478,7 +478,7 @@ QString GenSFox::sfox_unpack(unsigned char *x,bool notp)
         for (int i = 0; i < 71; ++i) c77[i]=msgbits[i+144];
         TPackUnpackMsg77.unpacktext77(c77,freeTextMsg1);//call unpacktext77(msgbits(145:215),freeTextMsg(14:26))
         freeTextMsg.append(freeTextMsg1);
-        for (int i = freeTextMsg.count()-1; i >= 0; --i)
+        for (int i = freeTextMsg.size()-1; i >= 0; --i)
         {//do i=26,1,-1
             if (freeTextMsg.at(i)!='.') break;
             freeTextMsg[i]=' ';
@@ -518,7 +518,7 @@ QString GenSFox::sfox_unpack(unsigned char *x,bool notp)
     	TPackUnpackMsg77.save_hash_call(cha,n10,n12,n22);*/        
         if (n28==0 || n28==NQU1RKS) continue;
         msg[i]=(c13+" "+foxcall);//msg(i)=trim(c13)//' '//trim(foxcall)
-        if (msg[i].midRef(0,3)=="CQ ") ncq++;
+        if (msg[i].mid(0,3)=="CQ ") ncq++;
         else
         {
             if (i3==2) msg[i]=msg[i]+" "+crpt[i];//then msg(i)=trim(msg(i))//' '//crpt(i)
@@ -528,7 +528,7 @@ QString GenSFox::sfox_unpack(unsigned char *x,bool notp)
                 if (i>4 ) msg[i]=msg[i]+" "+crpt[i-5];//msg(i)=trim(msg(i))//' '//crpt(i-5)
             }
         }
-        if (ncq<=1 || msg[i].midRef(0,3)!="CQ ")//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
+        if (ncq<=1 || msg[i].mid(0,3)!="CQ ")//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
         {
             msg0.append(msg[i]+"#");//write(*,1100) nutc,nsnr,dt0,nint(f0),trim(msg(i))
         }
@@ -553,7 +553,7 @@ c100:
    		} 
         msg0.append("$VERIFY$ "+foxcall+" "+QString("%1").arg(key,6,10,QChar('0'))+"#");//write(ssignature,'(I6.6)') notp
     } //qDebug()<<notp;
-    if (msg0.endsWith('#')) msg0 = msg0.mid(0,msg0.count()-1);
+    if (msg0.endsWith('#')) msg0 = msg0.mid(0,msg0.size()-1);
     return msg0;
 }
 void GenSFox::sfox_pack(QString line,QString ckey,bool bMoreCQs,bool bSendMsg,QString freeTextMsg,unsigned char *xin)
@@ -581,7 +581,7 @@ void GenSFox::sfox_pack(QString line,QString ckey,bool bMoreCQs,bool bSendMsg,QS
     int i1=0;//1;
     int j=0;
     int j2=0;
-    int lcou = line.count();
+    int lcou = line.size();
     if (lcou>120) lcou = 120;
     line.append("      ");
     for (j= 0; j < 16; ++j)
@@ -613,7 +613,7 @@ void GenSFox::sfox_pack(QString line,QString ckey,bool bMoreCQs,bool bSendMsg,QS
     SetArrayBits(notp,20,msgbits,co_t0);//write(msgbits(307:326),'(b20.20)') notp  !Insert the digital signature
 
     QString c11;
-    if (w[0].midRef(0,3)=="CQ ")// if(w(1)(1:3).eq.'CQ ') then
+    if (w[0].mid(0,3)=="CQ ")// if(w(1)(1:3).eq.'CQ ') then
     {
         i3=3;
         //QString c11=w[1].trimmed();//w(2)(1:11)  c11 = call_1.mid(0,11).rightJustified(11,' ');
@@ -691,7 +691,7 @@ void GenSFox::sfox_pack(QString line,QString ckey,bool bMoreCQs,bool bSendMsg,QS
             co_t0 = j;
             SetArrayBits(n28,28,msgbits,co_t0);//write(msgbits(j:j+27),1002) n28       !Insert this call
             QString rpt0 = w[i1].trimmed();
-            int n = rpt0.midRef(0,rpt0.count()).toInt();//read(w(i1),*) n              !Valid reports are -18 to +12, plus RR73
+            int n = rpt0.mid(0,rpt0.size()).toInt();//read(w(i1),*) n              !Valid reports are -18 to +12, plus RR73
             if (n<-18) n=-18;//if(n.lt.-18) n=-18           !... Even numbers only ...
             if (n>12) n=12;
             co_t0 = j2;
@@ -711,11 +711,11 @@ c800:
     {
         //qDebug()<<"1"<<freeTextMsg;
         i1=25;//26
-        for (int i= 0; i < freeTextMsg.count(); ++i)
+        for (int i= 0; i < freeTextMsg.size(); ++i)
         {//dodo i=1,26
             if (freeTextMsg.at(i)!=' ') i1=i;
         }
-        for (int i= i1+1; i < freeTextMsg.count(); ++i) freeTextMsg[i]='.';//freeTextMsg(i:i)='.'
+        for (int i= i1+1; i < freeTextMsg.size(); ++i) freeTextMsg[i]='.';//freeTextMsg(i:i)='.'
         //do i=i1+1,26
         //qDebug()<<"1"<<i1<<freeTextMsg;
         if (i3==3)
@@ -865,9 +865,9 @@ int GenSFox::gensfox(QString str_mam,int *t_iwave,double samp_rate,double f_tx,Q
     l0 = s0.split("#");
     if (str_mam.contains("#")) SlMsgs = str_mam.split("#");
     else SlMsgs << str_mam;
-    nslots = SlMsgs.count();
+    nslots = SlMsgs.size();
 
-    //qDebug()<<"TX="<<SlMsgs<<"OPT="<<l0<<l0.count();
+    //qDebug()<<"TX="<<SlMsgs<<"OPT="<<l0<<l0.size();
     QString freeTextMsg=l0.at(0);//"123456789 123456789 123456789";//26 char
     bool bSendMsg=false;//bSendMsg=cmsg(nslots)(39:39).eq.'1'
     if (l0.at(1)=="1") bSendMsg=true;

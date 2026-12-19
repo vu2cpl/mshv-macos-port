@@ -17,6 +17,7 @@ db0hst-6,dxc.db0hst.de:8005
 db0lj-6,dx.prgm.org:41112
 db0spc-7,db0spc.ath.cx:8000
 db0sue-7,db0sue.de:8000
+dl9gtb,cluster.dl9gtb.de:8000
 dm4x,dm4x.ddns.net:8500
 ea1dx,84.236.130.5:9000
 ea4rch-5,ea4rch.dxfun.com:8000
@@ -38,6 +39,7 @@ f1oyp-8,f1oyp.no-ip.org:7373
 f5mzn-3,f5mzn.org:9000
 f6bvp-3,f6bvp.org:7300
 f6kbk-3,f6gcp-pat.dyndns.org:7300
+g1fef-2,dxc.hamserve.uk:7300
 gb7baa,gb7baa.com:7300
 gb7djk,gb7djk.dxcluster.net:7300
 gb7dxs,81.149.0.149:7300
@@ -56,6 +58,7 @@ ik2duw-6,ik2duw.dyndns.org:7300
 ik2wad-6,ik2wad.servehttp.com:7300
 ik2xde-6,80.67.113.160:8000
 ik3edj-6,ik3edj.dxgang.net:9000
+ik4icz-5,ik4icz-5.dyndns.org:7300
 ik4icz-6,ik4icz.dyndns.org:8000
 ik5pwj-6,ik5pwj-6.dyndns.org:8000
 ik5zuk-6,ik5zuk.dxcluster.net:8000
@@ -92,6 +95,7 @@ jg1vgx-9,dxc.jg1vgx.net:7300
 jh1rfm-9,jh1rfm.ddo.jp:7300
 jh2zyy,jh2zyy.d2g.com:23
 ji1mnt-8,dx-cluster.com:8877
+k0wl,k0wl.ddns.net:7373
 k1eu,k1eu.dynip.com:23
 k1ttt,k1ttt.net:7373
 k2can-2,k2can.net:23
@@ -124,8 +128,10 @@ kq8m,kq8m.no-ip.org:7373
 kq8m-2,kq8m.no-ip.org:7374
 ky4xx,dxc.ky4xx.com:7300
 lu9da-6,lu9da.no-ip.org:9000
+lz7a,cluster.lz7aa.com:7300
 n0vd-7,cluster.dxcentral.com:23
 n2ki,dxc.n2ki.com:7300
+n2wq,cluster.n2wq.com:7373
 n4den,dxc.w4ml.net:7373
 n4vff-2,dx.harwood.com:8000
 n4zkf,dxc.n4zkf.com:23
@@ -134,7 +140,7 @@ n5uxt,dxc.n5uxt.org:23
 n6ws-2,n6ws.no-ip.org:7302
 n6ws-5,n6ws.no-ip.org:7373
 n6ws-6,n6ws.no-ip.org:7300
-n7od,n7od.pentux.net:23
+n7od,n7od.pentux.net:7300
 n7tr,dxc.n7tr.com:23
 n7tr-1,dxc.n7tr.com:7373
 n8nm,n8nm.servebeer.com:23
@@ -189,6 +195,7 @@ ve3zin-2,dxc.ve3zin.com:7300
 ve6dxc,dxc.middlebrook.ca:8000
 ve6tn-7,dxc.middlebrook.ca:23
 ve7cc-1,ve7cc.net:23
+ve7cc-1,ve7cc.net:7373
 ve9emo-9,ve9emo.gnb.ca:23
 ve9sc,ve9sc.no-ip.org:6300
 vk3ave-4,cluster.vk3ave.net:7300
@@ -199,12 +206,16 @@ w1ngl-3,w1ngl.no-ip.org:9000
 w1nr,dxc.w1nr.net:23
 w1nr,dxc.w1nr.net:7300
 w3lpl,dxc.w3lpl.net:23
+w3lpl,w3lpl.net:7373
 w4dxa,w3gq.no-ip.com:23
 w4ml,dxc.w4ml.net:23
 w4mr,w4mr.tzo.com:23
 w4mr,w4mr.tzo.com:23
+w4mya,dxc.w4mya.us:7373
+w4nja,nd4x.com:7373
 w4qb,k4zr.no-ip.org:7300
 w6cua,w6cua.no-ip.org:23
+w6cua,w6cua.no-ip.org:7300
 w6kk,w6kk.zapto.org:7300
 w6rfu,ucsbdx.ece.ucsb.edu:7300
 w6rk-2,ch.w6rk.com:7300

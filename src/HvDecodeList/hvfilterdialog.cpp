@@ -371,12 +371,12 @@ void HvFilterDialog::SetCountries(QStringList l)
 {
     l.prepend(" - Choice Country - ");
     CbCountrys->addItems(l);
-    connect(CbCountrys, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbCountrysChanged(QString)));
-    connect(CbRemCountrys, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbRemCountrysChanged(QString)));      
+    connect(CbCountrys, SIGNAL(currentTextChanged(QString)), this, SLOT(CbCountrysChanged(QString)));
+    connect(CbRemCountrys, SIGNAL(currentTextChanged(QString)), this, SLOT(CbRemCountrysChanged(QString)));      
     CbHidCountrys->addItems(l);
     CbHidCountrys->insertItem(1,"Unknown");//2.66
-    connect(CbHidCountrys, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbHidCountrysChanged(QString)));
-    connect(CbHidRemCountrys, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbHidRemCountrysChanged(QString)));
+    connect(CbHidCountrys, SIGNAL(currentTextChanged(QString)), this, SLOT(CbHidCountrysChanged(QString)));
+    connect(CbHidRemCountrys, SIGNAL(currentTextChanged(QString)), this, SLOT(CbHidRemCountrysChanged(QString)));
 }
 void HvFilterDialog::SetFont(QFont f)
 {
@@ -433,16 +433,16 @@ QString HvFilterDialog::CorrectSyntax(QString txt ,bool cordot)
         if (cordot) txt.replace(".",",");
         QStringList ltxt = txt.split(",");
         ltxt.removeDuplicates();
-        if (ltxt.count()>0)
+        if (ltxt.size()>0)
         {
-            for (int i = 0; i<ltxt.count(); ++i)
+            for (int i = 0; i<ltxt.size(); ++i)
             {
                 QString stxt = ltxt.at(i);
                 stxt = stxt.trimmed();
                 if (!stxt.isEmpty())
                 {
                     res.append(stxt);
-                    if (i<ltxt.count()-1)res.append(",");
+                    if (i<ltxt.size()-1)res.append(",");
                 }
             }
         }
@@ -451,7 +451,7 @@ QString HvFilterDialog::CorrectSyntax(QString txt ,bool cordot)
             res.append(txt);
         }
     }
-    if (res.endsWith(",")) res = res.mid(0,res.count()-1);
+    if (res.endsWith(",")) res = res.mid(0,res.size()-1);
     return res.trimmed();
 }
 void HvFilterDialog::ApplyChFilter()
@@ -548,7 +548,7 @@ QStringList HvFilterDialog::GetLineParms(HvLeWithSpace *le)
     sl.clear();
     QString txt = le->text();
     QStringList ltxt = txt.split(",");
-    for (int i = 0; i<ltxt.count(); ++i)
+    for (int i = 0; i<ltxt.size(); ++i)
     {
         QString stxt = ltxt.at(i);
         if (!stxt.isEmpty()) sl.append(stxt);
@@ -594,8 +594,8 @@ void HvFilterDialog::SetFilter()
         if (cb_ccq->isChecked())
         {
             QString txt = le_ccq->text();
-            QStringList ltxt = txt.split(","); //qDebug()<<ltxt<<ltxt.count();
-            for (int i = 0; i<ltxt.count(); ++i)
+            QStringList ltxt = txt.split(","); //qDebug()<<ltxt<<ltxt.size();
+            for (int i = 0; i<ltxt.size(); ++i)
             {
                 QString stxt = ltxt.at(i);
                 if (!stxt.isEmpty())
@@ -635,19 +635,19 @@ void HvFilterDialog::closeEvent(QCloseEvent*)
 void HvFilterDialog::SetSettings_p(QString s, QCheckBox *cb, HvLeWithSpace *le,bool d)
 {
     QStringList lts = s.split(",");
-    if (lts.count()>0)
+    if (lts.size()>0)
     {
         if (lts.at(0)=="1") cb->setChecked(true);
         int indx = s.indexOf(",");
         QString str = "";
-        if (indx>-1) str = s.mid(indx, s.count()-indx);
+        if (indx>-1) str = s.mid(indx, s.size()-indx);
         le->setText(CorrectSyntax(str,d));
     }
 }
 void HvFilterDialog::SetSettings(QString s)//,bool f
 {
     QStringList lts = s.split("#");
-    if (lts.count()>14)
+    if (lts.size()>14)
     {      
     	//lts<<"0"<<"0"; //<-2.73 stop if old version 
         for (int i = 0; i < 7; ++i)
@@ -707,7 +707,7 @@ QString HvFilterDialog::GetSettings_p(QCheckBox *cb, HvLeWithSpace *le,bool d)
     QString res;
     res.append(QString("%1").arg(cb->isChecked())+",");
     res.append(CorrectSyntax(le->text(),d));
-    if (res.endsWith(",")) res = res.mid(0,res.count()-1);
+    if (res.endsWith(",")) res = res.mid(0,res.size()-1);
     return res.trimmed();
 }
 QString HvFilterDialog::GetSettings()

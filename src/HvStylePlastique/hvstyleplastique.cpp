@@ -1604,7 +1604,7 @@ QSize HvStylePlastique::sizeFromContents(ContentsType type, const QStyleOption *
     {
     case CT_ItemViewItem://hv
         newSize = HvPublicStyle::sizeFromContents( CT_ItemViewItem, option, size, widget  );
-        //size.setHeight(size.height()+1) ;//na gore marda goleminata na row se edno margin QTreeView
+        //newSize.setHeight(size.height()+1) ;//na gore marda goleminata na row se edno margin QTreeView
         newSize.setWidth(size.width()+4);//otpred marda goleminata na row se edno margin QTreeView
         break;
     case CT_RadioButton:
@@ -1843,13 +1843,22 @@ static QBrush qMapBrushToRect(const QBrush &brush, const QRectF &rect)
     QBrush tmp(qMapGradientToRect(*static_cast<const QLinearGradient *>(brush.gradient()), rect));
     return tmp;
 }
-
+//#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+//#include <QStringBuilder>
+//#endif //qt6
 static void qBrushSetAlphaF(QBrush *brush, qreal alpha)
 {
     if (const QGradient *gradient = brush->gradient())
     {
         // Use the gradient. Call QColor::setAlphaF() on all color stops.
         QGradientStops stops = gradient->stops();
+       
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)        
+		for (QGradientStop &stop : stops)
+		{
+    		stop.second.setAlphaF(alpha * stop.second.alphaF());
+		}       
+#else //qt6      
         QMutableVectorIterator<QGradientStop> it(stops);
         QColor tmpColor;
         while (it.hasNext())
@@ -1859,6 +1868,7 @@ static void qBrushSetAlphaF(QBrush *brush, qreal alpha)
             tmpColor.setAlphaF(alpha * tmpColor.alphaF());
             it.setValue(QPair<qreal, QColor>(it.value().first, tmpColor));
         }
+#endif
 
         switch (gradient->type())
         {
@@ -1893,9 +1903,15 @@ static void qBrushSetAlphaF(QBrush *brush, qreal alpha)
         // Modify the texture - ridiculously expensive.
         QPixmap texture = brush->texture();
         QPixmap pixmap;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)    
+		QString name = QLatin1StringView("qbrushtexture-alpha")
+               			% QString::number(alpha, 'a')
+               			% QString::number(texture.cacheKey(), 16);
+#else //qt6        
         QString name = QLatin1Literal("qbrushtexture-alpha")
                        % HexString<qreal>(alpha)
                        % HexString<qint64>(texture.cacheKey());
+#endif                       
         if (!QPixmapCache::find(name, &pixmap))
         {
             QImage image = texture.toImage();
@@ -1924,12 +1940,19 @@ static void qBrushSetAlphaF(QBrush *brush, qreal alpha)
 static void qt_plastique_draw_gradient(QPainter *painter, const QRect &rect, const QColor &gradientStart,
                                        const QColor &gradientStop)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	QString gradientName = QLatin1StringView("qplastique-g")
+                       		% QString::number(rect.width(), 16)
+                       		% QString::number(rect.height(), 16)
+                       		% QString::number(gradientStart.rgba(), 16)
+                       		% QString::number(gradientStop.rgba(), 16);
+#else //qt6                       			
     QString gradientName = QLatin1Literal("qplastique-g")
                            % HexString<int>(rect.width())
                            % HexString<int>(rect.height())
                            % HexString<QRgb>(gradientStart.rgba())
                            % HexString<QRgb>(gradientStop.rgba());
-
+#endif 
     QPixmap cache;
     QPainter *p = painter;
     QRect r = rect;
@@ -2081,12 +2104,20 @@ static QBrush qBrushDark(QBrush brush, int dark)
     {
         // Use the gradient. Call QColor::darker() on all color stops.
         QGradientStops stops = gradient->stops();
+        
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+		for (QGradientStop &stop : stops)
+		{
+    		stop.second = stop.second.darker(dark);
+		}        
+#else //qt6		
         QMutableVectorIterator<QGradientStop> it(stops);
         while (it.hasNext())
         {
             it.next();
             it.setValue(QPair<qreal, QColor>(it.value().first, it.value().second.darker(dark)));
         }
+#endif 
 
         switch (gradient->type())
         {
@@ -2121,9 +2152,16 @@ static QBrush qBrushDark(QBrush brush, int dark)
         // Modify the texture - ridiculously expensive.
         QPixmap texture = brush.texture();
         QPixmap pixmap;
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+		QString name = QLatin1StringView("qbrushtexture-dark")
+               			% QString::number(dark, 16)
+               			% QString::number(texture.cacheKey(), 16);
+#else //qt6                       
         QString name = QLatin1Literal("qbrushtexture-dark")
                        % HexString<int>(dark)
                        % HexString<qint64>(texture.cacheKey());
+#endif 
 
         if (!QPixmapCache::find(name, &pixmap))
         {
@@ -2239,12 +2277,20 @@ static QBrush qBrushLight(QBrush brush, int light)
     {
         // Use the gradient. Call QColor::lighter() on all color stops.
         QGradientStops stops = gradient->stops();
+      
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)        
+		for (QGradientStop &stop : stops)
+		{
+    		stop.second = stop.second.lighter(light);
+		}
+#else //qt6        
         QMutableVectorIterator<QGradientStop> it(stops);
         while (it.hasNext())
         {
             it.next();
             it.setValue(QPair<qreal, QColor>(it.value().first, it.value().second.lighter(light)));
         }
+#endif
 
         switch (gradient->type())
         {
@@ -2279,9 +2325,16 @@ static QBrush qBrushLight(QBrush brush, int light)
         // Modify the texture - ridiculously expensive.
         QPixmap texture = brush.texture();
         QPixmap pixmap;
+        
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)        
+		QString name = QLatin1StringView("qbrushtexture-light")
+               			% QString::number(light, 16)
+               			% QString::number(texture.cacheKey(), 16);        
+#else //qt6        
         QString name = QLatin1Literal("qbrushtexture-light")
                        % HexString<int>(light)
                        % HexString<qint64>(texture.cacheKey());
+#endif 
 
         if (!QPixmapCache::find(name, &pixmap))
         {
@@ -2752,7 +2805,7 @@ void HvStylePlastique::drawControl(ControlElement element, const QStyleOption * 
 
                     if (mouseOver)
                     {
-                        painter->drawLines(lines.constData(), lines.count());
+                        painter->drawLines(lines.constData(), lines.size());
                         lines.clear();
 
                         QLine secondHoverLine = QLine(topLine.p1() + vectorDown * 2 + vectorLeft, topLine.p2() + vectorDown * 2 + vectorRight);
@@ -3462,10 +3515,18 @@ void HvStylePlastique::drawControl(ControlElement element, const QStyleOption * 
         {
             painter->save();
             QBrush textBrush;
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+			if (option->palette.isBrushSet(option->palette.currentColorGroup(), QPalette::ButtonText))
+   		 		textBrush = option->palette.buttonText();
+			else
+    			textBrush = option->palette.windowText(); 
+#else //qt6    			          
             if (option->palette.resolve() & (1 << QPalette::ButtonText))
                 textBrush = option->palette.buttonText();
             else
                 textBrush = option->palette.windowText(); // KDE uses windowText rather than buttonText for menus
+#endif
 
             if (menuItem->menuItemType == QStyleOptionMenuItem::Separator)
             {
@@ -3599,7 +3660,13 @@ void HvStylePlastique::drawControl(ControlElement element, const QStyleOption * 
             }
             int x, y, w, h;
             menuitem->rect.getRect(&x, &y, &w, &h);
+            
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)             
+            int tab = menuitem->reservedShortcutWidth;
+#else //qt6            
             int tab = menuitem->tabWidth;
+#endif            
+            
             QColor discol;
             if (dis)
             {
@@ -3749,8 +3816,15 @@ void HvStylePlastique::drawControl(ControlElement element, const QStyleOption * 
         if (const QStyleOptionMenuItem *mbi = qstyleoption_cast<const QStyleOptionMenuItem *>(option))
         {
             QStyleOptionMenuItem newMI = *mbi;
+            
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)             
+			if (!option->palette.isBrushSet(option->palette.currentColorGroup(), QPalette::ButtonText)) 
+				newMI.palette.setColor(QPalette::ButtonText, newMI.palette.windowText().color());
+#else //qt6				           
             if (!(option->palette.resolve() & (1 << QPalette::ButtonText))) //KDE uses windowText rather than buttonText for menus
                 newMI.palette.setColor(QPalette::ButtonText, newMI.palette.windowText().color());
+#endif                
+                
             //QFont fff("arial",11);
             // QFont fff = mbi->font;
             //qDebug()<<"FFFFF="<<fff.family();
@@ -5367,7 +5441,13 @@ void HvStylePlastique::drawPrimitive(PrimitiveElement element, const QStyleOptio
           }*/
         break;
 #endif // QT_NO_DOCKWIDGET
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	case PE_IndicatorItemViewItemCheck:
+#else //qt6	
     case PE_IndicatorViewItemCheck:
+#endif
+    
     {
         QStyleOptionButton button;
         button.QStyleOption::operator=(*option);
@@ -7162,7 +7242,13 @@ void HvStylePlastique::polish(QPalette & pal)
         pal.setColor(QPalette::ButtonText, QColor(255,255,255));
         //pal.setColor(QPalette::BrightText, QColor(50,100,160)); // kontura na lista butonite
         pal.setColor(QPalette::Window, QColor(90,90,90)); // kantovete na prozoreca
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)         
+        pal.setColor(QPalette::WindowText, QColor(255, 255, 255));
+#else //qt6        
         pal.setColor(QPalette::Foreground, QColor(255,255,255)); // strelkite na scrola width
+#endif          
+        
         pal.setColor(QPalette::BrightText, QColor(0,150,0)); // ne znam ama e zeleno
         pal.setColor(QPalette::Base, QColor(25,25,25));// backgrownd
         pal.setColor(QPalette::Text, QColor(255,255,255));// bukwi
@@ -7443,7 +7529,13 @@ int HvStylePlastique::styleHint(StyleHint hint, const QStyleOption * opt, const 
     case SH_MenuBar_MouseTracking:
     case SH_Menu_MouseTracking:
     case SH_ComboBox_ListMouseTracking:
+    
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)    
+	case SH_Slider_StopMouseOverSlider:
+#else //qt6	    
     case SH_ScrollBar_StopMouseOverSlider:
+#endif    
+    
     case SH_MainWindow_SpaceBelowMenuBar:
         ret = 1;
 

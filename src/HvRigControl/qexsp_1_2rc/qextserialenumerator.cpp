@@ -34,7 +34,6 @@
 
 #include <QtCore/QDebug>
 #include <QtCore/QMetaType>
-#include <QtCore/QRegExp>
 
 QextSerialEnumeratorPrivate::QextSerialEnumeratorPrivate(QextSerialEnumerator *enumrator)
     :q_ptr(enumrator)
@@ -127,9 +126,12 @@ QextSerialEnumeratorPrivate::~QextSerialEnumeratorPrivate()
 */
 QextSerialEnumerator::QextSerialEnumerator(QObject *parent)
     :QObject(parent), d_ptr(new QextSerialEnumeratorPrivate(this))
-{
-    if (!QMetaType::isRegistered(QMetaType::type("QextPortInfo")))
-        qRegisterMetaType<QextPortInfo>("QextPortInfo");
+{   
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)//if (!QMetaType::isRegistered(QMetaType::type("QextPortInfo"))) qRegisterMetaType<QextPortInfo>("QextPortInfo");
+    if (!QMetaType::fromName("QextPortInfo").isValid()) qRegisterMetaType<QextPortInfo>("QextPortInfo");
+#else
+    if (!QMetaType::isRegistered(QMetaType::type("QextPortInfo"))) qRegisterMetaType<QextPortInfo>("QextPortInfo");
+#endif
 }
 
 /*!
@@ -154,10 +156,14 @@ QList<QextPortInfo> QextSerialEnumerator::getPorts()
     Enable event-driven notifications of board discovery/removal.
 */
 void QextSerialEnumerator::setUpNotifications()
-{
-    Q_D(QextSerialEnumerator);
+{   
+    Q_D(QextSerialEnumerator);   
     if (!d->setUpNotifications_sys(true))
-        QESP_WARNING("Setup Notification Failed...");
+    {
+#ifdef USE_QESP_WARNING    	
+    	QESP_WARNING("Setup Notification Failed..."); 
+#endif     	   	
+   	}   
 }
 
 #include "moc_qextserialenumerator.cpp"

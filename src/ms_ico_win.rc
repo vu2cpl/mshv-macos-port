@@ -28,7 +28,7 @@ BEGIN
 		VALUE "FileDescription",  "MSHV Amateur Radio Software\0"
 		VALUE "FileVersion",      VER_FILEVERSION_STR
 		VALUE "InternalName",     APP_NAME "\0"
-		VALUE "LegalCopyright",   "Copyright (C) 2015-2025 by Christo, LZ2HV\0"
+		VALUE "LegalCopyright",   "Copyright (C) 2015-2026 by Christo, LZ2HV\0"
 		VALUE "OriginalFilename", ORG_FILENAME
 		VALUE "ProductName",      APP_NAME "\0"
 		VALUE "ProductVersion",	  VER_PRODUCTVERSION_STR

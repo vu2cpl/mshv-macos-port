@@ -16,7 +16,7 @@
 #define _JTMS_DH_
 #include "../config_msg_all.h"
 //#include <QtGui>
-
+#define I _Complex_I //2.76.8 QT6 problem
 void DecoderMs::setupms()
 {
     int nb[7];

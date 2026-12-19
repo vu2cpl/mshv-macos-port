@@ -31,7 +31,7 @@ static const int isync[86] =
 #define ccf_offsetc 7000 //and ccf1_
 
 //#include <QtGui>
-
+#define I _Complex_I //2.76.8 QT6 problem
 DecoderQ65::DecoderQ65(QString p)
 {
     pomAll.initPomAll();//2.66 for pctile_shell
@@ -98,7 +98,7 @@ void DecoderQ65::ReadList()
     for (int j = 0; j < 4; ++j) a[j] = data[j+4];
     nhist2 = a[0] + (a[1] <<  8) + (a[2] << 16) + (a[3] << 24);
     if (nhist2>MAX_CALLERS) nhist2 = MAX_CALLERS;  //qDebug()<<nhist2;
-    //for (int i = 16; i < data.count(); i+=22)//6*22=132
+    //for (int i = 16; i < data.size(); i+=22)//6*22=132
     for (int i = 16; i < (16 + nhist2*22); i+=22)//6*22=132
     {
         ba = data.mid(i,6);
@@ -115,7 +115,7 @@ void DecoderQ65::ReadList()
         callers[cs].nfreq= a[0] + (a[1] <<  8) + (a[2] << 16) + (a[3] << 24);
         for (int j = 0; j < 4; ++j) a[j] = data[i+j+18];
         callers[cs].moonel= a[0] + (a[1] <<  8) + (a[2] << 16) + (a[3] << 24);
-        cs++; //qDebug()<<cs<<i<<i+3+18<<(16 + nhist2*22)<<data.count();
+        cs++; //qDebug()<<cs<<i<<i+3+18<<(16 + nhist2*22)<<data.size();
         if (cs>=nhist2) break;
         /*int blockSize;
         memcpy(&blockSize, ns, sizeof(int));
@@ -154,13 +154,13 @@ void DecoderQ65::SaveList()
         for (int x = 0; x < 6; ++x)
         {
             c[x] = ' ';
-            if (x<callers[j].call.count()) c[x] = callers[j].call[x].toLatin1();
+            if (x<callers[j].call.size()) c[x] = callers[j].call[x].toLatin1();
             outd.append((uint8_t)c[x]);
         }
         for (int x = 0; x < 4; ++x)
         {
             g[x] = ' ';
-            if (x<callers[j].grid.count()) g[x] = callers[j].grid[x].toLatin1();
+            if (x<callers[j].grid.size()) g[x] = callers[j].grid[x].toLatin1();
             outd.append((uint8_t)g[x]);
         }
         in = callers[j].nsec;
@@ -371,7 +371,7 @@ bool DecoderQ65::isgrid4_rr73(QString s)
     /*isgrid(g1)=g1(1:1).ge.'A' .and. g1(1:1).le.'R' .and. g1(2:2).ge.'A' .and. &
         g1(2:2).le.'R' .and. g1(3:3).ge.'0' .and. g1(3:3).le.'9' .and.       &
         g1(4:4).ge.'0' .and. g1(4:4).le.'9' .and. g1(1:4).ne.'RR73'*/
-    if (s.count()>3)
+    if (s.size()>3)
     {
         int c1 = (int)s.at(0).toLatin1();
         int c2 = (int)s.at(1).toLatin1();
@@ -393,7 +393,7 @@ void DecoderQ65::q65_hist2(int nfreq,QString msg0)
     if (s_fopen65) return;
     if (msg.indexOf('/',0)>-1) return;//if(index(msg,'/').gt.0) goto 900 !Ignore messages with compound calls
     int i0=msg.indexOf(" R ",0);//i0=index(msg,' R ')
-    if (i0>=6) msg=msg.mid(0,i0+1)+msg.mid(i0+3,msg.count());//if(i0.ge.7) msg=msg(1:i0)//msg(i0+3:)
+    if (i0>=6) msg=msg.mid(0,i0+1)+msg.mid(i0+3,msg.size());//if(i0.ge.7) msg=msg(1:i0)//msg(i0+3:)
     int i1=msg.indexOf(' ',0); //L2X L2W R KN23  //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     c6="";
     g4="";
@@ -403,14 +403,18 @@ void DecoderQ65::q65_hist2(int nfreq,QString msg0)
         c6=msg.mid(i1+1,i2-(i1+1)); //c6=msg(i1+1:i2-1)             //!Extract DX call
         g4=msg.mid(i2+1,4); //g4=msg(i2+1:i2+4)                     //!Extract DX grid
     }
-    if (c6.isEmpty() || c6.count()>6) return; //LZ2HVV
+    if (c6.isEmpty() || c6.size()>6) return; //LZ2HVV
     bool newcall=true;
     for (int i = 0; i < nhist2; ++i)
     {
         if (callers[i].call == c6)
         {
             newcall=false; //refresh time and freq for this user
-            callers[i].nsec=QDateTime::currentDateTimeUtc().toTime_t();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    		callers[i].nsec=QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    		callers[i].nsec=QDateTime::currentDateTimeUtc().toTime_t();
+#endif            
             callers[i].nfreq=nfreq;
             is_chist2 = 1; //qDebug()<<"update"<<callers[i].call<<callers[i].nfreq<<callers[i].nsec;
             break;
@@ -425,7 +429,12 @@ void DecoderQ65::q65_hist2(int nfreq,QString msg0)
         }
         callers[nhist2].call=c6;
         callers[nhist2].grid=g4;
-        callers[nhist2].nsec=QDateTime::currentDateTimeUtc().toTime_t();
+        //callers[nhist2].nsec=QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    	callers[nhist2].nsec=QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    	callers[nhist2].nsec=QDateTime::currentDateTimeUtc().toTime_t();
+#endif        
         callers[nhist2].nfreq=nfreq;
         callers[nhist2].moonel=0;
         nhist2++;
@@ -2606,8 +2615,8 @@ void DecoderQ65::q65_decode0(double *iwave,double nfa0,double nfb0,double fqso,i
     int is =  tp.mid(4,2).toInt();//get seconds 120023
     int nsec=3600*ih + 60*im + is;
     iseq=fmod(nsec/ntrperiod,2);*/
-    int time_ss =  s_time.midRef(4,2).toInt();//get seconds 120023
-    int time_mm =  s_time.midRef(2,2).toInt();//get min 120023
+    int time_ss =  s_time.mid(4,2).toInt();//get seconds 120023
+    int time_mm =  s_time.mid(2,2).toInt();//get min 120023
     int time_p = (time_mm*60)+time_ss;
     time_p = time_p % (ntrperiod*2);
     if (time_p<ntrperiod) iseq = 0;
@@ -2732,7 +2741,12 @@ void DecoderQ65::q65_decode0(double *iwave,double nfa0,double nfb0,double fqso,i
     {
         if (nhist2>0 && nhist2<=MAX_CALLERS)
         {
-            unsigned int now = QDateTime::currentDateTimeUtc().toTime_t();
+            //unsigned int now = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    		unsigned int now = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    		unsigned int now = QDateTime::currentDateTimeUtc().toTime_t();
+#endif            
             for (int i = 0 ; i < nhist2; ++i)
             {
                 float hours=(float)(now - callers[i].nsec)/3600.0; //qDebug()<<now<<i<<nhist2<<callers[i].call;
@@ -2771,9 +2785,9 @@ void DecoderQ65::q65_decode0(double *iwave,double nfa0,double nfb0,double fqso,i
     }
     /*static bool fff = false;
     static unsigned int ttry_now = 0;
-    if (!fff) ttry_now = QDateTime::currentDateTimeUtc().toTime_t();
+    if (!fff) ttry_now = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
     fff = true;
-    qDebug()<<QDateTime::currentDateTimeUtc().toTime_t()<<ttry_now<<(QDateTime::currentDateTimeUtc().toTime_t()-ttry_now)/3600;*/
+    qDebug()<<QDateTime::currentDateTimeUtc().toSecsSinceEpoch()<<ttry_now<<(QDateTime::currentDateTimeUtc().toSecsSinceEpoch()-ttry_now)/3600;*/
 
     QString drft = "";
     nused=1;

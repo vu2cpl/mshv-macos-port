@@ -928,7 +928,7 @@ HvAstroDataW::~HvAstroDataW()
 void HvAstroDataW::SetPosXY(QString s)
 {
 	QStringList list_s = s.split("#");
-	if(list_s.count()==2)
+	if(list_s.size()==2)
 	{
 		move(list_s[0].toInt(),list_s[1].toInt());
 	}	
@@ -1499,13 +1499,13 @@ void HvAstroDataW::grid2deg(QString grid0,double &dlong,double &dlat)
     if ((int)grid[1].toLatin1()>=(int)'a' && grid[1]<=(int)'z') grid[1]=char((int)((int)grid[1].toLatin1())+(int)('A')-(int)('a'));
     if ((int)grid[4].toLatin1()>=(int)'A' && grid[4]<=(int)'Z') grid[4]=char((int)((int)grid[4].toLatin1())-(int)('A')+(int)('a'));
     if ((int)grid[5].toLatin1()>=(int)'A' && grid[5]<=(int)'Z') grid[5]=char((int)((int)grid[5].toLatin1())-(int)('A')+(int)('a'));*/
-    if (grid[0]>=(int)'a' && grid[0]<=(int)'z') grid[0]=char((int)grid[0].toLatin1()+(int)'A'-(int)'a');
-    if (grid[1]>=(int)'a' && grid[1]<=(int)'z') grid[1]=char((int)grid[1].toLatin1()+(int)'A'-(int)'a');
-    if (grid[4]>=(int)'A' && grid[4]<=(int)'Z') grid[4]=char((int)grid[4].toLatin1()-(int)'A'+(int)'a');
-    if (grid[5]>=(int)'A' && grid[5]<=(int)'Z') grid[5]=char((int)grid[5].toLatin1()-(int)'A'+(int)'a');
+    if ((int)grid[0].toLatin1()>=(int)'a' && (int)grid[0].toLatin1()<=(int)'z') grid[0]=char((int)grid[0].toLatin1()+(int)'A'-(int)'a');
+    if ((int)grid[1].toLatin1()>=(int)'a' && (int)grid[1].toLatin1()<=(int)'z') grid[1]=char((int)grid[1].toLatin1()+(int)'A'-(int)'a');
+    if ((int)grid[4].toLatin1()>=(int)'A' && (int)grid[4].toLatin1()<=(int)'Z') grid[4]=char((int)grid[4].toLatin1()-(int)'A'+(int)'a');
+    if ((int)grid[5].toLatin1()>=(int)'A' && (int)grid[5].toLatin1()<=(int)'Z') grid[5]=char((int)grid[5].toLatin1()-(int)'A'+(int)'a');
 
     g1=grid[0].toLatin1();
-    g2=grid[1].toLatin1();
+    g2=grid[1].toLatin1(); 
     g3=grid[2].toLatin1();
     g4=grid[3].toLatin1();
     g5=grid[4].toLatin1();
@@ -1667,7 +1667,7 @@ c900:
 void HvAstroDataW::SetRaDec(QString radec)
 {
     QStringList l_radec = radec.split("#");
-    if (l_radec.count()==2)
+    if (l_radec.size()==2)
     {
         le_auxra->setText(l_radec.at(0));
         le_auxdec->setText(l_radec.at(1));
@@ -1704,7 +1704,7 @@ void HvAstroDataW::astro0()
     else
     {
         QStringList l_hms = str_auxra.split(":");
-        if (l_hms.count()>2)
+        if (l_hms.size()>2)
         {
             double ih = l_hms.at(0).toInt();
             double im = l_hms.at(1).toInt();
@@ -1719,7 +1719,7 @@ void HvAstroDataW::astro0()
     else
     {
         QStringList l_hms = str_auxdec.split(":");
-        if (l_hms.count()>2)
+        if (l_hms.size()>2)
         {
             double id = l_hms.at(0).toInt();
             double im = l_hms.at(1).toInt();
@@ -1906,7 +1906,7 @@ void HvAstroDataW::astro0()
     			   ndp.rightJustified(8,' ')+","+dft.rightJustified(8,' ')+","+
     			   ndp0.rightJustified(8,' ')+","+dft0.rightJustified(8,' ')+",Doppler, "+rt+"\n");    		   			   
     /*QStringList l_sout = sout.split("\n");
-    for (int i = 0; i < l_sout.count()-1; ++i)
+    for (int i = 0; i < l_sout.size()-1; ++i)
     {
     	qDebug() << l_sout.at(i);
    	}

@@ -10,6 +10,9 @@
 OmniRigHV::OmniRigHV(int ModelID,QWidget *parent)
         : QWidget(parent)
 {
+
+	
+	
     s_ModelID = ModelID;
     s_rig_name = rigs_omnirighv[s_ModelID].name;
     s_CmdID = -1;
@@ -18,7 +21,7 @@ OmniRigHV::OmniRigHV(int ModelID,QWidget *parent)
     ptt_rts = false;
     ptt_cat = false;
     ptt_off = false;
-    rts_on = false;
+    rts_on = false; 
     dtr_on = false;
     GetFreqMethod = -1;//-1=false 0=freq 1=freqa
     SetFreqMethod = -1;//-1=false 0=freq 1=freqa
@@ -31,8 +34,14 @@ OmniRigHV::~OmniRigHV()
 {
     //qDebug()<<"DeleteOmniRigHV"<<rigs_omnirighv[s_ModelID].name;
 }
+//#include <QLoggingCategory>
 bool OmniRigHV::InitOmniRigHV()
 {
+	
+
+//QLoggingCategory::setFilterRules(QStringLiteral("default.warning=false"));
+	
+	
     TOmniRig = new OmniRigX(this);
     if (TOmniRig->isNull())
     {
@@ -40,10 +49,26 @@ bool OmniRigHV::InitOmniRigHV()
         QMessageBox::critical(this, "MSHV Fatal error","Failed to start OmniRig COM Server");
         return false;
     }
-    if (s_rig_name=="Rig 1")
-        TRigX = new OmniRig::RigX(TOmniRig->Rig1());
-    if (s_rig_name=="Rig 2")
-        TRigX = new OmniRig::RigX(TOmniRig->Rig2());
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    if (s_rig_name=="Rig 1") TRigX = TOmniRig->Rig1();//TRigX = new OmniRig::RigX(TOmniRig->Rig1());
+    if (s_rig_name=="Rig 2") TRigX = TOmniRig->Rig2();//TRigX = new OmniRig::RigX(TOmniRig->Rig2());
+    if (TRigX->isNull())
+    {
+        emit EmitOmniRigActive(false,"");
+        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create RigX");
+        return false;
+    }
+    TPortBits = TRigX->PortBits();//TPortBits = new OmniRig::PortBits(TRigX->PortBits());
+    if (TPortBits->isNull())
+    {
+        emit EmitOmniRigActive(false,"");
+        QMessageBox::critical(this, "MSHV Fatal error","Failed to Create PortBits");
+        return false;
+    }
+#else //qt6  
+    if (s_rig_name=="Rig 1") TRigX = new OmniRig::RigX(TOmniRig->Rig1());
+    if (s_rig_name=="Rig 2") TRigX = new OmniRig::RigX(TOmniRig->Rig2());
     if (TRigX->isNull())
     {
         emit EmitOmniRigActive(false,"");
@@ -57,6 +82,7 @@ bool OmniRigHV::InitOmniRigHV()
         QMessageBox::critical(this, "MSHV Fatal error","Failed to Create PortBits");
         return false;
     }
+#endif     
 
     //connect (&*TOmniRig, SIGNAL (exception (int, QString, QString, QString)), this, SLOT (SetException (int, QString, QString, QString)));
     connect (TOmniRig, SIGNAL (RigTypeChange(int)), this, SLOT(SetTypeChange(int)));//2.12
@@ -100,7 +126,7 @@ bool OmniRigHV::InitOmniRigHV()
 }
 void OmniRigHV::SetTypeChange(int numb)
 {	
-	if(s_rig_name.midRef(4,1).toInt()==numb)
+	if(s_rig_name.mid(4,1).toInt()==numb)
 	{
 	   emit EmitOmniRigChanged();
 	   //qDebug()<<"SetTypeChange="<<numb;
@@ -207,7 +233,7 @@ void OmniRigHV::get_freq()
     //qDebug()<<"GetFreq"<<f;
     if(f<10) return;//protect -22 or 0 
     emit EmitReadedInfo(GET_FREQ,QString("%1").arg(f));
-    /*EmitWriteCmd(cmdnc,frq.count());*/
+    /*EmitWriteCmd(cmdnc,frq.size());*/
 }
 void OmniRigHV::get_mode()
 {
@@ -223,7 +249,7 @@ void OmniRigHV::get_mode()
     	    	  
     emit EmitReadedInfo(GET_MODE,smode);
     //qDebug()<<"GetMode"<<smode;
-    /*EmitWriteCmd(cmdnc,mod.count());*/
+    /*EmitWriteCmd(cmdnc,mod.size());*/
 }
 /*void OmniRigHV::SetReadyRead(QByteArray,int)
 {

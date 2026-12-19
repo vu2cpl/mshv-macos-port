@@ -76,6 +76,8 @@ HvTxtColor::HvTxtColor(bool f,QWidget *parent )
     cb[27]->setChecked(true);
     cb[28] = new QCheckBox(tr("Calls"));
     cb[28]->setChecked(true);
+    cb[29] = new QCheckBox(tr("Locator in message"));
+    cb[29]->setChecked(true);
     le_cals_msg = new HvLeWithSpace();
     le_cals_msg->setMaxLength(150);
     le_cals_msg->setToolTip("LZ2HV,K1ABC  "+tr("(Call: Minimum 3 Characters)"));//Maximum 150 Characters
@@ -85,6 +87,7 @@ HvTxtColor::HvTxtColor(bool f,QWidget *parent )
 	connect(cb[26], SIGNAL(toggled(bool)), this, SLOT(TxTextMarkChanged(bool)));
 	connect(cb[27], SIGNAL(toggled(bool)), this, SLOT(TxTextMarkChanged(bool)));
 	connect(cb[28], SIGNAL(toggled(bool)), this, SLOT(TextMarkChanged(bool)));
+	connect(cb[29], SIGNAL(toggled(bool)), this, SLOT(TxTextMarkChanged(bool)));
 
     QVBoxLayout *V_l0m = new QVBoxLayout();
     V_l0m->setContentsMargins (0, 0, 0, 0);
@@ -112,8 +115,9 @@ HvTxtColor::HvTxtColor(bool f,QWidget *parent )
     V_l1->addWidget(cb[0]);
     //V_l1->addWidget(cb_my_call);
     //V_l1->addWidget(cb_his_call);
+    V_l1->addWidget(cb[29]);
     V_l1->addWidget(cb[3]);
-    V_l1->addWidget(cb[4]);
+    V_l1->addWidget(cb[4]);    
     V_l1->addWidget(cb[5]);
     V_l1->addWidget(cb[6]);
     V_l1->addWidget(cb[7]);
@@ -326,7 +330,7 @@ void HvTxtColor::ColorChanged(QColor c)
                ","+QString("%1").arg(c.blue())+");border-width: 4px;border-style: outset;border-radius: 5px;}";
     b_[b_ident]->setStyleSheet(s);
     collors[dsty][b_ident]=c;
-    emit EmitTextMarkColors(collors[dsty],C_COLORS,cb[26]->isChecked(),cb[27]->isChecked());
+    emit EmitTextMarkColors(collors[dsty],C_COLORS,cb[26]->isChecked(),cb[27]->isChecked(),cb[29]->isChecked());
 }
 void HvTxtColor::RefreshAll()
 {
@@ -350,18 +354,18 @@ void HvTxtColor::setDefColors()
 void HvTxtColor::SetTextColor(QString s)
 {
     QStringList lss=s.split("|");
-    if (lss.count()>=C_SHEM)
+    if (lss.size()>=C_SHEM)
     {
         for (int j =0; j<C_SHEM; j++)
         {
             QString ss = lss.at(j);
             QStringList ls=ss.split("#");
-            if (ls.count()>2)// min one color
+            if (ls.size()>2)// min one color
             {
                 int k = 0;
                 for (int i =0; i<C_COLORS; i++)
                 {
-                    if (k+3>ls.count()) break;//2.06 crash
+                    if (k+3>ls.size()) break;//2.06 crash
                     collors[j][i].setRed(ls[k].toInt());
                     k++;
                     collors[j][i].setGreen(ls[k].toInt());
@@ -394,17 +398,17 @@ QString HvTxtColor::CorrectSyntax(QString txt ,bool cordot)
         if (cordot) txt.replace(".",",");
         QStringList ltxt = txt.split(",");
         ltxt.removeDuplicates();
-        if (ltxt.count()>0)
+        if (ltxt.size()>0)
         {
-            for (int i = 0; i<ltxt.count(); ++i)
+            for (int i = 0; i<ltxt.size(); ++i)
             {
                 QString stxt = ltxt.at(i);
                 stxt = stxt.trimmed();
                 //if (!stxt.isEmpty())
-                if (stxt.count()>2)//minimum 3 char
+                if (stxt.size()>2)//minimum 3 char
                 {
                     res.append(stxt);
-                    if (i<ltxt.count()-1)res.append(",");
+                    if (i<ltxt.size()-1)res.append(",");
                 }
             }
         }
@@ -413,34 +417,35 @@ QString HvTxtColor::CorrectSyntax(QString txt ,bool cordot)
             res.append(txt);
         }
     }
-    if (res.endsWith(",")) res = res.mid(0,res.count()-1);
+    if (res.endsWith(",")) res = res.mid(0,res.size()-1);
     return res.trimmed();
 }
 void HvTxtColor::SetTextMark(QString s)
 {
     QStringList ls=s.split("#");
+    if (ls.size()==30) ls.insert(29,"1");//correlation between 2.76.8 and old versions
     ls<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<
-        "1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1";//31	  
+        "1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1"<<"1";//32    	  
 	for (int i = 0; i < C_CB; ++i)
 	{
 		if (!ls.at(i).isEmpty() && ls.at(i)=="1") cb[i]->setChecked(true);
         else cb[i]->setChecked(false);
-	}    
-    if (!ls.at(29).isEmpty()) 
+	}
+    if (!ls.at(30).isEmpty()) 
     {
-    	if (ls.at(29)!="1") le_cals_msg->setText(ls.at(29));//le_cals_msg->setText(CorrectSyntax(ls.at(29),true));    	
+    	if (ls.at(30)!="1") le_cals_msg->setText(ls.at(30));//le_cals_msg->setText(CorrectSyntax(ls.at(29),true));    	
    	}
   	TextMarkChanged(true);//refresh
 }
 void HvTxtColor::TxTextMarkChanged(bool)
 {
-    emit EmitTextMarkColors(collors[dsty],C_COLORS,cb[26]->isChecked(),cb[27]->isChecked());
+    emit EmitTextMarkColors(collors[dsty],C_COLORS,cb[26]->isChecked(),cb[27]->isChecked(),cb[29]->isChecked());
 }
 void HvTxtColor::TextMarkChanged(bool)
 {
-    bool f[32]={false,false,false,false,false,false,false,false,false,false,false
+    bool f[33]={false,false,false,false,false,false,false,false,false,false,false
                 ,false,false,false,false,false,false,false,false,false,false,false,false,false
-                ,false,false,false,false,false,false,false,false};
+                ,false,false,false,false,false,false,false,false,false};
 	for (int i = 0; i < C_CB; ++i)
 	{
 		if (i==23)

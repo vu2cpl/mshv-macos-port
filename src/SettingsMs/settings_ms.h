@@ -101,7 +101,8 @@ signals:
 
 private slots:
     void InChannelChanget(bool);
-    void InDeviceChanged(QString);    
+    void InDeviceChanged(QString);   
+    void intInDeviceChanged(int); 
     void OutDeviceChanged(QString);
 
 private:

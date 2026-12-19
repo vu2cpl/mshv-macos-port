@@ -3,6 +3,7 @@
  * May be used under the terms of the GNU General Public License (GPL)
  */
 #include "hvqthloc.h"
+#include <QRegularExpression>
 
 static double eltab[22]=
     {
@@ -21,9 +22,9 @@ static double daztab[22]=
 bool HvQthLoc::isValidCallsign(QString callsign)
 {
     bool valid = true;
-    QRegExp rx("(\\d+)");
+    QRegularExpression rx("(\\d+)");
 
-    if (callsign.count()< 3) // A callsign must be longer than two characters
+    if (callsign.size()< 3) // A callsign must be longer than two characters
         valid = false;
     else
     {
@@ -34,7 +35,7 @@ bool HvQthLoc::isValidCallsign(QString callsign)
             if (callsign.contains("//")) // Do not accept callsigns with //
                 valid = false;
             else
-                if ((callsign.at(0) == '/') || (callsign.at(callsign.count() - 1) == '/')) // Do not accept callsigns with / in the beginning or at the end
+                if ((callsign.at(0) == '/') || (callsign.at(callsign.size() - 1) == '/')) // Do not accept callsigns with / in the beginning or at the end
                     valid = false;
                 else
                     //if (DigitPresent(callsign) == false)

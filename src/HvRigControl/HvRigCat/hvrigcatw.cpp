@@ -247,7 +247,7 @@ HvRigCat::HvRigCat( QWidget *parent )
     lmodel.prepend(rstruc);
 
     QStringList lst_outb;
-    for (int i = 0; i<lmodel.count(); i++)
+    for (int i = 0; i<lmodel.size(); i++)
     {
         lst_outb << lmodel.at(i).name;
         //if (lmodel.at(i).facid==11) 
@@ -775,7 +775,7 @@ void HvRigCat::PttChanget(bool)
         model.insertRow(0, qlsi);// za tozi slu4ei e taka HV
         //this->setCurrentIndex(model.index(model.rowCount()-1,0));
     }
-    //qDebug()<<list.count();
+    //qDebug()<<list.size();
 }*/
 void HvRigCat::SetRigName(QString s)//from read settings
 {

@@ -38,32 +38,32 @@
 <context>
     <name>CustomPalW</name>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="116"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="115"/>
         <source>Custom Palette Editor</source>
         <translation>Custom Palette Editor</translation>
     </message>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="172"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="171"/>
         <source>COLOR</source>
         <translation>Farve</translation>
     </message>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="175"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="174"/>
         <source>WAVE COLOR</source>
         <translation>Wave Farve</translation>
     </message>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="179"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="178"/>
         <source>OFF</source>
         <translation>OFF</translation>
     </message>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="177"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="176"/>
         <source>WAVE LINE</source>
         <translation>Wave Linje</translation>
     </message>
     <message>
-        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="207"/>
+        <location filename="../DisplayMs/HvCustomPalW/custompalw.cpp" line="206"/>
         <source>SET DEFAULT</source>
         <translation>SET DEFAULT</translation>
     </message>
@@ -71,101 +71,101 @@
 <context>
     <name>DecodeList</name>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="180"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="186"/>
         <source>Spot Receiving Text</source>
         <translation>Spot Modtaget Tekst</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="243"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="720"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="721"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="741"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="786"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="814"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="842"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="873"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="874"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="881"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="910"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="941"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="942"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="249"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="726"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="727"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="747"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="792"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="820"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="848"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="879"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="880"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="887"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="916"/>
         <location filename="../HvDecodeList/decodelist.cpp" line="947"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="948"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="953"/>
         <source>Time</source>
         <translation>Tid</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="243"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="814"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="873"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="874"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="881"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="910"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="249"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="820"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="879"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="880"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="887"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="916"/>
         <source>Sync</source>
         <translation>Sync</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="243"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="600"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="614"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="616"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="720"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="741"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="786"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="814"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="842"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="873"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="881"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="910"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="941"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="249"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="606"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="620"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="622"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="726"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="747"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="792"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="820"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="848"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="879"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="887"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="916"/>
         <location filename="../HvDecodeList/decodelist.cpp" line="947"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="953"/>
         <source>Message</source>
         <translation>Meddelse</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="243"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="720"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="721"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="741"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="941"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="942"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="249"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="726"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="727"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="747"/>
         <location filename="../HvDecodeList/decodelist.cpp" line="947"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="948"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="953"/>
         <source>Dist</source>
         <translation>Dist</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="243"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="720"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="721"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="741"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="941"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="942"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="249"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="726"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="727"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="747"/>
         <location filename="../HvDecodeList/decodelist.cpp" line="947"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="948"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="953"/>
         <source>Country</source>
         <translation>Land</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="720"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="721"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="741"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="786"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="842"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="726"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="727"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="747"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="792"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="848"/>
         <source>Width</source>
         <translation>Bredde</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="721"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="727"/>
         <source>TX &amp; For-Me Message</source>
         <translation>TX &amp; For-Mig Meddelse</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="874"/>
-        <location filename="../HvDecodeList/decodelist.cpp" line="942"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="880"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="948"/>
         <source>RX Frequency Message</source>
         <translation>RX Frekvens Meddelse</translation>
     </message>
     <message>
-        <location filename="../HvDecodeList/decodelist.cpp" line="941"/>
         <location filename="../HvDecodeList/decodelist.cpp" line="947"/>
+        <location filename="../HvDecodeList/decodelist.cpp" line="953"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
@@ -173,34 +173,34 @@
 <context>
     <name>EditRadInfo</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="635"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="713"/>
         <source>Edit Radio And Frequencies</source>
         <translation>Edit Radio og Frekvenser</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="638"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="716"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="647"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="725"/>
         <source>Antenna</source>
         <translation>Antenne</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="660"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="665"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="670"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="738"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="743"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="748"/>
         <source>Frequency In</source>
         <translation>Frekvens I</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="675"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="753"/>
         <source>Apply Changes</source>
         <translation>Tilføj Ændring</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="676"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="754"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
@@ -333,7 +333,7 @@ PA trin med fuld sendeeffekt.</translation>
     </message>
     <message>
         <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="142"/>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="530"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="538"/>
         <source>Bypass</source>
         <translation>Bypass</translation>
     </message>
@@ -357,29 +357,29 @@ sæt først et eventuel PA-Trin i standby.</translation>
         <translation>Fjerner tuneren fra antennevejen (ATU-bypass).</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="148"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="156"/>
         <source>Use the tuner&apos;s stored settings
 (atu set memories enabled).</source>
         <translation>Brug tunerens gemte indstillinger
 (aktiveret brug af gemte ATU-indstillinger).</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="150"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="158"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="159"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="167"/>
         <source>Local audio</source>
         <translation>Lokal audio</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="165"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="173"/>
         <source>Mute front speaker</source>
         <translation>Slå lyden fra på fronthøjttaleren</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="166"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="174"/>
         <source>Mutes the speaker in the radio&apos;s front panel.
 M series only - other models have no front speaker.
 Line-out and headphones are left alone, and the
@@ -390,67 +390,67 @@ Line-out og hovedtelefonudgang påvirkes ikke, og
 den DAX-lyd, som MSHV afkoder, forbliver uændret.</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="417"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="425"/>
         <source>Flex Native: not connected</source>
         <translation>Flex Native: ikke forbundet</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="522"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="530"/>
         <source>Tuned</source>
         <translation>Tuned</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="523"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="531"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="524"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="532"/>
         <source>Tuning...</source>
         <translation>Tuning...</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="529"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="537"/>
         <source>No tuning required</source>
         <translation>Tuning ikke nødvendig</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="531"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="539"/>
         <source>Bypass (manual)</source>
         <translation>Bypass (manual)</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="532"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="540"/>
         <source>Failed, bypassed</source>
         <translation>Fejl, bypassed</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="533"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="541"/>
         <source>Failed</source>
         <translation>Fejl</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="534"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="542"/>
         <source>Aborted</source>
         <translation>Afbrudt</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="535"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="543"/>
         <source>Not tuned</source>
         <translation>Ikke tuned</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="538"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="546"/>
         <source>memory</source>
         <translation>Hukommelse</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="542"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="550"/>
         <source>Refused by the radio</source>
         <translation>Nægtet af radioen</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="582"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="590"/>
         <source>Mutes the speaker in the radio&apos;s front panel.
 Line-out and headphones are left alone, and the
 DAX audio MSHV decodes is unaffected.</source>
@@ -459,7 +459,7 @@ Line-out og hovedtelefoner påvirkes ikke, og den
 DAX-lyd, som MSHV afkoder, forbliver uændret.</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="585"/>
+        <location filename="../HvRigControl/HvRigCat/network/flexpanel.cpp" line="593"/>
         <source>has no front panel speaker.
 This control is for M series radios.</source>
         <translation>har ikke noget front højtaler
@@ -516,73 +516,73 @@ Denne kontrol er for M serien af radioer.</translation>
 <context>
     <name>HvEditW</name>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="423"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="426"/>
         <source>Date UTC Start</source>
         <translation>Dato UTC Start</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="430"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="433"/>
         <source>End</source>
         <translation>Slut</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="437"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="440"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="450"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="453"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="486"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="489"/>
         <source>CALLSIGN</source>
         <translation>Kaldesignal</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="511"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="514"/>
         <source>LOCATOR</source>
         <translation>LOCATOR</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="518"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="521"/>
         <source>Propagation</source>
         <translation>Forhold</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="529"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="532"/>
         <source>Sat Mode</source>
         <translation>Sat Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="540"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="543"/>
         <source>Satellite</source>
         <translation>Satellit</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="572"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="575"/>
         <source>COMMENT</source>
         <translation>Kommentar</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="552"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="588"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="555"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="591"/>
         <source>Frequency In</source>
         <translation>Frevens I</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="624"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="627"/>
         <source>Contest Name</source>
         <translation>Contest Navn</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="635"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="638"/>
         <source>Transmitter</source>
         <translation>Sender</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="877"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="880"/>
         <source>The starting Date and Time have to be earlier than the End Date and Time</source>
         <translation>Start Dato og Tid skal være tidligere end Slut Dato og Tid</translation>
     </message>
@@ -818,62 +818,62 @@ Denne kontrol er for M serien af radioer.</translation>
 <context>
     <name>HvLogList</name>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>Date</source>
         <translation>Dato</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>End</source>
         <translation>Slut</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>Callsign</source>
         <translation>Kaldesignal</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>Locator</source>
         <translation>Locator</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="110"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="113"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="111"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="114"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="111"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="114"/>
         <source>Prop</source>
         <translation>Prop</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="111"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="114"/>
         <source>Comment</source>
         <translation>Kommentar</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="112"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="115"/>
         <source>Distance</source>
         <translation>Distance</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="112"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="115"/>
         <source>Satellite</source>
         <translation>Satellit</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="112"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="115"/>
         <source>Sat Mode</source>
         <translation>Sat Mode</translation>
     </message>
@@ -881,487 +881,487 @@ Denne kontrol er for M serien af radioer.</translation>
 <context>
     <name>HvLogW</name>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1115"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3256"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1118"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3259"/>
         <source>ADD TO LOG</source>
         <translation>TILFØJ TIL LOG</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1129"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1209"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1132"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1212"/>
         <source>Frequency In</source>
         <translation>Frekvens I</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1143"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1146"/>
         <source>Propagation</source>
         <translation>Propagation</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1153"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1156"/>
         <source>Sat Mode</source>
         <translation>Sat Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1164"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1167"/>
         <source>Satellite</source>
         <translation>Satellit</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1233"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1236"/>
         <source>Enable Auto Logging Info</source>
         <translation>Enable Auto Logging Info</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1259"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1262"/>
         <source>Auto Logging Info</source>
         <translation>Auto Logging Info</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1245"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1248"/>
         <source>COMMENT</source>
         <translation>KOMMENTAR</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1300"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1824"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1303"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1827"/>
         <source>Add QSO</source>
         <translation>Tilføj QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1301"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1683"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3264"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1304"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1686"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3267"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1326"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1329"/>
         <source>Please Choose</source>
         <translation>Vælg Venligst</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1342"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1755"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1345"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1758"/>
         <source>Export In Cabrillo</source>
         <translation>Eksporter Cabrillo</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1345"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1348"/>
         <source>Contest Name</source>
         <translation>Contest Navn</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1352"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1355"/>
         <source>Contest ID</source>
         <translation>Contest ID</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1367"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1370"/>
         <source>Do not filter QSOs by Contest ID (It is not recommended)</source>
         <translation>Filtrer ikke QSOér i Contest ID (Anbefales Ikke)</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1370"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1373"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1379"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1382"/>
         <source>Operator</source>
         <translation>Operatør</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1388"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1391"/>
         <source>Power</source>
         <translation>Effekt</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1397"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1400"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1407"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1410"/>
         <source>Assisted</source>
         <translation>Assisteret</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1416"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1419"/>
         <source>Overlay</source>
         <translation>Overlay</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1425"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1428"/>
         <source>Station</source>
         <translation>Station</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1434"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1437"/>
         <source>Time Category</source>
         <translation>Tid Kategori</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1443"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1452"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1446"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1455"/>
         <source>Transmitter</source>
         <translation>Sender</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1478"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1481"/>
         <source>Location</source>
         <translation>Lokation</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1482"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1485"/>
         <source>ARRL Sect. or DX</source>
         <translation>ARRL Sek eller DX</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1490"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1493"/>
         <source>Operators</source>
         <translation>Operatører</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1495"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1498"/>
         <source>Name</source>
         <translation>Navn</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1501"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1504"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1506"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1509"/>
         <source>Club</source>
         <translation>Klub</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1512"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1518"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1515"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1521"/>
         <source>Address</source>
         <translation>Adresse</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1524"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1527"/>
         <source>City</source>
         <translation>By</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1530"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1533"/>
         <source>State</source>
         <translation>Stat</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1537"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1540"/>
         <source>Zip</source>
         <translation>Postnr</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1553"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1556"/>
         <source>Country</source>
         <translation>Land</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1663"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1666"/>
         <source>Date UTC Start</source>
         <translation>Dato UTC Start</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1668"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1671"/>
         <source>End</source>
         <translation>Slut</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1681"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1684"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1715"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1718"/>
         <source>Log</source>
         <translation>Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1728"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1731"/>
         <source>   Menu   </source>
         <translation>   Menu   </translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1732"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1735"/>
         <source>Create New Log  And Back Up Old</source>
         <translation>Lav Ny Log og Back Up af den gamle</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1736"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1739"/>
         <source>Create Log Backup</source>
         <translation>Lav Log Backup</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1740"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1743"/>
         <source>Add Log</source>
         <translation>Tilføj Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1744"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1747"/>
         <source>Add ADIF To Log</source>
         <translation>Tilføj ADIF til Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1748"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1751"/>
         <source>Export Selected In ADIF</source>
         <translation>Eksporter Valgte I ADIF</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1751"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1754"/>
         <source>Export All In ADIF</source>
         <translation>Eksporter Alle I ADIF</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1759"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1762"/>
         <source>Upload Selected To</source>
         <translation>Upload valgt til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1762"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1765"/>
         <source>Use Save QSOs In ADIF Log</source>
         <translation>Brug Save QSO In ADIF Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1795"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1798"/>
         <source>DELETE SELECTED</source>
         <translation>SLET VALGTE</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1800"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1803"/>
         <source>DEFAULT SORT</source>
         <translation>DEFAULT SORTERING</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1804"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1817"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1807"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1820"/>
         <source>EDIT QSO</source>
         <translation>EDITER QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1807"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1824"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1810"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1827"/>
         <source>ADD QSO MANUALLY</source>
         <translation>TILFØJ QSO MANUELT</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1817"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1820"/>
         <source>Exit Edit Mode</source>
         <translation>Forlad Edit Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1817"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1820"/>
         <source>Apply Changes</source>
         <translation>Tilføj Ændringer</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1824"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1827"/>
         <source>Exit Add Mode</source>
         <translation>Exit Tilføj Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1831"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1832"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1834"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1835"/>
         <source>Find</source>
         <translation>Find</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1850"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="1853"/>
         <source>QSOs In Log</source>
         <translation>QSO&apos;er I Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2181"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2184"/>
         <source>The maximum number of QSOs in Log is</source>
         <translation>Det Maksimale antal QSO&apos;er i Log er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2182"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2185"/>
         <source>Your Log contains</source>
         <translation>Din Log Indeholder</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2183"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2186"/>
         <source>Please make backup of your Log and then delete a minimum of</source>
         <translation>Lav en Backup af Loggen og slet derefter et minimum af</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2183"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2186"/>
         <source>of your old QSOs.</source>
         <translation>dine gamle QSO&apos;er.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2219"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3016"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2222"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3019"/>
         <source>Adding QSOs</source>
         <translation>Tilføj QSO&apos;er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2219"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3016"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2222"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3019"/>
         <source>Please Wait, Adding QSOs</source>
         <translation>Vent Venligst, Tilføjer QSO&apos;er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2529"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2532"/>
         <source>Added</source>
         <translation>Tilføjet</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2529"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2532"/>
         <source>QSOs from ADIF to Log.</source>
         <translation>QSO&apos;er fra ADIF til Log.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2530"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2533"/>
         <source>Non-supported modes of QSOs</source>
         <translation>Ikke Understøttede Mode i QSO&apos;er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2843"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3985"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4190"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2846"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4001"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4211"/>
         <source>Please select QSO.</source>
         <translation>Vælg Venligst QSO.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2848"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2851"/>
         <source>Please select only one QSO to edit.</source>
         <translation>Vælg kun EN QSO til edit.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2919"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2922"/>
         <source>Do you want to delete the following entries from the log?</source>
         <translation>Vil du slette følgende Indtastede fra Loggen?</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2934"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2937"/>
         <source>Do you want to delete</source>
         <translation>Vil du slette</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2934"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="2937"/>
         <source>QSOs from the log?</source>
         <translation>QSO&apos;er fra loggen?</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3207"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3210"/>
         <source>From</source>
         <translation>Fra</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3208"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3211"/>
         <source>To</source>
         <translation>Til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3217"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3220"/>
         <source>Do you want to add the following entry in the log?</source>
         <translation>Vil du tilføje det indtastede til Loggen?</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3241"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3244"/>
         <source>Auto Logging Info Settings</source>
         <translation>Auto Logging Info Indstillinger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3252"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3255"/>
         <source>Close</source>
         <translation>Luk</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3788"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3804"/>
         <source>Save QSOs In Backup File</source>
         <translation>Gemmer QSO&apos;er i Backup Fil</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3789"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3805"/>
         <source>Save QSOs And Create New Log</source>
         <translation>Gemmer QSO&apos;er og Laver Ny Log</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3791"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3807"/>
         <source>Please Wait</source>
         <translation>Vent Venligst</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3822"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3838"/>
         <source>QSOs Have Been Successfully Saved In MSHV Log Format.</source>
         <translation>QSO&apos;erne er blevet gemt i MSHV Log Format.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3823"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3839"/>
         <source>QSOs Have Been Successfully Saved In MSHV Log Format  And A New Log Has Been Created.</source>
         <translation>QSO&apos;erne er blevet Gemt i MSHV Log Format oa en der er lavet en ny Log.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3825"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4165"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4762"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3841"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4181"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4801"/>
         <source>Full Path And File Name is</source>
         <translation>Fuld sti og filnavn er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="3995"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4011"/>
         <source>No QSO In List.</source>
         <translation>Ingen QSO&apos;er i Listen.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4111"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4459"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4127"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4498"/>
         <source>Export QSOs</source>
         <translation>Eksport QSO&apos;er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4111"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4459"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4127"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4498"/>
         <source>Please Wait, Export QSOs</source>
         <translation>Vent, Eksporterer QSO&apos;er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4164"/>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4761"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4180"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4800"/>
         <source>Successfully Exported</source>
         <translation>Eksporteret</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4164"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4180"/>
         <source>QSOs In ADIF Format.</source>
         <translation>QSO&apos;er i ADIF Format.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4199"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4220"/>
         <source>Upload QSOs</source>
         <translation>Upload QSOs</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4199"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4220"/>
         <source>Please Wait, Uploading QSOs</source>
         <translation>Vent Uploader QSOer</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4340"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4361"/>
         <source>Please select Contest Name.</source>
         <translation>Vælg Venligst Contest Navn.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4346"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4367"/>
         <source>The starting Date and Time have to be earlier than the End Date and Time</source>
         <translation>Start Dato og Tid skal være tidligere end Slut Dato og Tid</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4373"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4403"/>
         <source>No QSOs In Log For</source>
         <translation>Ingen QSO&apos;er i Loggen for</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4761"/>
+        <location filename="../HvTxW/HvLogW/hvlogw.cpp" line="4800"/>
         <source>QSOs In Cabrillo Format.</source>
         <translation>QSO&apos;er i Cabrillo Format.</translation>
     </message>
@@ -1481,19 +1481,19 @@ Hvis du er i Mode MSK144, er de tilladte aktivitetstyper kun:</translation>
 <context>
     <name>HvQrg</name>
     <message>
-        <location filename="../HvTxW/hvinle.cpp" line="1099"/>
+        <location filename="../HvTxW/hvinle.cpp" line="1103"/>
         <source>Random QRG: Is OFF</source>
         <translation>Tilfældig QRG: Er OFF</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvinle.cpp" line="1100"/>
+        <location filename="../HvTxW/hvinle.cpp" line="1104"/>
         <source>Random QRG: Is ON For TX7
  TX = </source>
         <translation>Tilfældig QRG: Er ON For TX7
  TX = </translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvinle.cpp" line="1101"/>
+        <location filename="../HvTxW/hvinle.cpp" line="1105"/>
         <source>Random QRG: For MSK And FSK
  If CAT Is Active</source>
         <translation>Tilfældig QRG For MSK og FSK
@@ -1523,22 +1523,22 @@ Hvis CAT er Aktiv</translation>
 <context>
     <name>HvRadList</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="777"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="855"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="777"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="855"/>
         <source>Antenna Description</source>
         <translation>Antenne Beskrivelse</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="777"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="855"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="777"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="855"/>
         <source>Frequency In</source>
         <translation>Frekvens I</translation>
     </message>
@@ -1546,169 +1546,169 @@ Hvis CAT er Aktiv</translation>
 <context>
     <name>HvRigControl</name>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="60"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="57"/>
         <source>Interface Control</source>
         <translation>Interface Kontrol</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="75"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="72"/>
         <source>TUNE RIG Freq/Mode Only By Pressing Button F</source>
         <translation>Tune Rig Freq/Mode Ved kun at trykke på F knap</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="78"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="75"/>
         <source>TUNE RIG Freq/Mode From Mode</source>
         <translation>Tune Rig Freq/Mode fra Mode</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="95"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="99"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="280"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="602"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="650"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="92"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="96"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="277"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="599"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="647"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="218"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="613"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="215"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="610"/>
         <source>Baud Rate</source>
         <translation>Baud Rate</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="278"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="275"/>
         <source>Disconnected</source>
         <translation>Disconnected</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="279"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="276"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="281"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1144"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="278"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1145"/>
         <source>Connect</source>
         <translation>Connect</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="283"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="280"/>
         <source>Channels</source>
         <translation>Kanaler</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="289"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="286"/>
         <source>Samples</source>
         <translation>Eksempler</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="296"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="293"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="304"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="301"/>
         <source>Audio Sample Rate</source>
         <translation>Audio Sample Rate</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="386"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="383"/>
         <source>Network</source>
         <translation>Netværk</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="401"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="620"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="398"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="617"/>
         <source>PTT Method</source>
         <translation>PTT Metode</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="404"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="621"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="401"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="618"/>
         <source>PTT Via RTS</source>
         <translation>PTT via RTS</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="406"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="623"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="403"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="620"/>
         <source>PTT Via DTR</source>
         <translation>PTT via DTR</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="407"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="404"/>
         <source>PTT Via CAT COMMAND</source>
         <translation>PTT Via CAT kommandoer</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="408"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="405"/>
         <source>PTT OFF</source>
         <translation>PTT OFF</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="411"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="408"/>
         <source>Enable Read RTS ON</source>
         <translation>Enable Læs RTS ON</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="412"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="409"/>
         <source>Enable Read DTR ON</source>
         <translation>Enable Læs DTR ON</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="444"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="633"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1420"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1633"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1640"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2456"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="441"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="630"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1425"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1638"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1645"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2461"/>
         <source>START PTT TEST    NO PORT SELECTED</source>
         <translation>START PTT TEST    INGEN PORT VALGT</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="469"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="466"/>
         <source>Selected Constant TX  Audio Frequency</source>
         <translation>Konstant TX Audio Frekvens Valgt</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="470"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="467"/>
         <source>(RIG frequency must be readable &amp;&amp; writable via CAT)</source>
         <translation>(Radio frekvens skal kunne læses &amp;&amp; skrives via CAT)</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="471"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="468"/>
         <source>Use Selected Constant TX  Audio Frequency</source>
         <translation>Bruger Valgt Konstant TX Audio Frekvens</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="473"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="896"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="900"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="470"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="893"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="897"/>
         <source>Select  Audio Frequency</source>
         <translation>Vælg  Audio Frekvens</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="521"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="663"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="518"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="660"/>
         <source>Off</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="523"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="520"/>
         <source>Sum</source>
         <translation>Sum</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="524"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="521"/>
         <source>Subtract</source>
         <translation>Subtract</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="529"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="526"/>
         <source>Frequency In</source>
         <translation>Frekvens I</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="550"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="547"/>
         <source>How to set: 1. In Interface Control set Port to None.
 2. Choose your band from the Band Menu.
 3. In Interface Control set up your Transverter or RIG offset.
@@ -1719,78 +1719,78 @@ Hvis CAT er Aktiv</translation>
 4. I Interface Kontrol vælg Port for at starte Kommunikation.</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="556"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2211"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="553"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2216"/>
         <source>Transverter Local Oscillator Or RIG Offset:   For Band</source>
         <translation>Transverter Lokal Oscillator Eller Radio Offset:   For Bånd</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="662"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="659"/>
         <source>Tx Watchdog</source>
         <translation>TX-Vagthund</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="666"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="663"/>
         <source>In Time</source>
         <translation>I Tid</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="667"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="664"/>
         <source>In Number Of TX Periods</source>
         <translation>I Antal TX Perioder</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="670"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="667"/>
         <source>minutes</source>
         <translation>minutter</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="679"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="676"/>
         <source>Periods</source>
         <translation>Perioder</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="997"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1109"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1240"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1411"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1549"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2424"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2451"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2518"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="994"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1110"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1241"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1416"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1554"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2429"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2456"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2523"/>
         <source>START PTT TEST</source>
         <translation>START PTT TEST</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1014"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1011"/>
         <source>START PTT TEST    FAILED TO START OMNIRIG</source>
         <translation>START PTT TEST    FEJL START AF OMNIRIG</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1105"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1106"/>
         <source>Disconnect</source>
         <translation>Disconnect</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1125"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1126"/>
         <source>Wait</source>
         <translation>Vent</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1232"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2416"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1233"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2421"/>
         <source>STOP PTT TEST</source>
         <translation>STOP PTT TEST</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1421"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2457"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1426"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2462"/>
         <source>START PTT TEST    PORT</source>
         <translation>START PTT TEST    PORT</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1421"/>
-        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2457"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="1426"/>
+        <location filename="../HvRigControl/hvrigcontrol.cpp" line="2462"/>
         <source>IS BUSY</source>
         <translation>ER OPTAGET</translation>
     </message>
@@ -1806,7 +1806,7 @@ Hvis CAT er Aktiv</translation>
 <context>
     <name>HvSpinBoxDt</name>
     <message>
-        <location filename="../HvTxW/hvspinbox.cpp" line="24"/>
+        <location filename="../HvTxW/hvspinbox.cpp" line="26"/>
         <source>CLR DT</source>
         <translation>Slet DT</translation>
     </message>
@@ -1840,23 +1840,25 @@ Max Time or Max Periods</source>
 <context>
     <name>HvTcpClient</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="94"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="156"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="97"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="185"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="203"/>
         <source>Connected to</source>
         <translation>Connected til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="156"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="185"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="203"/>
         <source>and logged in as</source>
         <translation>og logget in som</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="165"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="195"/>
         <source>Registered</source>
         <translation>Registreret</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="99"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="103"/>
         <source>Disconnected</source>
         <translation>Disconnected</translation>
     </message>
@@ -1890,8 +1892,8 @@ Max Time or Max Periods</source>
     </message>
     <message>
         <location filename="../HvTxW/hvtxw.cpp" line="724"/>
-        <location filename="../HvTxW/hvtxw.cpp" line="3576"/>
-        <location filename="../HvTxW/hvtxw.cpp" line="3589"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="3606"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="3619"/>
         <source>AUTO IS OFF</source>
         <translation>AUTO TX ER OFF</translation>
     </message>
@@ -2011,7 +2013,7 @@ Max Time or Max Periods</source>
     </message>
     <message>
         <location filename="../HvTxW/hvtxw.cpp" line="1784"/>
-        <location filename="../HvTxW/hvtxw.cpp" line="2562"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="2566"/>
         <source>Please set valid call sign</source>
         <translation>Indsæt et valid kaldesignal</translation>
     </message>
@@ -2084,17 +2086,17 @@ Max Time or Max Periods</source>
         <translation>Du har allerede et Call i køen</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvtxw.cpp" line="2569"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="2573"/>
         <source>Please set valid locator</source>
         <translation>Indsæt en valid locator</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvtxw.cpp" line="3598"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="3628"/>
         <source>AUTO IS ON</source>
         <translation>AUTO ER ON</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvtxw.cpp" line="4924"/>
+        <location filename="../HvTxW/hvtxw.cpp" line="4974"/>
         <source>Are you sure you want to spot your call</source>
         <translation>Er du sikker på du vil Spotte dit kaldesignal</translation>
     </message>
@@ -2207,7 +2209,12 @@ Max Time or Max Periods</source>
         <translation>Calls</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="81"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="79"/>
+        <source>Locator in message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="83"/>
         <source>(Call: Minimum 3 Characters)</source>
         <translation>Call: Minimum 3 karakerer</translation>
     </message>
@@ -2235,7 +2242,7 @@ Max Time or Max Periods</source>
     </message>
     <message>
         <location filename="../HvTextColor/hvtxtcolor.cpp" line="67"/>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="451"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="456"/>
         <source>Grid 4&amp;&amp;6/6</source>
         <translation>Grid 4&amp;&amp;6/6</translation>
     </message>
@@ -2250,78 +2257,78 @@ Max Time or Max Periods</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="134"/>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="135"/>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="136"/>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="137"/>
         <location filename="../HvTextColor/hvtxtcolor.cpp" line="138"/>
         <location filename="../HvTextColor/hvtxtcolor.cpp" line="139"/>
         <location filename="../HvTextColor/hvtxtcolor.cpp" line="140"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="141"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="142"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="143"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="144"/>
         <source>COLOR</source>
         <translation>FARVE</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="142"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="146"/>
         <source>SET DEFAULT COLORS</source>
         <translation>SET DEFAULT FARVER</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="149"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="153"/>
         <source>SECTION : My Call</source>
         <translation>SEKTION : Mit Call</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="157"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="161"/>
         <source>SECTION : His Call</source>
         <translation>SEKTION : Hans Call</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="165"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="169"/>
         <source>SECTION 1:</source>
         <translation>SEKTION 1:</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="205"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="209"/>
         <source>SECTION 2: QSO B4, Band Mode, will change filter Warn Me If QSO B4</source>
         <translation>SEKTION 2: QSO B4, Bånd Mode, vil skifte filter Advar mig hvis QSO B4</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="273"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="277"/>
         <source>Choose Section 1 Color</source>
         <translation>Vælg Sektion 1 Farver</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="280"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="284"/>
         <source>Choose QSO B4 Call in message Color</source>
         <translation>Vælg QSO B4 Call i meddelse Farve</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="287"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="291"/>
         <source>Choose B4 Grid in message Color</source>
         <translation>Vælg B4 Grid meddelse Farve</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="294"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="298"/>
         <source>Choose Transmitted message Color</source>
         <translation>Vælg transmiteret message Farve</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="301"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="305"/>
         <source>Choose QSY message Color</source>
         <translation>Vælg QSY meddelse Farve</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="308"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="312"/>
         <source>Choose My Call in message Color</source>
         <translation>Vælg Mit Call farve i meddelse</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="315"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="319"/>
         <source>Choose His Call in message Color</source>
         <translation>Vælg Farve for Hans Call</translation>
     </message>
     <message>
-        <location filename="../HvTextColor/hvtxtcolor.cpp" line="453"/>
+        <location filename="../HvTextColor/hvtxtcolor.cpp" line="458"/>
         <source>Grid 6/4&amp;&amp;6</source>
         <translation>Grid 6/4&amp;&amp;6</translation>
     </message>
@@ -2370,663 +2377,663 @@ Max Time or Max Periods</source>
 <context>
     <name>Main_Ms</name>
     <message>
-        <location filename="../main_ms.cpp" line="297"/>
+        <location filename="../main_ms.cpp" line="313"/>
         <source>FlexRadio forward power and SWR</source>
         <translation>FlexRadio forward power og SWR</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="302"/>
+        <location filename="../main_ms.cpp" line="318"/>
         <source>FlexRadio meters, antenna and mode</source>
         <translation>Flexradio metre, antenne og mode</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="422"/>
+        <location filename="../main_ms.cpp" line="443"/>
         <source>Generate Messages For Test Tones</source>
         <translation>Generer Meddelse For Test Toner</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="425"/>
+        <location filename="../main_ms.cpp" line="446"/>
         <source>Time Synchronization</source>
         <translation>Tids Synkronisering</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="429"/>
+        <location filename="../main_ms.cpp" line="450"/>
         <source>Online Time Check</source>
         <translation>Online Tids Kontrol</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="432"/>
+        <location filename="../main_ms.cpp" line="453"/>
         <source>Font Settings</source>
         <translation>Font Indstillinger</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="436"/>
+        <location filename="../main_ms.cpp" line="457"/>
         <source>Text Highlight</source>
         <translation>Tekst Highlight</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="439"/>
+        <location filename="../main_ms.cpp" line="460"/>
         <source>Options</source>
         <translation>Options</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="454"/>
+        <location filename="../main_ms.cpp" line="490"/>
         <source>Network Configuration</source>
         <translation>Netværks Konfiguration</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="455"/>
+        <location filename="../main_ms.cpp" line="491"/>
         <source>Radio And Frequencies Configuration</source>
         <translation>Radio og Frekvens Konfiguration</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="467"/>
+        <location filename="../main_ms.cpp" line="503"/>
         <source>Decode Lists Options</source>
         <translation>Dekodet Liste Options</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="480"/>
+        <location filename="../main_ms.cpp" line="516"/>
         <source>Use Two Decode Lists</source>
         <translation>Brug To Dekodet Liste</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="485"/>
+        <location filename="../main_ms.cpp" line="521"/>
         <source>Double Click On Call Sets Auto Is On</source>
         <translation>Dobbel Klik På Call Sætter Auto til On</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="489"/>
+        <location filename="../main_ms.cpp" line="525"/>
         <source>New decode period to clear Message List</source>
         <translation>Ny dekode periode sletter Meddelses liste</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="493"/>
+        <location filename="../main_ms.cpp" line="529"/>
         <source>Single Click On Call Shows Country Info</source>
         <translation>Enkel klik på Call viser Lande Info</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="497"/>
+        <location filename="../main_ms.cpp" line="533"/>
         <source>Show/Hide Time Column</source>
         <translation>Vis/Skjul Tids kolonne</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="501"/>
+        <location filename="../main_ms.cpp" line="537"/>
         <source>Show/Hide Country Column</source>
         <translation>Vis/Skjul Lande Kolonne</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="504"/>
+        <location filename="../main_ms.cpp" line="540"/>
         <source>Show/Hide Distance Column</source>
         <translation>Vis/skjul Distance Kolonne</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="507"/>
+        <location filename="../main_ms.cpp" line="543"/>
         <source>Show/Hide Frequency Column</source>
         <translation>Vis/skjul Freq kolonne</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="524"/>
+        <location filename="../main_ms.cpp" line="560"/>
         <source>Decode List Filters</source>
         <translation>Dekode Liste Filtre</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="534"/>
+        <location filename="../main_ms.cpp" line="570"/>
         <source>Log Options</source>
         <translation>Log Options</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="537"/>
+        <location filename="../main_ms.cpp" line="573"/>
         <source>Log Automatically QSO</source>
         <translation>Log Automatisk QSO</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="541"/>
+        <location filename="../main_ms.cpp" line="577"/>
         <source>Prompt Me To Log QSO</source>
         <translation>Promt mig for at Logge QSO</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="546"/>
+        <location filename="../main_ms.cpp" line="582"/>
         <source>Warn Me If QSO Before</source>
         <translation>Advar mig hvis QSO B4</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="550"/>
+        <location filename="../main_ms.cpp" line="586"/>
         <source>Log QSO Start Date,Time = End Date,Time</source>
         <translation>Log QSO Start Dato, Tid = End Dato, Tid</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="555"/>
+        <location filename="../main_ms.cpp" line="591"/>
         <source>Turn Auto Comments Off</source>
         <translation>Slå Auto kommentarer fra</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="559"/>
+        <location filename="../main_ms.cpp" line="595"/>
         <source>Auto Logging Info Settings</source>
         <translation>Auto Logging Info Indstillinger</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="564"/>
+        <location filename="../main_ms.cpp" line="600"/>
         <source>Other Options</source>
         <translation>Andre Options</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="567"/>
+        <location filename="../main_ms.cpp" line="603"/>
         <source>Skip Tx1</source>
         <translation>Skip TX1</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="567"/>
+        <location filename="../main_ms.cpp" line="603"/>
         <source>Uncheck for DXpedition</source>
         <translation>Uncheck for DXpedition</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="572"/>
+        <location filename="../main_ms.cpp" line="608"/>
         <source>Use Queue (For Contest Activitiеs Only)</source>
         <translation>Brug Kø (Kun for Contest Aktivitet)</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="578"/>
-        <location filename="../main_ms.cpp" line="582"/>
+        <location filename="../main_ms.cpp" line="614"/>
+        <location filename="../main_ms.cpp" line="618"/>
         <source>Recognize Period</source>
         <translation>Genkend Periode</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="589"/>
+        <location filename="../main_ms.cpp" line="625"/>
         <source>View JT65 DF Axis On Display</source>
         <translation>Vis JT65 Akse På Display</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="595"/>
+        <location filename="../main_ms.cpp" line="631"/>
         <source>Turn Off JT65 Display Markers</source>
         <translation>Slå JT65 Display Markører Fra</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="601"/>
+        <location filename="../main_ms.cpp" line="637"/>
         <source>Turn On Mouse Markers</source>
         <translation>Slå Musemarkør til</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="605"/>
+        <location filename="../main_ms.cpp" line="641"/>
         <source>Turn On RX Markers</source>
         <translation>RX Musemarkør ON</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="610"/>
+        <location filename="../main_ms.cpp" line="646"/>
         <source>Turn On TX Markers</source>
         <translation>TX Musemarkør ON</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="632"/>
+        <location filename="../main_ms.cpp" line="668"/>
         <source>Manually Add Calls To Queue By Double Click</source>
         <translation>Manuel tilføje et call til Køen ved at Dobbelt Klikke</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="650"/>
-        <location filename="../main_ms.cpp" line="653"/>
+        <location filename="../main_ms.cpp" line="686"/>
+        <location filename="../main_ms.cpp" line="689"/>
         <source>Mode Switcher Buttons</source>
         <translation>Mode Switch Knapper</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="650"/>
+        <location filename="../main_ms.cpp" line="686"/>
         <source>Choose Modes</source>
         <translation>Vælg Modes</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="651"/>
+        <location filename="../main_ms.cpp" line="687"/>
         <source>USE MODE SWITCHER</source>
         <translation>Brug Mode Switch</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="665"/>
-        <location filename="../main_ms.cpp" line="668"/>
+        <location filename="../main_ms.cpp" line="701"/>
+        <location filename="../main_ms.cpp" line="704"/>
         <source>Band Switcher Buttons</source>
         <translation>Bånd Skift Kanpper</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="665"/>
+        <location filename="../main_ms.cpp" line="701"/>
         <source>Choose Bands</source>
         <translation>Vælg Bånd</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="666"/>
+        <location filename="../main_ms.cpp" line="702"/>
         <source>USE BAND SWITCHER</source>
         <translation>Brug Bånd Skifter</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="684"/>
+        <location filename="../main_ms.cpp" line="720"/>
         <source>View Astronomical Data</source>
         <translation>Vis Astronomiske Data</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="691"/>
+        <location filename="../main_ms.cpp" line="727"/>
         <source>ASeq: Reply to the Most Distant.</source>
         <translation>ASeq:Svar længst afstand.</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="697"/>
+        <location filename="../main_ms.cpp" line="733"/>
         <source>TX Confirmation If 73 Or RR73</source>
         <translation>TX Bekræftigelse hvis 73 eller RR73</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="707"/>
+        <location filename="../main_ms.cpp" line="743"/>
         <source>Auto RESET QSO at end</source>
         <translation>Auto RESET QSO ved slut</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="715"/>
+        <location filename="../main_ms.cpp" line="751"/>
         <source>Monitor ON At Startup</source>
         <translation>Monitor ON ved Start</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="836"/>
+        <location filename="../main_ms.cpp" line="872"/>
         <source>File</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="841"/>
+        <location filename="../main_ms.cpp" line="883"/>
         <source>Overwrite Locator Database</source>
         <translation>Overskriv Locator Database</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="852"/>
-        <location filename="../main_ms.cpp" line="861"/>
+        <location filename="../main_ms.cpp" line="898"/>
+        <location filename="../main_ms.cpp" line="907"/>
         <source>Palette</source>
         <translation>Palette</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="854"/>
+        <location filename="../main_ms.cpp" line="900"/>
         <source>Default BW</source>
         <translation>Default BW</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="856"/>
+        <location filename="../main_ms.cpp" line="902"/>
         <source>Default Color</source>
         <translation>Default Farve</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="864"/>
+        <location filename="../main_ms.cpp" line="910"/>
         <source>Custom Palette</source>
         <translation>Brugerdefineret  Palette</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="873"/>
+        <location filename="../main_ms.cpp" line="919"/>
         <source>Custom Palette Editor</source>
         <translation>Brugerdefineret Palette Editor</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="878"/>
+        <location filename="../main_ms.cpp" line="924"/>
         <source>Dark Style</source>
         <translation>Dark Style</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="888"/>
+        <location filename="../main_ms.cpp" line="934"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="917"/>
+        <location filename="../main_ms.cpp" line="963"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="951"/>
-        <location filename="../main_ms.cpp" line="952"/>
+        <location filename="../main_ms.cpp" line="997"/>
+        <location filename="../main_ms.cpp" line="998"/>
         <source>Help</source>
         <translation>Hjælp</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="964"/>
+        <location filename="../main_ms.cpp" line="1019"/>
         <source>Beacon List</source>
         <translation>Beacon Liste</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="968"/>
-        <location filename="../main_ms.cpp" line="970"/>
+        <location filename="../main_ms.cpp" line="1023"/>
+        <location filename="../main_ms.cpp" line="1025"/>
         <source>MS Procedures</source>
         <translation>MS Procedurer</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="974"/>
-        <location filename="../main_ms.cpp" line="976"/>
+        <location filename="../main_ms.cpp" line="1029"/>
+        <location filename="../main_ms.cpp" line="1031"/>
         <source>About</source>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="991"/>
+        <location filename="../main_ms.cpp" line="1046"/>
         <source>Decode</source>
         <translation>Dekode</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="998"/>
+        <location filename="../main_ms.cpp" line="1053"/>
         <source>Threads</source>
         <translation>Threads</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1000"/>
+        <location filename="../main_ms.cpp" line="1055"/>
         <source>Only 1</source>
         <translation>Kun 1</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1002"/>
-        <location filename="../main_ms.cpp" line="1004"/>
-        <location filename="../main_ms.cpp" line="1006"/>
-        <location filename="../main_ms.cpp" line="1008"/>
-        <location filename="../main_ms.cpp" line="1010"/>
-        <location filename="../main_ms.cpp" line="1018"/>
-        <location filename="../main_ms.cpp" line="1019"/>
-        <location filename="../main_ms.cpp" line="1020"/>
-        <location filename="../main_ms.cpp" line="1021"/>
-        <location filename="../main_ms.cpp" line="1022"/>
+        <location filename="../main_ms.cpp" line="1057"/>
+        <location filename="../main_ms.cpp" line="1059"/>
+        <location filename="../main_ms.cpp" line="1061"/>
+        <location filename="../main_ms.cpp" line="1063"/>
+        <location filename="../main_ms.cpp" line="1065"/>
+        <location filename="../main_ms.cpp" line="1073"/>
+        <location filename="../main_ms.cpp" line="1074"/>
+        <location filename="../main_ms.cpp" line="1075"/>
+        <location filename="../main_ms.cpp" line="1076"/>
+        <location filename="../main_ms.cpp" line="1077"/>
         <source>Max</source>
         <translation>Maks</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1018"/>
-        <location filename="../main_ms.cpp" line="1019"/>
-        <location filename="../main_ms.cpp" line="1020"/>
-        <location filename="../main_ms.cpp" line="1021"/>
-        <location filename="../main_ms.cpp" line="1022"/>
+        <location filename="../main_ms.cpp" line="1073"/>
+        <location filename="../main_ms.cpp" line="1074"/>
+        <location filename="../main_ms.cpp" line="1075"/>
+        <location filename="../main_ms.cpp" line="1076"/>
+        <location filename="../main_ms.cpp" line="1077"/>
         <source>Do Not Use If TXing</source>
         <translation>Brug ikke Hvis du er i TX</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1025"/>
+        <location filename="../main_ms.cpp" line="1080"/>
         <source>Fast</source>
         <translation>Hurtig</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1027"/>
+        <location filename="../main_ms.cpp" line="1082"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1029"/>
+        <location filename="../main_ms.cpp" line="1084"/>
         <source>Deep</source>
         <translation>Dyb</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1036"/>
+        <location filename="../main_ms.cpp" line="1091"/>
         <source>Use Three-stage Decoding</source>
         <translation>Brug 3-Trins Dekodning</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1040"/>
+        <location filename="../main_ms.cpp" line="1095"/>
         <source>Use</source>
         <translation>Brug</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1043"/>
+        <location filename="../main_ms.cpp" line="1098"/>
         <source>Parameters</source>
         <translation>Parameter</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1047"/>
+        <location filename="../main_ms.cpp" line="1102"/>
         <source>Decoder Cycles 1</source>
         <translation>Decoder Cycles 1</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1049"/>
+        <location filename="../main_ms.cpp" line="1104"/>
         <source>Decoder Cycles 2</source>
         <translation>Decoder Cycles 2</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1051"/>
+        <location filename="../main_ms.cpp" line="1106"/>
         <source>Decoder Cycles 3</source>
         <translation>Decoder Cycles 3</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1055"/>
+        <location filename="../main_ms.cpp" line="1110"/>
         <source>Sensitivity Minimum</source>
         <translation>Følsomhed Minimum</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1057"/>
+        <location filename="../main_ms.cpp" line="1112"/>
         <source>Sensitivity Use Low Thresholds</source>
         <translation>Følsomhed Brug Lav Thresholds</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1059"/>
+        <location filename="../main_ms.cpp" line="1114"/>
         <source>Sensitivity Use Subpass</source>
         <translation>Følsomhed Brug Subpass</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1064"/>
+        <location filename="../main_ms.cpp" line="1119"/>
         <source>MSK RX Equalization Off</source>
         <translation>MSK RX-udligning OFF</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1066"/>
+        <location filename="../main_ms.cpp" line="1121"/>
         <source>MSK RX Equalization Static</source>
         <translation>MSK RX-udligning Statisk</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1068"/>
+        <location filename="../main_ms.cpp" line="1123"/>
         <source>MSK RX Equalization Dynamic</source>
         <translation>MSK RX-udligning Dynamisk</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1070"/>
+        <location filename="../main_ms.cpp" line="1125"/>
         <source>MSK RX Equalization S And D</source>
         <translation>MSK RX-udligning S Og D</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1080"/>
+        <location filename="../main_ms.cpp" line="1135"/>
         <source>Aggressive Levels</source>
         <translation>Aggressive niveauer</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1105"/>
+        <location filename="../main_ms.cpp" line="1160"/>
         <source>Check for VHF/UHF Uncheck for HF Features</source>
         <translation>Marker for VHF/UHF Ingen Markering for HF Funktioner</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1116"/>
+        <location filename="../main_ms.cpp" line="1171"/>
         <source>Enable Averaging</source>
         <translation>Aktiver Middelværdi</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1120"/>
+        <location filename="../main_ms.cpp" line="1175"/>
         <source>Auto Clear Averaging After Decode</source>
         <translation>Auto Clear Middelværdier Efter Dekodning</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1127"/>
+        <location filename="../main_ms.cpp" line="1182"/>
         <source>Enable Deep Search</source>
         <translation>Aktiver Dyb Søgning</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1140"/>
+        <location filename="../main_ms.cpp" line="1195"/>
         <source>Enable AP</source>
         <translation>Aktiver AP</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1152"/>
-        <location filename="../main_ms.cpp" line="1170"/>
+        <location filename="../main_ms.cpp" line="1207"/>
+        <location filename="../main_ms.cpp" line="1225"/>
         <source>Single Decoded Signal</source>
         <translation>Enkel Dekodet Signal</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1158"/>
+        <location filename="../main_ms.cpp" line="1213"/>
         <source>Use Drift Correction</source>
         <translation>Brug Drift Korrfektion</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1164"/>
+        <location filename="../main_ms.cpp" line="1219"/>
         <source>Decode After EME Delay</source>
         <translation>Dekod Efter EME Delay</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1172"/>
+        <location filename="../main_ms.cpp" line="1227"/>
         <source>Max 4 Decoded Signals</source>
         <translation>Maks 4 Dekodede Signaler</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1174"/>
+        <location filename="../main_ms.cpp" line="1229"/>
         <source>Max 8 Decoded Signals</source>
         <translation>Maks 8 Dekodede Signaler</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1176"/>
+        <location filename="../main_ms.cpp" line="1231"/>
         <source>Max 16 Decoded Signals</source>
         <translation>Maks 16 Dekodede Signaler</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1178"/>
+        <location filename="../main_ms.cpp" line="1233"/>
         <source>Max 32 Decoded Signals</source>
         <translation>Maks 32 Dekodede Signaler</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1281"/>
+        <location filename="../main_ms.cpp" line="1336"/>
         <source>STOP MONITOR</source>
         <translation>STOP MONITOR</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1285"/>
+        <location filename="../main_ms.cpp" line="1340"/>
         <source>MONITOR</source>
         <translation>MONITOR</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1291"/>
+        <location filename="../main_ms.cpp" line="1346"/>
         <source>STOP TX</source>
         <translation>STOP TX</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1295"/>
-        <location filename="../main_ms.cpp" line="3531"/>
+        <location filename="../main_ms.cpp" line="1350"/>
+        <location filename="../main_ms.cpp" line="3592"/>
         <source>CLEAR MESSAGES</source>
         <translation>SLET MEDDELSER</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1301"/>
+        <location filename="../main_ms.cpp" line="1356"/>
         <source>CLR RX FREQ MSG</source>
         <translation>SLET RX FREKV MSG</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1305"/>
+        <location filename="../main_ms.cpp" line="1360"/>
         <source>RESET QSO</source>
         <translation>RESET QSO</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1310"/>
+        <location filename="../main_ms.cpp" line="1365"/>
         <source>TUNE</source>
         <translation>TUNE</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1319"/>
-        <location filename="../main_ms.cpp" line="1340"/>
-        <location filename="../main_ms.cpp" line="1346"/>
-        <location filename="../main_ms.cpp" line="2214"/>
-        <location filename="../main_ms.cpp" line="2219"/>
-        <location filename="../main_ms.cpp" line="2223"/>
+        <location filename="../main_ms.cpp" line="1374"/>
+        <location filename="../main_ms.cpp" line="1395"/>
+        <location filename="../main_ms.cpp" line="1401"/>
+        <location filename="../main_ms.cpp" line="2269"/>
+        <location filename="../main_ms.cpp" line="2274"/>
+        <location filename="../main_ms.cpp" line="2278"/>
         <source>CLEAR AVG</source>
         <translation>SLET AVG</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1324"/>
-        <location filename="../main_ms.cpp" line="2085"/>
-        <location filename="../main_ms.cpp" line="2090"/>
-        <location filename="../main_ms.cpp" line="2095"/>
-        <location filename="../main_ms.cpp" line="2101"/>
-        <location filename="../main_ms.cpp" line="2103"/>
+        <location filename="../main_ms.cpp" line="1379"/>
+        <location filename="../main_ms.cpp" line="2140"/>
+        <location filename="../main_ms.cpp" line="2145"/>
+        <location filename="../main_ms.cpp" line="2150"/>
+        <location filename="../main_ms.cpp" line="2156"/>
+        <location filename="../main_ms.cpp" line="2158"/>
         <source>DECODE</source>
         <translation>DEKODE</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1419"/>
+        <location filename="../main_ms.cpp" line="1474"/>
         <source>Auto Dec</source>
         <translation>Auto Dec</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1426"/>
+        <location filename="../main_ms.cpp" line="1481"/>
         <source>RT Dec</source>
         <translation>RT Dec</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1457"/>
-        <location filename="../main_ms.cpp" line="1464"/>
-        <location filename="../main_ms.cpp" line="4808"/>
-        <location filename="../main_ms.cpp" line="4825"/>
+        <location filename="../main_ms.cpp" line="1512"/>
+        <location filename="../main_ms.cpp" line="1519"/>
+        <location filename="../main_ms.cpp" line="4882"/>
+        <location filename="../main_ms.cpp" line="4899"/>
         <source>SAVE DISPLAY</source>
         <translation>GEM DISPLAY</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1477"/>
+        <location filename="../main_ms.cpp" line="1532"/>
         <source>Flatten Display</source>
         <translation>Udglat Display</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1491"/>
+        <location filename="../main_ms.cpp" line="1546"/>
         <source>Auto Flatten Display</source>
         <translation>Auto Udglat Display</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1508"/>
+        <location filename="../main_ms.cpp" line="1563"/>
         <source>Speed</source>
         <translation>Speed</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1521"/>
+        <location filename="../main_ms.cpp" line="1576"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1590"/>
+        <location filename="../main_ms.cpp" line="1645"/>
         <source>Change Waterfall Size</source>
         <translation>Skift Waterfall Størrelse</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1750"/>
+        <location filename="../main_ms.cpp" line="1805"/>
         <source>To change the Style, you need to MANUALLY RESTART MSHV</source>
         <translation>For at ændre STYLE skal du MANUELT GENSTARTE MSHV</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1911"/>
+        <location filename="../main_ms.cpp" line="1966"/>
         <source>MA DXpedition</source>
         <translation>MA DXpediton</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="1912"/>
+        <location filename="../main_ms.cpp" line="1967"/>
         <source>MA Standard</source>
         <translation>MA Standard</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="3523"/>
+        <location filename="../main_ms.cpp" line="3584"/>
         <source>CLR MSG</source>
         <translation>Slet MSG</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4801"/>
+        <location filename="../main_ms.cpp" line="4875"/>
         <source>SAVE THIS</source>
         <translation>GEM DETTE</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4818"/>
+        <location filename="../main_ms.cpp" line="4892"/>
         <source>SAVE PREVIOUS</source>
         <translation>GEM FOREGÅENDE</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4856"/>
-        <location filename="../main_ms.cpp" line="4872"/>
+        <location filename="../main_ms.cpp" line="4930"/>
+        <location filename="../main_ms.cpp" line="4946"/>
         <source>File Name</source>
         <translation>Fil Navn</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4882"/>
+        <location filename="../main_ms.cpp" line="4956"/>
         <source>Open</source>
         <translation>Åbne</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4882"/>
+        <location filename="../main_ms.cpp" line="4956"/>
         <source>Files</source>
         <translation>Filer</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="4906"/>
+        <location filename="../main_ms.cpp" line="4980"/>
         <source>Open File</source>
         <translation>Åben Fil</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="5058"/>
+        <location filename="../main_ms.cpp" line="5152"/>
         <source>Windows Xp:
 1.Click on the Internet Time tab.
 2.Click on the Update Now button.
@@ -3043,7 +3050,7 @@ Windows 7,8,8.1,10:
 3. klik på knappen Opdater nu.</translation>
     </message>
     <message>
-        <location filename="../main_ms.cpp" line="5304"/>
+        <location filename="../main_ms.cpp" line="5358"/>
         <source>Multi Answering Auto Seq Protocol
 can be used only in Standard Activity Type
 Go to Options Macros and correct.</source>
@@ -3115,7 +3122,7 @@ MA DXpedition</source>
 MA DXpedition</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2533"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2553"/>
         <source>Maximum QSOs per Call</source>
         <translation>Maksimum QSO pr Call</translation>
     </message>
@@ -3196,7 +3203,7 @@ if Dist or dB column header is marked</source>
         <translation>Indstilling</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2052"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2057"/>
         <source>In Settings MA, TX Slots: It Is Set To ONE.
 Please choose another dial frequency.
 MSHV will not operate on more than one slot
@@ -3207,33 +3214,33 @@ MSHV fungerer ikke på mere end et Slot
 i standard FT8- og FT4 HF-Båndene.</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2530"/>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2558"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2550"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2578"/>
         <source>Call</source>
         <translation>Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2530"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2550"/>
         <source>Filtered By</source>
         <translation>Fliter</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2531"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2551"/>
         <source>Band</source>
         <translation>Bånd</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2532"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2552"/>
         <source>Mode</source>
         <translation>Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2558"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2578"/>
         <source>QSO Before</source>
         <translation>QSO B4</translation>
     </message>
     <message>
-        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2559"/>
+        <location filename="../HvTxW/hvmultianswermodw.cpp" line="2579"/>
         <source>Do You Want To Continue QSO?</source>
         <translation>Vil du fortsætte QSO?</translation>
     </message>
@@ -3241,73 +3248,73 @@ i standard FT8- og FT4 HF-Båndene.</translation>
 <context>
     <name>Network</name>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1958"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2193"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2211"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2225"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2249"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2264"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2278"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2293"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="682"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="911"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="929"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="943"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="967"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="982"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="996"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1011"/>
         <source>Connecting to</source>
         <translation>Connected til</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1958"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2193"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2211"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2225"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2249"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2264"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2278"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2293"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2479"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2704"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2732"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2765"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2823"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2838"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2890"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="3005"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="682"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="911"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="929"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="943"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="967"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="982"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="996"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1011"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1197"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1422"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1450"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1483"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1541"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1556"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1608"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1700"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2193"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2211"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2225"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2249"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2264"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2278"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2293"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="911"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="929"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="943"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="967"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="982"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="996"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1011"/>
         <source>Try</source>
         <translation>Prøver</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2178"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2206"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2220"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2244"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2258"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2273"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2287"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="896"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="924"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="938"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="962"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="976"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="991"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1005"/>
         <source>Error To Initialize</source>
         <translation>Initialiserings fejl</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2479"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2704"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2732"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2765"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2823"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2838"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="2890"/>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="3005"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1197"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1422"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1450"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1483"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1541"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1556"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1608"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1700"/>
         <source>Connected to</source>
         <translation>Connected til</translation>
     </message>
     <message>
-        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="1985"/>
+        <location filename="../HvRigControl/HvRigCat/network/network.cpp" line="702"/>
         <source>Disconnected</source>
         <translation>Disconnected</translation>
     </message>
@@ -3315,17 +3322,17 @@ i standard FT8- og FT4 HF-Båndene.</translation>
 <context>
     <name>PSKReporter::impl</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="324"/>
+        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="351"/>
         <source>Via UDP</source>
         <translation>Via UDP</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="325"/>
+        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="352"/>
         <source>Via TCP</source>
         <translation>Via TCP</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="331"/>
+        <location filename="../HvTxW/HvRadioNetW/pskreporterudptcp.cpp" line="358"/>
         <source>Connected to</source>
         <translation>Connected til</translation>
     </message>
@@ -3333,355 +3340,355 @@ i standard FT8- og FT4 HF-Båndene.</translation>
 <context>
     <name>RadioAndNetW</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="967"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1045"/>
         <source>Network Configuration</source>
         <translation>Netværks Konfiguration</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="977"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1055"/>
         <source>PSK Reporter Settings</source>
         <translation>PSK Reporter Indstillinger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="981"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1059"/>
         <source>Enable PSK Reporter Spotting</source>
         <translation>Aktiver PSK Reporter Spot</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="985"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1063"/>
         <source>Use TCP/UDP Protocol</source>
         <translation>Brug TCP/UDP Protokol</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="994"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1055"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1143"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1180"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1228"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1263"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1339"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1403"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1484"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1072"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1133"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1221"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1258"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1306"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1341"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1417"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1481"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1562"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="997"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1151"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1075"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1229"/>
         <source>Reconnect</source>
         <translation>Reconnect</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1009"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1069"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1146"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1183"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1231"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1266"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1341"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1406"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1486"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1087"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1147"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1224"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1261"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1309"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1344"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1419"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1484"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1564"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1032"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3027"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3052"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1110"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3111"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3136"/>
         <source>PSK Reporter Is Disabled And Disconnected</source>
         <translation>PSK Reporter er Disablet og Disconnectet</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1032"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1051"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1122"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3008"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3009"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3025"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3027"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3052"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3441"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3443"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1110"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1129"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1200"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3085"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3086"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3109"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3111"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3136"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3525"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3527"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1050"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1128"/>
         <source>DX-Spot Settings</source>
         <translation>DX-Spot Indstillinger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1051"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3011"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1129"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3088"/>
         <source>Disconnected</source>
         <translation>Disconnected</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1058"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3013"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1136"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3090"/>
         <source>Press To Connect</source>
         <translation>Tryk for Connect</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1094"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1172"/>
         <source>Telnet Clusters</source>
         <translation>Telnet Cluster</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1117"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1195"/>
         <source>UDP Broadcast Settings</source>
         <translation>UDP Broadcast Indstillinger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1122"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3443"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1200"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3527"/>
         <source>UDP Broadcast Is Disabled And Disconnected</source>
         <translation>UDP Broadcast er Disablet og Disconnectet</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1126"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1235"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1204"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1313"/>
         <source>Enable Logged QSO</source>
         <translation>Aktiver Logget QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1129"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1187"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1207"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1265"/>
         <source>Enable Logged QSO ADIF</source>
         <translation>Aktiver Logget QSO ADIF</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1132"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1210"/>
         <source>Enable Decoded Text</source>
         <translation>Aktiver Dekodet Tekst</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1165"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1243"/>
         <source>Write Status Info In To File</source>
         <translation>Skriv Status info til en fil</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1190"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1268"/>
         <source>Simplified UDP Broadcast</source>
         <translation>Simplificeret UDP Broadcast</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1221"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1237"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1299"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1315"/>
         <source>DXKeeper Formatted Message</source>
         <translation>DXKeeper Formateret Meddelse</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1221"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1299"/>
         <source>TCP Broadcast Settings</source>
         <translation>TCP Broadcast Indstillinger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1257"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1335"/>
         <source>Club Log Real-Time Upload Logged QSO</source>
         <translation>Club Log Real Time Upload Logget QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1270"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1345"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1410"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1348"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1423"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1488"/>
         <source>Post</source>
         <translation>Post</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1276"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1354"/>
         <source>E-Mail</source>
         <translation>E-Mail</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1073"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1278"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1428"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1151"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1356"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1506"/>
         <source>Password</source>
         <translation>Password</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1281"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1359"/>
         <source>Callsign</source>
         <translation>Kaldesignal</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1335"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1413"/>
         <source>QRZ Logbook Real-Time Upload Logged QSO</source>
         <translation>QRZ Logbook Real-Time Upload Logged QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1347"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1425"/>
         <source>API Key</source>
         <translation>API Key</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1399"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1477"/>
         <source>eQSL Real-Time Upload Logged QSO</source>
         <translation>eQSL Real-Time upload af Logget QSO</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1412"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1490"/>
         <source>eQSL MSG</source>
         <translation>eQSL MSG</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1426"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1504"/>
         <source>User</source>
         <translation>Bruger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1431"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1509"/>
         <source>QTH Nickname</source>
         <translation>QTH Nickname</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1492"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3974"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1570"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="4058"/>
         <source>List Servers</source>
         <translation>Server Liste</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1495"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1573"/>
         <source>Key</source>
         <translation>Key</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1501"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1579"/>
         <source>Show OTP Messages</source>
         <translation>Vis OTP Meddelse</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1566"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1644"/>
         <source>Default Standard FREQs</source>
         <translation>Default Standard FREQs</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1569"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3119"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1647"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3203"/>
         <source>N/A For This Activity Type</source>
         <translation>N/A For Denne Activitets Type</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1670"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1671"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1749"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1750"/>
         <source>Page</source>
         <translation>Side</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2636"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2715"/>
         <source>Missing: E-Mail or Password or Callsign</source>
         <translation>Mangler: E-Mail eller Pasword eller Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2215"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2362"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2461"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2294"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2441"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2540"/>
         <source>Please check your Internet connection</source>
         <translation>Check din Internetforbindelse</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1285"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1351"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1433"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1363"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1429"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1511"/>
         <source>Enable</source>
         <translation>Enable</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1479"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1557"/>
         <source>OTP Settings</source>
         <translation>OTP Settings</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1502"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1580"/>
         <source>TX OTP Key Super Fox</source>
         <translation>TX OTP Key Super Fox</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1558"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="1636"/>
         <source>Radio And Frequencies Configuration</source>
         <translation>Radio og Frekvens Konfiguration</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2119"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2276"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2461"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2198"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2355"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2540"/>
         <source>Unsuccessful upload to</source>
         <translation>IKKE Uploadet til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2464"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2543"/>
         <source>or stop uploading to</source>
         <translation>eller stop upload til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2465"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2544"/>
         <source>Unposted QSOs are in the MSHV Log directori and the filename is</source>
         <translation>Ikke sendte QSOer er i MSHV Log mappe og filnavn er</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2473"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2552"/>
         <source>Successful upload</source>
         <translation>Successfuld upload</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2474"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2553"/>
         <source>Upload accepted and queued!</source>
         <translation>Upload accepteret og sat i kø!</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2637"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2716"/>
         <source>Go to Options, Network Configuration and correct it</source>
         <translation>Gå til Options, Netværks Konfiguration og ret det</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2863"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2942"/>
         <source>Default frequencies have been changed for the</source>
         <translation>Default frekvenser er blevet ændret for</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2911"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="2990"/>
         <source>Default frequencies have been changed to</source>
         <translation>Default frekvenserne er blevet ændret til</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3018"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3095"/>
         <source>Press To Disconnect</source>
         <translation>Tryk for at Disconnecte</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3033"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3419"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3117"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3503"/>
         <source>Status: Reconnecting...</source>
         <translation>Status: Reconnecting...</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3044"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3404"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3430"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3128"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3488"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3514"/>
         <source>Status: Connecting...</source>
         <translation>Status: Connecting...</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3114"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3198"/>
         <source>Default FREQs For</source>
         <translation>Default FREQs for</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3260"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3344"/>
         <source>PSK Reporter Problem</source>
         <translation>PSK Reporter Problem</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3260"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3340"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3344"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3424"/>
         <source>Is Not A Valid Call
 Go To Menu Options Macros And Set MY CALL</source>
         <translation>Er ikke et gyldigt Call
 Gå til menuindstillinger Makroer og indstil Mit Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3261"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3345"/>
         <source>PSK Reporter Problem
 MY CALL: Is Empty
 Go To Menu Options Macros And Set MY CALL</source>
@@ -3690,12 +3697,12 @@ Mit Call:  Er Tomt
 Gå til Menu Indstillinger Macro Og Indsæt Mit Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3340"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3424"/>
         <source>DX-Spot Problem</source>
         <translation>DX Spot Problem</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3341"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3425"/>
         <source>DX-Spot Problem
 MY CALL: Is Empty
 Go To Menu Options Macros And Set MY CALL</source>
@@ -3704,7 +3711,7 @@ Mit Call: Er Tomt
 Gå til Menu Indstillinger Macro Og Indsæt Mit Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3411"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="3495"/>
         <source>Status: Disconnecting...</source>
         <translation>Status: Disconnecting...</translation>
     </message>
@@ -3809,78 +3816,78 @@ Vælg venligst andre lydindstillingerne.</translatorcomment>
 <context>
     <name>SpotDialog</name>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="221"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="299"/>
         <source>Spot Dialog</source>
         <translation>Spot Dialog</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="224"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="302"/>
         <source>My Call</source>
         <translation>Mit Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="230"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="308"/>
         <source>My Locator</source>
         <translation>Min Locator</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="236"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="314"/>
         <source>Frequency In</source>
         <translation>Frekvens I</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="248"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="326"/>
         <source>DX Call</source>
         <translation>DX Call</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="258"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="336"/>
         <source>LOOKUP</source>
         <translation>LOOKUP</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="265"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="343"/>
         <source>DX Locator</source>
         <translation>DX Locator</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="284"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="362"/>
         <source>Propagation Mode</source>
         <translation>Propagation Mode</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="317"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="395"/>
         <source>Remarks</source>
         <translation>Bemærkninger</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="330"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="408"/>
         <source>Disconnected</source>
         <translation>Disconected</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="330"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="408"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="333"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="411"/>
         <source>Try To Connect</source>
         <translation>Prøver og Connecte</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="342"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="420"/>
         <source>Send Spot</source>
         <translation>Send Spot</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="344"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="422"/>
         <source>Cancel</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="548"/>
-        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="561"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="626"/>
+        <location filename="../HvTxW/HvRadioNetW/radionetw.cpp" line="639"/>
         <source>Connected to</source>
         <translation>Connected til</translation>
     </message>
@@ -3888,12 +3895,12 @@ Vælg venligst andre lydindstillingerne.</translatorcomment>
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.cpp" line="106"/>
+        <location filename="../main.cpp" line="108"/>
         <source>Software version</source>
         <translation>Software version</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="141"/>
+        <location filename="../main.cpp" line="143"/>
         <source>Starting</source>
         <translation>Starter</translation>
     </message>

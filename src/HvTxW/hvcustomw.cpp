@@ -178,8 +178,8 @@ HvLeFreq::HvLeFreq(QWidget * parent )
         : QLineEdit(parent)
 {
     setAcceptDrops(false);//2.28
-    QRegExp rx("^[1-9][0-9.]*$");
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QRegularExpression rx("^[1-9][0-9.]*$");
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     setValidator(validator);
     setMaxLength(14);
     //le_freq->setFixedWidth(100);
@@ -380,7 +380,7 @@ void HvCatDispW::SetDefFreqGlobal()
 void HvCatDispW::SetFreq(QString frq)
 {
     //frq.append(lfrq_mod.at(x));
-    int k = frq.count();
+    int k = frq.size();
     k -= 3;
     if (k>0)
         frq.insert(k,".");//Hz 1.44

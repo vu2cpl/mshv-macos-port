@@ -169,6 +169,7 @@ private slots:
     void RbSetStaticTxF(bool f);
     void TimerTryStaticTxF();
     void TCPSPChanged(QString);
+    void intTCPSPChanged(int);
     
 ////// omnirig /////////////
 #if defined _WIN32_

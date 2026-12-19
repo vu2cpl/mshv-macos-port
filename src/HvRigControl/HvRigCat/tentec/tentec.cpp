@@ -294,9 +294,9 @@ void Tentec::set_freq(unsigned long long freq)
         }
         frq.append("\r");
 
-        for (int i = 0; i < frq.count(); i++)
+        for (int i = 0; i < frq.size(); i++)
             cmdnc[i]=frq.at(i).toLatin1();
-        emit EmitWriteCmd(cmdnc,frq.count());
+        emit EmitWriteCmd(cmdnc,frq.size());
     }
 }
 void Tentec::set_mode(QString str)
@@ -348,8 +348,8 @@ void Tentec::set_mode(QString str)
         }
         md.append("\r");
 
-        for (int i = 0; i < md.count(); i++) cmdnc[i]=md.at(i).toLatin1();
-        emit EmitWriteCmd(cmdnc,md.count()); // get native sequence
+        for (int i = 0; i < md.size(); i++) cmdnc[i]=md.at(i).toLatin1();
+        emit EmitWriteCmd(cmdnc,md.size()); // get native sequence
     }
 }
 void Tentec::get_freq()

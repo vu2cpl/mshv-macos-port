@@ -16,7 +16,7 @@
 #define _FSK441_DH_
 #include "../config_msg_all.h"
 //#include <QtGui>
-
+#define I _Complex_I //2.76.8 QT6 problem
 double DecoderMs::max_3double(double a,double b,double c)
 {
     double res = a;
@@ -534,7 +534,7 @@ QString DecoderMs::longx(double*dat,int dat_count_begin,int npts0,double*ps,int 
 
     msg = RemWSpacesInside(msg);
     msg = RemBegEndWSpaces(msg);
-    //msg = msg.mid(4,msg.count()-6);
+    //msg = msg.mid(4,msg.size()-6);
 
     //qDebug()<<"fffffff======================================="<<msg;
 

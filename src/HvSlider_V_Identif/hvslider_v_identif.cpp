@@ -70,17 +70,25 @@ void HvSlider_V_Identif::paintEvent(QPaintEvent *)
 }
 void HvSlider_V_Identif::mousePressEvent ( QMouseEvent *event)
 {
-    if (event->button() == Qt::LeftButton)
+    if (event->button() == Qt::LeftButton) 
     {
         //MouseDragThumb(true);
         if (!(Tregion.contains(event->pos())))
         {
             Reg_offset = pix_tumb.height()/2 - MidDel;//    -MidDel moze i tuk HV za da zastava po sredata na delenieto!!!
-            MoveSlider(event->y());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    		MoveSlider(event->position().toPoint().y());
+#else
+    		MoveSlider(event->y());
+#endif            
         }
         else
         {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)  
+			Reg_offset =(event->position().toPoint().y()) - upd_pos_y - MidDel; 
+#else     	
             Reg_offset =(event->y()) - upd_pos_y - MidDel;//    -MidDel moze i tuk HV za da zastava po sredata na delenieto!!!
+#endif             
             setPix_tumb(pix_tumb_over);
         }
     }
@@ -109,14 +117,18 @@ void HvSlider_V_Identif::mouseMoveEvent(QMouseEvent *event)
 {
     if (event->buttons() == Qt::LeftButton)
     {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+        MoveSlider(event->position().toPoint().y()); ///
+#else    	
         MoveSlider(event->y()); ///
+#endif         
     }
 }
 ////////////////////////////////////////////////////////////////////////
 void HvSlider_V_Identif::MoveSlider(int pos)
 {
     upd_pos_y = pos - Reg_offset ; //+MidDel moze i tuk HV za da zastava po sredata na delenieto!!! qDebug()<< "WWW";
-    register unsigned int a;
+    unsigned int a;
     a=MaxValuein*((unsigned int)upd_pos_y - Sl_track_begin);
     a/=(unsigned int)Sl_track_range;
 
@@ -135,7 +147,7 @@ void HvSlider_V_Identif::MoveSlider(int pos)
 }
 void HvSlider_V_Identif::Move(int val, bool mouseMove)
 {
-    register unsigned int b;
+    unsigned int b;
     b=(unsigned int)Sl_track_range*(unsigned int)val;
     b/=(unsigned int)MaxValuein;
     upd_pos_y = b + Sl_track_begin;

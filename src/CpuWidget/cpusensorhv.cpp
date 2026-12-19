@@ -16,7 +16,7 @@ int GetProc_Info_(SYSTEM_INFO &sy,LPFN_NtQuerySystemInformation &nt,SYSTEM_PROCE
 {
     memset(xspi_old,0,sizeof(SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION)*MAX_PROC);
     memset(xspi,0,sizeof(SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION)*MAX_PROC);
-    nt=(LPFN_NtQuerySystemInformation) GetProcAddress(GetModuleHandle(TEXT("ntdll.dll")),"NtQuerySystemInformation");
+    nt=(LPFN_NtQuerySystemInformation)(void*)GetProcAddress(GetModuleHandle(TEXT("ntdll.dll")),"NtQuerySystemInformation");
     if (!nt)
     {
         //printf("\n*** no ntquerysysteminformation api?.. bugger");
@@ -78,22 +78,24 @@ void CpuSensorHv::getTicks (long &u,long &s,long &n,long &i)//
     if (file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
         QTextStream t( &file );        // use a text stream
-        QRegExp rx( cpuNbr+"\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)");
-        line = t.readLine();
+        QRegularExpression rx( cpuNbr+"\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)"); 
+        //rx.setPattern(cpuNbr+"\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)"); 
+        QRegularExpressionMatch match = rx.match(line); 
+        line = t.readLine(); 
         //line = rx.cap(1);
-
-        while ( (line = t.readLine()) !=0 && rx.cap(0) == "" )
+        //while ( (line = t.readLine()) !=0 && match.captured(0) == "" )
+		while ( !(line = t.readLine()).isNull() && match.captured(0) == "" )	
         {
-            rx.indexIn(line);
+            match = rx.match(line);//rx.indexIn(line);
         }
         //user
-        u = rx.cap(1).toLong();
+        u = match.captured(1).toLong();
         //nice
-        n = rx.cap(2).toLong();
+        n = match.captured(2).toLong();
         //system
-        s = rx.cap(3).toLong();
+        s = match.captured(3).toLong();
         //idle
-        i = rx.cap(4).toLong();
+        i = match.captured(4).toLong();
         file.close();
     }
     else

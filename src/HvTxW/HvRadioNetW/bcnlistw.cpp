@@ -227,13 +227,14 @@ void HvBcnListW::ReadBcnList(QString path)
         QStringList list_t;
         list_t = line.split(",");
 
-        if (list_t.count()==4)
+        if (list_t.size()==4)
         {
             QStringList list_tx;
             //int frq = list_t[2].toiInt();
-            list_t[2].insert(list_t[2].count()-3,".");
+            list_t[2].insert(list_t[2].size()-3,".");
 
-            list_tx <<QString("%1").arg(count, 3, 'g', -1, QChar('0'))<<list_t[1]<<list_t[0]<<list_t[2]<<list_t[3];
+            //list_tx <<QString("%1").arg(count, 3, 'g', -1, QChar('0'))<<list_t[1]<<list_t[0]<<list_t[2]<<list_t[3];
+            list_tx <<QString("%1").arg(count, 3, 10, QChar('0'))<<list_t[1]<<list_t[0]<<list_t[2]<<list_t[3];
             THvBcnList->InsertItem_hv(list_tx);
             count++;
         }

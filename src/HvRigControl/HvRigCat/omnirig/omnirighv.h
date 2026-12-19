@@ -6,14 +6,16 @@
 #if defined _WIN32_
 #ifndef OMNIRIGHV_H
 #define OMNIRIGHV_H
+
 #include "omnirig.h"
+
 using namespace OmniRig;
 
 #include <QWidget>
 #include <QMessageBox>
 
 #include "../rigdef.h"
-
+ 
 class OmniRigHV : public QWidget
 {
     Q_OBJECT
@@ -60,8 +62,13 @@ private:
 protected:
     //IOmniRigX *m_pOmniRig;
     OmniRigX *TOmniRig;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    IRigX *TRigX;
+    IPortBits *TPortBits; 
+#else //qt6   
     RigX *TRigX;
     PortBits *TPortBits;
+#endif    
 
 };
 #endif

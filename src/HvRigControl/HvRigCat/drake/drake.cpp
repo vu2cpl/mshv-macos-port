@@ -72,9 +72,9 @@ void Drake::set_freq(unsigned long long freq)
     freq = freq/10;
     frq.append(QString("%1").arg(freq,7,10,QChar('0')));
     frq.append(EOMS);
-    for (int i = 0; i < frq.count(); i++)
+    for (int i = 0; i < frq.size(); i++)
         cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count());
+    emit EmitWriteCmd(cmdnc,frq.size());
 }
 void Drake::set_mode(QString str)
 {
@@ -85,9 +85,9 @@ void Drake::set_mode(QString str)
     else
         mod.append("1");
     mod.append(EOMS);
-    for (int i = 0; i < mod.count(); i++)
+    for (int i = 0; i < mod.size(); i++)
         cmdnc[i]=mod.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,mod.count());
+    emit EmitWriteCmd(cmdnc,mod.size());
 }
 void Drake::get_freq()
 {
@@ -96,18 +96,18 @@ void Drake::get_freq()
     QString frq = "RF"; //ansver RA command returns *fffff.ff*mHz<CR>  freq_len != 15 no 14>
     frq.append(EOMS);
     char cmdnc[50];
-    for (int i = 0; i < frq.count(); i++)
+    for (int i = 0; i < frq.size(); i++)
         cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count());
+    emit EmitWriteCmd(cmdnc,frq.size());
 }
 void Drake::get_mode()
 {
     QString mod = "RM"; //ansver mdbuf_len != 8  cmode = mdbuf[3];  xxxxxCRLF
     mod.append(EOMS);
     char cmdnc[50];
-    for (int i = 0; i < mod.count(); i++)
+    for (int i = 0; i < mod.size(); i++)
         cmdnc[i]=mod.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,mod.count());
+    emit EmitWriteCmd(cmdnc,mod.size());
 }
 void Drake::SetReadyRead(QByteArray ar,int size0)
 {

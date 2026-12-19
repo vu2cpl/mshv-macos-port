@@ -16,9 +16,12 @@
 
 #include <QScreen>
 #include <QWindow>
-#include <QDesktopWidget>
+#if QT_VERSION < QT_VERSION_CHECK(5, 10, 0)
+#include <QDesktopWidget> 
+#endif   
 #include <QDesktopServices>
 #include <QMimeData>  // For QT5
+#include <QActionGroup>
 
 #if defined _MACOS_
 #include <QMenuBar>
@@ -60,6 +63,12 @@ static void MshvAddControlKeyTwins(QMenuBar *mb)
 }
 #endif
 
+#if defined _WIN32_        
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QLoggingCategory>
+#endif  
+#endif
+ 
 #define _CONT_NAME_
 #include "config_str_con.h"
 
@@ -87,11 +96,13 @@ void _ReadSSAndSet_()
     while (!in.atEnd())
     {
         QString line = in.readLine();
-        QRegExp rx;
+        QRegularExpression rx;
         rx.setPattern("def_lang=\"?([^\"]*)\"?");
-        if (rx.indexIn(line) != -1) langid = rx.cap(1);
+        QRegularExpressionMatch match = rx.match(line);
+        if (match.hasMatch()) langid = match.captured(1);//if (rx.indexIn(line) != -1) langid = rx.cap(1);
         rx.setPattern("def_style=\"?([^\"]*)\"?");
-        if (rx.indexIn(line) != -1) styleid = rx.cap(1);
+        match = rx.match(line);
+        if (match.hasMatch()) styleid = match.captured(1);//if (rx.indexIn(line) != -1) styleid = rx.cap(1);
     }
     file.close();
     lid = langid.toInt();
@@ -168,6 +179,11 @@ void _ReadSSAndSet_()
 Main_Ms::Main_Ms(QString inst0,QWidget * parent)
         : QWidget(parent)
 {
+#if defined _WIN32_        
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)	
+	QLoggingCategory::setFilterRules("qt.qpa.fonts=false");
+#endif  
+#endif	
     //printf("--");
     InstName = inst0;
     s_id_set_to_rig = 0;//0<-from App 1<-from Rig
@@ -264,7 +280,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
         else if (i> 8) pos = i-1;
         else if (i==8) pos = 12;
         lang_m->addAction(ac_l[pos]); //qDebug()<<i<<pos;
-    }
+    } 
     ac_l[0]->setChecked(true);
     for (int i = 1; i < COUNT_LANGS; ++i)
     {
@@ -273,10 +289,10 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
             ac_l[i]->setChecked(true);
             lang_m->setTitle(str_lmt[i]);
             break;
-        }
+        } 
     }
     for (int i = 0; i < COUNT_LANGS; ++i) connect(ac_l[i],SIGNAL(toggled(bool)),this,SLOT(LangChanged(bool)));
-
+ 
     //ru	ru4ng@mail.ru  Igor Yuferev RU4NG
     //zh	871684856@qq.com  SZE-TO Wing VR2UPU   Simplified Chinese
     //zhhk	871684856@qq.com  SZE-TO Wing VR2UPU   Traditional Chinese
@@ -298,7 +314,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     kai.gunter.brandt@gmail.com,iw4ard@aririmini.it,ok1abb@email.cz*/
 
     //// end Translation ////
-
+ 
     TMsCore = new MsCore();
     /*if (!TMsCore->is_select_sound_device) 2.74 stop
     {
@@ -428,11 +444,16 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     connect(TMsCore, SIGNAL(Sed_SMeter(int)), THvSMeter_H, SLOT(setValue(int)));
 
     //2.63
-    desktopw = QApplication::desktop();
-    screenWidth  = desktopw->screenGeometry(this).width(); 			// Primary Screen width
-    screenHeight = desktopw->screenGeometry(this).height();			// Primary Screen height
+    deskscreen = QGuiApplication::primaryScreen();//desktopw = QApplication::desktop();   
+    screenWidth  = deskscreen->geometry().width();//desktopw->screenGeometry(this).width(); 			// Primary Screen width
+    screenHeight = deskscreen->geometry().height();//desktopw->screenGeometry(this).height();			// Primary Screen height
     //DesktopPriSize = QSize(screenWidth,screenHeight);				// Primary Screen size
     //DesktopAllSize = QSize(desktop->width(),desktop->height());	// Primary + Secondary Screen
+    
+	//qDebug()<<screenWidth<<screenHeight;  
+	//QScreen* screen0 = QGuiApplication::screenAt(this->pos() );
+    //QScreen *screen = this->screen();
+    
     QSize windowSize = size();
     int width  = windowSize.width();
     int height = windowSize.height();
@@ -489,10 +510,24 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     connect(Txt_colors_m, SIGNAL(triggered()), THvTxtColor, SLOT(exec()));
 
     QMenu *Option_m = new QMenu(tr("Options"));
+    
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0) 
+    Option_m->addAction(QPixmap(":pic/settings.png"),ShKey[lid][4][1],QKeySequence(tr(ShKey[lid][4][0],ShKey[lid][4][1])), TSettingsMs, SLOT(exec()));
+    Option_m->addAction(QPixmap(":pic/com_p.png"),ShKey[lid][5][1],QKeySequence(tr(ShKey[lid][5][0],ShKey[lid][5][1])), THvRigControl, SLOT(exec()));
+    Option_m->addAction(QPixmap(":pic/macro.png"),ShKey[lid][6][1],QKeySequence(tr(ShKey[lid][6][0],ShKey[lid][6][1])), THvTxW, SLOT(Macros_exec()));
+#if defined _WIN32_
+    Option_m->addAction(QPixmap(":pic/mixer_play.png"),ShKey[lid][7][1],QKeySequence(tr(ShKey[lid][7][0],ShKey[lid][7][1])), this, SLOT(WMixPlay()));
+    Option_m->addAction(QPixmap(":pic/mixer_rec.png"),ShKey[lid][8][1],QKeySequence(tr(ShKey[lid][8][0],ShKey[lid][8][1])), this, SLOT(WMixRec()));
+#endif
+#if defined _LINUX_ || defined _MACOS_
+    THvMixerMain = new HvMixerMain();
+    Option_m->addAction(QPixmap(":pic/mixer_play.png"),ShKey[lid][7][1],QKeySequence(tr(ShKey[lid][7][0],ShKey[lid][7][1])), THvMixerMain, SLOT(Start()));
+    Option_m->addAction(QPixmap(":pic/mixer_rec.png"),ShKey[lid][8][1],QKeySequence(tr(ShKey[lid][8][0],ShKey[lid][8][1])), THvMixerMain, SLOT(Start()));
+#endif    
+#else  //---------------------------------------   
     Option_m->addAction(QPixmap(":pic/settings.png"),ShKey[lid][4][1], TSettingsMs, SLOT(exec()),QKeySequence(tr(ShKey[lid][4][0],ShKey[lid][4][1])));
     Option_m->addAction(QPixmap(":pic/com_p.png"),ShKey[lid][5][1], THvRigControl, SLOT(exec()),QKeySequence(tr(ShKey[lid][5][0],ShKey[lid][5][1])));
     Option_m->addAction(QPixmap(":pic/macro.png"),ShKey[lid][6][1], THvTxW, SLOT(Macros_exec()),QKeySequence(tr(ShKey[lid][6][0],ShKey[lid][6][1])));
-
 #if defined _WIN32_
     Option_m->addAction(QPixmap(":pic/mixer_play.png"),ShKey[lid][7][1], this, SLOT(WMixPlay()),QKeySequence(tr(ShKey[lid][7][0],ShKey[lid][7][1])));
     Option_m->addAction(QPixmap(":pic/mixer_rec.png"),ShKey[lid][8][1], this, SLOT(WMixRec()),QKeySequence(tr(ShKey[lid][8][0],ShKey[lid][8][1])));
@@ -501,6 +536,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     THvMixerMain = new HvMixerMain();
     Option_m->addAction(QPixmap(":pic/mixer_play.png"),ShKey[lid][7][1], THvMixerMain, SLOT(Start()),QKeySequence(tr(ShKey[lid][7][0],ShKey[lid][7][1])));
     Option_m->addAction(QPixmap(":pic/mixer_rec.png"),ShKey[lid][8][1], THvMixerMain, SLOT(Start()),QKeySequence(tr(ShKey[lid][8][0],ShKey[lid][8][1])));
+#endif
 #endif
 
     QAction *NetW = new QAction(QPixmap(":pic/radionet.png"),tr("Network Configuration"),this);
@@ -816,10 +852,10 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
 
     connect(THvTxW, SIGNAL(StndInLevel(int)), TMsCore, SLOT(SetInLevel(int)));
     connect(THvTxtColor, SIGNAL(EmitTextMark(bool*,QString)), THvTxW, SLOT(SetTextMark(bool*,QString)));
-    connect(THvTxtColor, SIGNAL(EmitTextMarkColors(QColor*,int,bool,bool)), TDecodeList1, SLOT(SetTextMarkColors(QColor*,int,bool,bool)));
-    connect(THvTxtColor, SIGNAL(EmitTextMarkColors(QColor*,int,bool,bool)), TDecodeList2, SLOT(SetTextMarkColors(QColor*,int,bool,bool)));
+    connect(THvTxtColor, SIGNAL(EmitTextMarkColors(QColor*,int,bool,bool,bool)), TDecodeList1, SLOT(SetTextMarkColors(QColor*,int,bool,bool,bool)));
+    connect(THvTxtColor, SIGNAL(EmitTextMarkColors(QColor*,int,bool,bool,bool)), TDecodeList2, SLOT(SetTextMarkColors(QColor*,int,bool,bool,bool)));
     connect(THvTxtColor, SIGNAL(EmitTextMark(bool*,QString)),FilterDialog,SLOT(SetTextMark(bool*,QString)));//2.69
-
+ 
     connect(THvTxW, SIGNAL(EmitDListMarkText(QStringList,int,int,int,int,int)), TDecodeList1, SLOT(SetDListMarkText(QStringList,int,int,int,int,int)));
     connect(THvTxW, SIGNAL(EmitDListMarkText(QStringList,int,int,int,int,int)), TDecodeList2, SLOT(SetDListMarkText(QStringList,int,int,int,int,int)));
 
@@ -850,6 +886,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     connect(THvTxW, SIGNAL(EmitUdpCmdDl(QStringList)), TDecodeList1, SLOT(SetUdpCmdDl(QStringList)));//2.22
     connect(THvTxW, SIGNAL(EmitUdpCmdDl(QStringList)), TDecodeList2, SLOT(SetUdpCmdDl(QStringList)));//2.22
     connect(THvTxW, SIGNAL(EmitUdpCmdStop(bool)), this, SLOT(SetUdpCmdStop(bool)));//2.22
+    connect(THvTxW, SIGNAL(EmitUdpConfigure(int)),this,SLOT(SetUdpConfigure(int)));//2.76.7
     connect(TDecodeList1, SIGNAL(EmitUdpDecClr()), THvTxW, SLOT(SetUdpDecClr()));//2.22
 
     connect(TDecodeList1, SIGNAL(EmitDetectTextInMsg(QString,QString &)), THvTxW, SLOT(DlDetectTextInMsg(QString,QString &)));//for tooltip 2.27
@@ -894,14 +931,24 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
 
     QMenu *File_m = new QMenu(tr("File"));
     //File_m->addAction(Open_m);
+    
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
+    File_m->addAction(QPixmap(":pic/fileopen.png"),ShKey[lid][2][1],QKeySequence(tr(ShKey[lid][2][0],ShKey[lid][2][1])), this, SLOT(Open()));
+    File_m->addAction(QPixmap(":pic/log.png"),ShKey[lid][9][1],QKeySequence(tr(ShKey[lid][9][0],ShKey[lid][9][1])), THvTxW, SLOT(ShowLog()));
+#else  //---------------------------------------       
     File_m->addAction(QPixmap(":pic/fileopen.png"),ShKey[lid][2][1], this, SLOT(Open()),QKeySequence(tr(ShKey[lid][2][0],ShKey[lid][2][1])));
     File_m->addAction(QPixmap(":pic/log.png"),ShKey[lid][9][1], THvTxW, SLOT(ShowLog()),QKeySequence(tr(ShKey[lid][9][0],ShKey[lid][9][1])));
+#endif    
 
     QAction *SetDb = new QAction(QPixmap(":pic/setdb.png"),tr("Overwrite Locator Database"),this);
     File_m->addAction(SetDb);
     connect(SetDb, SIGNAL(triggered()), THvTxW, SLOT(SetNewDb()));
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
+	File_m->addAction(QPixmap(":pic/exit.png"),ShKey[lid][3][1],QKeySequence(tr(ShKey[lid][3][0],ShKey[lid][3][1])), this, SLOT(close()));
+#else  //---------------------------------------
     File_m->addAction(QPixmap(":pic/exit.png"),ShKey[lid][3][1], this, SLOT(close()),QKeySequence(tr(ShKey[lid][3][0],ShKey[lid][3][1])));
+#endif 
 
     TCustomPalW = new CustomPalW(x,y);
     connect(TCustomPalW, SIGNAL(EmitCustomPalette(QPixmap,QColor,QColor)), MainDisplay, SLOT(SetCustomPalette(QPixmap,QColor,QColor)));
@@ -1028,13 +1075,22 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     THvHelpMs = new HvHelpMs(tr("Help"),APP_NAME,App_Path,lid,x,y);
     QMenu *Help_m = new QMenu(tr("Help"));
 
-    Help_m->addAction(QPixmap(":pic/help.png"),ShKey[lid][0][1], THvHelpMs, SLOT(show()),QKeySequence(tr(ShKey[lid][0][0],ShKey[lid][0][1])));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
+    Help_m->addAction(QPixmap(":pic/help.png"),ShKey[lid][0][1],QKeySequence(tr(ShKey[lid][0][0],ShKey[lid][0][1])), THvHelpMs, SLOT(show()));
+#else
+	Help_m->addAction(QPixmap(":pic/help.png"),ShKey[lid][0][1], THvHelpMs, SLOT(show()),QKeySequence(tr(ShKey[lid][0][0],ShKey[lid][0][1])));
+#endif     
 
     //THvHelpSkMs = new HvHelpSkMs(tr("Keyboard Shortcuts"),APP_NAME,lid,x,y); //2.65
     THvHelpSkMs = new HvHelpSkMs(ShKey[lid][1][1],APP_NAME,lid,x,y);
+    
+#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)  
+    Help_m->addAction(QPixmap(":pic/key.png"),ShKey[lid][1][1],QKeySequence(tr(ShKey[lid][1][0],ShKey[lid][1][1])), THvHelpSkMs, SLOT(show()));
+    Help_m->addAction(QPixmap(":pic/spot_dx.png"),ShKey[lid][25][1],QKeySequence(tr(ShKey[lid][25][0],ShKey[lid][25][1])), THvTxW, SLOT(StartEmptySpotDialog()));
+#else  
     Help_m->addAction(QPixmap(":pic/key.png"),ShKey[lid][1][1], THvHelpSkMs, SLOT(show()),QKeySequence(tr(ShKey[lid][1][0],ShKey[lid][1][1])));
-
     Help_m->addAction(QPixmap(":pic/spot_dx.png"),ShKey[lid][25][1], THvTxW, SLOT(StartEmptySpotDialog()),QKeySequence(tr(ShKey[lid][25][0],ShKey[lid][25][1])));
+#endif 
 
     Help_m->addAction(OCheckTime_m);
 
@@ -1121,7 +1177,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     cb_3intFt_d = new QAction(tr("Use Three-stage Decoding")+" FT8",this);//Use Three Intervals For Decode FT8 (High Speed PCs)
     cb_3intFt_d->setCheckable(true);
     cb_3intFt_d->setEnabled(false);
-
+ 
     cb_UseVarDecFt = new QAction(tr("Use")+" SD Decoder FT8",this);
     cb_UseVarDecFt->setCheckable(true);
     cb_UseVarDecFt->setEnabled(false);
@@ -1705,7 +1761,7 @@ Main_Ms::Main_Ms(QString inst0,QWidget * parent)
     QVBoxLayout *V_txt_ = new QVBoxLayout();
     V_txt_->setContentsMargins(0,0,0,0);
     V_txt_->setSpacing(0);
-    for (int i = 0; i<strr.count(); i++)
+    for (int i = 0; i<strr.size(); i++)
     {
         QLabel *l_ct = new QLabel((QString)"<font color=white>"+strr.at(i));
         l_ct->setFont(f_t);
@@ -1991,7 +2047,7 @@ void Main_Ms::SetTxFreq_p() //tx freq from display and static
 }
 void Main_Ms::RefreshWindowTitle()
 {
-    if (ListBands.count() < COUNT_BANDS) return; //2.76 protection ListBands needed
+    if (ListBands.size() < COUNT_BANDS) return; //2.76 protection ListBands needed
     QString band; //qDebug()<<"Main_TMsPlayerHV->SetTxFreq=================="<<s_mode;
     for (int i = 0; i<COUNT_BANDS; ++i)
     {
@@ -2111,8 +2167,8 @@ void Main_Ms::SetMacros(int contest_id,QString trmN_stdC)//2.15
     }		
     else ac_start_qso_from_tx2_or_tx1->setEnabled(false);*/
     RefreshWindowTitle();
-    TDecodeList1->SetActivityId(trmN_stdC.mid(2,trmN_stdC.count()-2));
-    TDecodeList2->SetActivityId(trmN_stdC.mid(2,trmN_stdC.count()-2));
+    TDecodeList1->SetActivityId(trmN_stdC.mid(2,trmN_stdC.size()-2));
+    TDecodeList2->SetActivityId(trmN_stdC.mid(2,trmN_stdC.size()-2));
 }
 void Main_Ms::SetFont(QFont f)
 {
@@ -2130,7 +2186,7 @@ void Main_Ms::SetFont(QFont f)
     SB_VDispBandwidth->setFont(f);
 
     t_font.setPointSize(7);//7
-    for (int i = 0; i<txt_tunedsp.count(); i++)
+    for (int i = 0; i<txt_tunedsp.size(); i++)
         txt_tunedsp.at(i)->setFont(t_font);
 
     TPicW->SetFont(f);
@@ -2242,7 +2298,7 @@ void Main_Ms::SetAllSettingsI(QString s, int ident)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -2435,7 +2491,7 @@ void Main_Ms::BtSet2D1D()
             pb_save_disp2->setHidden(false);
         }
 
-        for (int i = 0; i<txt_tunedsp.count(); i++)
+        for (int i = 0; i<txt_tunedsp.size(); i++)
             txt_tunedsp.at(i)->setHidden(false);
         pb_D1_D2->setHidden(true);
 
@@ -2454,7 +2510,7 @@ void Main_Ms::BtSet2D1D()
         if (!f_disp_v_h)
             pb_save_disp2->setHidden(true);
 
-        for (int i = 0; i<txt_tunedsp.count(); i++)
+        for (int i = 0; i<txt_tunedsp.size(); i++)
             txt_tunedsp.at(i)->setHidden(true);
 
         if (f_disp_v_h)//1-3 vazno da e tuk ina4e nne se resaizva pravilno
@@ -2517,7 +2573,7 @@ void Main_Ms::SetDecodeAllSettingsB(QString s,int ident)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -2616,11 +2672,11 @@ bool Main_Ms::SupportedDrags(QString data)
 
     data.remove("\n");
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)//2.56
-    QStringList pieces = data.split(QRegExp("file://"), Qt::SkipEmptyParts);
+    QStringList pieces = data.split(QRegularExpression("file://"), Qt::SkipEmptyParts);
 #else
-    QStringList pieces = data.split(QRegExp("file://"), QString::SkipEmptyParts);
+    QStringList pieces = data.split(QRegularExpression("file://"), QString::SkipEmptyParts);
 #endif
-    if (pieces.count()==1)// only one file
+    if (pieces.size()==1)// only one file
     {
         for (QStringList::iterator it =  pieces.begin(); it != pieces.end(); it++)
         {
@@ -2668,11 +2724,11 @@ void Main_Ms::dropEvent(QDropEvent *event)
         }
         QString instr = filess.remove("\n");
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)//2.56
-        QStringList pieces = instr.split(QRegExp("file://"), Qt::SkipEmptyParts);
+        QStringList pieces = instr.split(QRegularExpression("file://"), Qt::SkipEmptyParts);
 #else
-        QStringList pieces = instr.split(QRegExp("file://"), QString::SkipEmptyParts);
+        QStringList pieces = instr.split(QRegularExpression("file://"), QString::SkipEmptyParts);
 #endif
-        if (pieces.count()>0) FileOpen(pieces.at(0));
+        if (pieces.size()>0) FileOpen(pieces.at(0));
 
         event->acceptProposedAction();
     }
@@ -2683,10 +2739,12 @@ void Main_Ms::dragMoveEvent(QDragMoveEvent *event)
 
     rec.setY(rec.y()+24);
     rec.setHeight(rec.height()+24);
-    if (rec.contains(event->pos()) && !MainDisplay->isHidden())//v1.30 !MainDisplay->isHidden() for one disp work
-        event->acceptProposedAction();
-    else
-        event->ignore();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)    
+    if (rec.contains(event->position().toPoint()) && !MainDisplay->isHidden()) event->acceptProposedAction();
+#else    	
+    if (rec.contains(event->pos()) && !MainDisplay->isHidden()) event->acceptProposedAction();//v1.30 !MainDisplay->isHidden() for one disp work  
+#endif    	      
+    else event->ignore();
 
     //QApplication::processEvents();
     //QCoreApplication::processEvents(QEventLoop::AllEvents);
@@ -2734,8 +2792,7 @@ void Main_Ms::SkUpDownBandChanged(bool f_up_down)
 }
 void Main_Ms::BandChanged(bool)
 {
-    //StopTxGlobal();//2.12
-    for (int i = 0; i<COUNT_BANDS; ++i)
+    for (int i = 0; i<COUNT_BANDS; ++i)//StopTxGlobal();//2.12
     {
         if (ListBands.at(i)->isChecked())
         {
@@ -2744,7 +2801,8 @@ void Main_Ms::BandChanged(bool)
             THvTxW->SetBand(temp_band,s_id_set_to_rig);//0<-from App 1<-from Rig
             RefreshWindowTitle();
             s_id_set_to_rig = 0;
-            W_band_bt_sw->SetActiveBt(i);
+            W_band_bt_sw->SetActiveBt(i); 
+            TDecoderMs->setBand(i);//2.76.7 reset ap7
             break;
         }
     }
@@ -2843,10 +2901,14 @@ void Main_Ms::SetRigTxRx(bool f)
         fflush(stderr);
     }
 #endif
-	if (f_tx_busy == f) return;//2.76.7 Protection MAC and PC from bad Machine Clock
-    f_tx_busy = f;//2.47  //if (f_tx_busy == f) return;
-    THvRigControl->SetPtt(f,0);//id 0=All 1=p1 2=p2
-    THvTxW->SetTxRxCountAutoSeq(f);//qDebug()<<"SetRigTxRx...................."<<f;
+	if (f_tx_busy == f)//2.76.7 Protection from background working Clock synchronisation software. 
+	{
+		THvTxW->SetTxRxCountAutoSeq(f);//2.76.8 TX restart on the fly: SetLockTxRstASeq(true) still comes
+		return;
+	} 
+    f_tx_busy = f;
+    THvRigControl->SetPtt(f,0);//id 0=All 1=port-1 2=port-2
+    THvTxW->SetTxRxCountAutoSeq(f);
     if (f)
     {
         if (dsty) l_tx_text->setStyleSheet("QLabel{background-color:rgb(170,0,0);}");
@@ -3197,9 +3259,9 @@ void Main_Ms::Refresh()
                 }
             }
             else
-            {
+            { 
                 MainDisplay->SetSyncPosition(time_pos_1period,getHHMin(),utc_t.toString("yyMMdd"),s_f_dec50);
-                StartRx(); // no need this ? but for any case HV 1.27
+                if (!f_tune) StartRx();//2.76.8=!f_tune   no need this ? but for any case HV 1.27
                 //qDebug()<<"11SetSyncPosition + StartRx()";
             }
         }
@@ -3283,7 +3345,6 @@ void Main_Ms::Refresh()
         }
     }
     //////////////END REMUTE/////////////////////////////////
-    //qDebug()<<"s_f_dec50"<<s_f_dec50;
 }
 void Main_Ms::SetAuto()
 {
@@ -3350,7 +3411,7 @@ void Main_Ms::SetRxAllTxt(QString rx_str)
 void Main_Ms::SetQrgQSY(QStringList l)//2.46
 {
     QString s = l.at(0);
-    int sc = s.count();
+    int sc = s.size();
     s = s.mid(0,sc-3);
     s.insert(sc-6,".");
     s = " - "+s+" -";
@@ -3410,7 +3471,7 @@ void Main_Ms::SetTxMsgAllTxt(QString str,double tx_freq)
                 TDecodeList2->SetBackColorTxQsy(false);//2.46
                 QStringList lmam;
                 lmam = str.split("#");
-                int cl = lmam.count();
+                int cl = lmam.size();
                 int nslt = 1;
                 int itx_freq = (int)tx_freq;
                 if (f_static_tx) itx_freq = (int)s_v_disp_tx_frq; //2.16  ft8 static tx
@@ -3685,6 +3746,24 @@ void Main_Ms::SetModeDecodeListS(bool f,bool f0,bool f1,bool f2,bool f3)//bool f
         pb_clar_list2->setHidden(true);
         pb_clar_list1->setText(tr("CLEAR MESSAGES"));
     }
+}
+void Main_Ms::SetUdpConfigure(int imode)//2.76.7
+{
+	if (imode == s_mode || f_tx_busy) return;//!Mode_m->isEnabled()
+	//if (!TMsPlayerHV->Is_RealStop() || THvTxW->GetAutoIsOn()) StopTxGlobal();
+    rb_mode[imode]->setChecked(true);
+	/*int imode = -1; 
+	QString s = ls.at(0);
+    for (int i = 0; i < COUNT_MODE; ++i)
+    {
+    	if (s==ModeStr(i))
+    	{
+    		imode=i;
+    		break;
+   		}
+    }//qDebug()<<ls<<"---"<<s<<imode;
+    if (imode == s_mode || imode<0) return;
+    rb_mode[imode]->setChecked(true);*/    
 }
 void Main_Ms::ModBtSwClicked(int i)
 {
@@ -4196,12 +4275,22 @@ void Main_Ms::InDevChanged(QString dev,int bpsampl,int latency, int card_buffer_
 }
 bool Main_Ms::isFindId(QString id,QString line,QString &res)
 {
-    bool fres = false;
-    QRegExp rx;
+    /*bool fres = false;
+    Q_RegExp rx;
     rx.setPattern(id+"=\"?([^\"]*)\"?");
     if (rx.indexIn(line) != -1)
     {
         res = rx.cap(1);
+        fres = true;
+    }
+    return fres;*/
+    bool fres = false;
+    QRegularExpression rx;
+    rx.setPattern(id+"=\"?([^\"]*)\"?");
+	QRegularExpressionMatch match = rx.match(line); 
+    if (match.hasMatch())
+    {
+        res = match.captured(1);
         fres = true;
     }
     return fres;
@@ -4263,7 +4352,7 @@ void Main_Ms::Read_Settings(QString path)
     QString st_res[c_st_id];
     for (int i = 0; i < c_st_id; ++i) st_res[i]="";
 
-    QDir testD(path.mid(0,path.count()-12)); // /ms_settings = 12
+    QDir testD(path.mid(0,path.size()-12)); // /ms_settings = 12
     if (!testD.exists())
     {
         QMessageBox::critical(nullptr, "MSHV Critical Error",
@@ -4326,7 +4415,7 @@ void Main_Ms::Read_Settings(QString path)
         QStringList l0 = st_res[84].split("#");
         bool exeptt = false;
         //remove after 1 year 16 desember 2022
-        if (l0.count()==1) //old variant
+        if (l0.size()==1) //old variant
         {
             sthr = l0.at(0).toInt();
             if (sthr<1) sthr = 1;	//protection
@@ -4361,7 +4450,7 @@ void Main_Ms::Read_Settings(QString path)
         //END remove after 1 year 16 desember 2022
         else
         {
-            int cmd_0 = l0.count();
+            int cmd_0 = l0.size();
             if (cmd_0>COUNT_MODE) cmd_0 = COUNT_MODE; //protection
             for (int i = 0; i<cmd_0; ++i)
             {
@@ -4388,7 +4477,7 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[69].isEmpty())
     {
         QStringList lt=st_res[69].split("#");
-        if (lt.count()>2)
+        if (lt.size()>2)
         {
             if (lt.at(0).toInt()==G_UL_K_72)
             {
@@ -4471,11 +4560,12 @@ void Main_Ms::Read_Settings(QString path)
     {
         QStringList list_wh = st_res[59].split("#");
         QStringList list_xy = st_res[60].split("#");
-        if (list_wh.count()==2 && list_xy.count()==2)
+        if (list_wh.size()==2 && list_xy.size()==2)
         {
             int w_sz = list_wh[0].toInt();
             int h_sz = list_wh[1].toInt();
-            if (w_sz==desktopw->width() && h_sz==desktopw->height())
+            //if (w_sz==desktopw->width() && h_sz==desktopw->height())
+            if (w_sz==deskscreen->size().width() && h_sz==deskscreen->size().height())
             {
                 int x_pos1 = list_xy[0].toInt();
                 int y_pos1 = list_xy[1].toInt();
@@ -4603,12 +4693,12 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[105].isEmpty())
     {
         QStringList l = st_res[105].split("|");
-        int cm = l.count();
+        int cm = l.size();
         if (cm > COUNT_MODE) cm = COUNT_MODE;
         for (int i = 0; i < cm; ++i)
         {
             QStringList l0 = l.at(i).split("#");
-            int cc = l0.count();
+            int cc = l0.size();
             if (cc > 4) cc = 4;
             for (int j = 0; j < cc; ++j) s_show_lc[i][j] = (bool)l0.at(j).toInt();
         }
@@ -4683,7 +4773,7 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[106].isEmpty())
     {
         QStringList l = st_res[106].split("#");
-        if (l.count()>2)
+        if (l.size()>2)
         {
             SetQActionCb(l.at(0), true,  vd_bw_lines_draw[0]);
             SetQActionCb(l.at(1), false, vd_bw_lines_draw[1]);//2.76.1 SetQActionCb(l.at(1), true, vd_bw_lines_draw[1]);
@@ -4694,7 +4784,7 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[108].isEmpty())
     {
         QStringList l = st_res[108].split("#");
-        if (l.count()>1)
+        if (l.size()>1)
         {
             SetQActionCb(l.at(0),false,sh_wf);//2.76.5 def true if (l.at(0)=="0") sh_wf->setChecked(false);
             SetQActionCb(l.at(1),false,sh_tx);//2.76.5 def true if (l.at(1)=="0") sh_tx->setChecked(false);
@@ -4703,7 +4793,7 @@ void Main_Ms::Read_Settings(QString path)
     if (!st_res[109].isEmpty())//def_var_dec_parr=1#1#1
     {
         QStringList l = st_res[109].split("#");
-        if (l.count()>2)
+        if (l.size()>2)
         {
             SetQActionCb(l.at(0),true,cb_UseVarDecFt);//default false
             if 		(l.at(1)=="0") rb_vdec_cyc[0]->setChecked(true);
@@ -4833,7 +4923,9 @@ void Main_Ms::Save_Settings(QString path)
     out << "def_deep_search_decode=" << get_dec_settings_allB(2) << "\n";//0=vhf_hf 1=avg 2=deeps 3=ap
     out << "def_vd_mouse_lines_draw=" << QString("%1").arg(vd_mouse_lines_draw->isChecked()) << "\n";
     /// 1.51
-    out << "def_desk_size_wh=" << QString("%1").arg(desktopw->width())<<"#"<<QString("%1").arg(desktopw->height()) << "\n";
+    //out << "def_desk_size_wh=" << QString("%1").arg(desktopw->width())<<"#"<<QString("%1").arg(desktopw->height()) << "\n";
+    out << "def_desk_size_wh=" << QString("%1").arg(deskscreen->size().width())<<"#"<<QString("%1").arg(deskscreen->size().height()) << "\n";
+    
     out << "def_desk_pos_xy=" << QString("%1").arg(pos().x())<<"#"<<QString("%1").arg(pos().y()) << "\n";
     out << "def_flat_vdsp=" << QString("%1").arg(cb_flat_dsp->isChecked()) << "\n";
 
@@ -4993,7 +5085,7 @@ void Main_Ms::SaveFileDisplay1()
 
     if (call.contains("/"))
     {
-        if (call.at(call.count()-1)=='/')
+        if (call.at(call.size()-1)=='/')
             call.replace("/","_SLASH");
         else
             call.replace("/","_SLASH_");
@@ -5011,7 +5103,7 @@ void Main_Ms::SaveFileDisplay2()
 
     if (call.contains("/"))
     {
-        if (call.at(call.count()-1)=='/') call.replace("/","_SLASH");
+        if (call.at(call.size()-1)=='/') call.replace("/","_SLASH");
         else call.replace("/","_SLASH_");
     }
 
@@ -5026,7 +5118,7 @@ void Main_Ms::Open()
     dialog.setLabelText(QFileDialog::Accept, tr("iia?i"));
     QString fileName; 
     if (dialog.exec()) fileName =  dialog.selectedFiles()[0];*/
-    QString fileName = QFileDialog::getOpenFileName(this,tr("Open"), path+"/", tr("Files")+" WAV (*.wav)");
+    QString fileName = QFileDialog::getOpenFileName(this,tr("Open"), path+"/", tr("Files")+" WAV (*.wav *.WAV)");
     FileOpen(fileName);
 }
 void Main_Ms::FileOpen(QString fileName)
@@ -5038,14 +5130,14 @@ void Main_Ms::FileOpen(QString fileName)
     QString time_t;
     int to;
 
-    if (name.count()<6) to = name.count();
+    if (name.size()<6) to = name.size();
     else to = 6;
-    for (int i = name.count()-1; i>=name.count()-to; i--) time_t.insert(0,name.at(i));
+    for (int i = name.size()-1; i>=name.size()-to; i--) time_t.insert(0,name.at(i));
 
     TDecoderMs->SetCalsHashFileOpen(name);    //qDebug()<<name<<time_t;
     MainDisplay->setDisplayTime(time_t,"REWRITED");// for jt65 v1.35 and 2.43
     //TMsPlayerHV->OpenFile(qstrdup(qPrintable(path_rem_space)));
-    int c_fn=path_rem_space.count()+128;
+    int c_fn=path_rem_space.size()+128;
     char *c_msg_sent = new char[c_fn];//2.50 same is in genmesage_ms.cpp
     strncpy(c_msg_sent,path_rem_space.toUtf8(),c_fn); //printf("%s\n",c_msg_sent);
     TMsPlayerHV->OpenFile(c_msg_sent); //qDebug()<<sizeof(c_msg_sent)/sizeof(char)<<strlen(c_msg_sent)<<c_fn<<c_msg_sent;
@@ -5054,16 +5146,16 @@ void Main_Ms::FileOpen(QString fileName)
     delete [] c_msg_sent;
 
     bool res = true;//2.76 res=1 (even first), or res=0 (odd second)
-    if (time_t.count()>5 && s_mode==11)
+    if (time_t.size()>5 && s_mode==11)
     {
-        uint8_t time_ss =  time_t.midRef(4,2).toInt();//get seconds 120023
-        uint8_t time_mm =  time_t.midRef(2,2).toInt();//get min 120023
+        uint8_t time_ss =  time_t.mid(4,2).toInt();//get seconds 120023
+        uint8_t time_mm =  time_t.mid(2,2).toInt();//get min 120023
         int time_p = ((int)time_mm*60)+time_ss; //int ntrperiod = 15;
         time_p = time_p % (15*2); //j=mod(nutc/5,2)
         if (time_p<15) res = true;
         else res = false;
-        //uint8_t time_ss =  time_t.midRef(4,2).toInt();
-        //uint8_t time_mm =  time_t.midRef(2,2).toInt();
+        //uint8_t time_ss =  time_t.mid(4,2).toInt();
+        //uint8_t time_mm =  time_t.mid(2,2).toInt();
         //float time_p = ((int)time_mm*60)+time_ss;
         //if (time_ss == 7 || time_ss == 22 || time_ss == 37 || time_ss == 52) time_p += 0.5;
         //time_p = fmod(time_p,period_time_sec*2.0);
@@ -5096,7 +5188,7 @@ float Main_Ms::GetOSVersion()
     RtlGetVersionFn RtlGetVersion;
     OSVERSIONINFOEXW osvi_new;
     //*(FARPROC*)&RtlGetVersion = GetProcAddress(GetModuleHandleA("ntdll"),"RtlGetVersion");//64bit warning: dereferencing type-punned pointer will break strict-aliasing rules [-Wstrict-aliasing]
-    RtlGetVersion = (RtlGetVersionFn)(GetProcAddress(GetModuleHandleA("ntdll"),"RtlGetVersion"));
+    RtlGetVersion = (RtlGetVersionFn)((void*)GetProcAddress(GetModuleHandleA("ntdll"),"RtlGetVersion"));
     if (NULL != RtlGetVersion)
     {
         osvi_new.dwOSVersionInfoSize = sizeof(osvi_new);
@@ -5160,11 +5252,19 @@ void Main_Ms::WMixRec()
         Start_Cmd->kill();
     }
     Start_Cmd->setProcessChannelMode(QProcess::MergedChannels);
-    float str = GetOSVersion();
+    float str = GetOSVersion();  
     if (str >= 6.0)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)     	
+        Start_Cmd->startCommand("control.exe mmsys.cpl,,1");//Start_Cmd->start("control.exe",{"mmsys.cpl,,1"}); or Start_Cmd->start("control.exe",QStringList()<<"mmsys.cpl,,1");
+#else //qt6
         Start_Cmd->start("control.exe mmsys.cpl,,1");//recordev-> control.exe mmsys.cpl,,1 //SndVol.exe /r
+#endif        
     else
-        Start_Cmd->start("sndvol32.exe -r");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)     	
+        Start_Cmd->startCommand("sndvol32.exe -r");
+#else //qt6 
+        Start_Cmd->start("sndvol32.exe -r");//recordev-> control.exe mmsys.cpl,,1 //SndVol.exe /r
+#endif        
     connect(Start_Cmd, SIGNAL(finished(int)), this, SLOT(End_Cmd(int)));
     //vista windows7 Playback Devices: control.exe mmsys.cpl,,0
     //vista windows7 Recording Devices: control.exe mmsys.cpl,,1
@@ -5181,9 +5281,17 @@ void Main_Ms::WMixPlay()
     Start_Cmd->setProcessChannelMode(QProcess::MergedChannels);
     float str = GetOSVersion();
     if (str >= 6.0)
-        Start_Cmd->start("control.exe mmsys.cpl,,0");//recordev-> control.exe mmsys.cpl,,1 //SndVol.exe /p
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)    	
+        Start_Cmd->startCommand("control.exe mmsys.cpl,,0");//recordev-> control.exe mmsys.cpl,,1 //SndVol.exe /p
+#else //qt6 
+		Start_Cmd->start("control.exe mmsys.cpl,,0");
+#endif       
     else
-        Start_Cmd->start("sndvol32.exe -p");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)     	
+        Start_Cmd->startCommand("sndvol32.exe -p");
+#else //qt6 
+		Start_Cmd->start("sndvol32.exe -p");
+#endif              
     connect(Start_Cmd, SIGNAL(finished(int)), this, SLOT(End_Cmd(int)));
     //vista windows7 Playback Devices: control.exe mmsys.cpl,,0
     //vista windows7 Recording Devices: control.exe mmsys.cpl,,1
@@ -5198,7 +5306,11 @@ void Main_Ms::SyncTime()
         Start_Cmd->kill();
     }
     Start_Cmd->setProcessChannelMode(QProcess::MergedChannels);
-    Start_Cmd->start("control.exe timedate.cpl,,0");//"W32tm /resync" RUNDLL32 SHELL32.DLL,Control_RunDLL %1,@0
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)     
+    Start_Cmd->startCommand("control.exe timedate.cpl,,0");//"W32tm /resync" RUNDLL32 SHELL32.DLL,Control_RunDLL %1,@0
+#else //qt6 
+	Start_Cmd->start("control.exe timedate.cpl,,0");
+#endif     
     //Start_Cmd->start("http://time.is/");
     //QDesktopServices::openUrl(QUrl("http://time.is/", QUrl::TolerantMode));
     QMessageBox::information(this, "MSHV",
@@ -5215,9 +5327,14 @@ void Main_Ms::SyncTime()
     connect(Start_Cmd, SIGNAL(finished(int)), this, SLOT(End_Cmd(int)));
 }
 void Main_Ms::End_Cmd(int)
-{   //qDebug()<<"dsfsdds";
-    QString cmd_err = Start_Cmd->readAllStandardError();
-    QString cmd_output = Start_Cmd->readAllStandardOutput();
+{   
+    QString cmd_err; 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+	cmd_err = ""; 
+#else //qt6    
+    cmd_err = Start_Cmd->readAllStandardError();
+#endif    
+    QString cmd_output = Start_Cmd->readAllStandardOutput(); //qDebug()<<"dsfsdds"<<cmd_err<<cmd_output;
 
     if (!cmd_output.isEmpty())
         QMessageBox::critical(this, "MSHV",
@@ -5242,52 +5359,6 @@ int Main_Ms::titleBarHeight()
                &options,
                this)-2;//-4 remove 4pix up
 }
-/*void Main_Ms::Screenshot()//to old 2.55
-{
-    //QWidget *w = QApplication::activeWindow();
-    QDesktopWidget dw;
-    QWidget *w=dw.screen(dw.screenNumber(this));
-    if (w)
-    {
-        QString call = "NOCALL";
-
-        if (!THvTxW->getMy_Call().isEmpty())
-            call = THvTxW->getMy_Call();
-
-        if (call.contains("/"))
-        {
-            if (call.at(call.count()-1)=='/')
-                call.replace("/","_SLASH");
-            else
-                call.replace("/","_SLASH_");
-        }
-
-        QString str = getDateTime().toString("_yyMMdd_hhmmss");
-
-        //QPixmap p = QPixmap::grabWidget(w);//samo widgeta
-        //QPixmap p = QPixmap::grabWindow(QApplication::desktop()->winId()); // full desktop
-
-        QRect rect=geometry();
-        int tbh=titleBarHeight()+12;//qt5 +12
-        QPixmap p;
-
-        QScreen *screen = QGuiApplication::primaryScreen();
-
-        if (const QWindow *window = windowHandle())
-            screen = window->screen();
-        if (!screen)
-            return;
-
-        p=screen->grabWindow(
-              w->winId(),
-              rect.x()-2,//-2 border left
-              rect.y()-tbh,
-              rect.width()+4,//-4 border right
-              rect.height()+tbh+2);//-2 border down
-
-        p.save(QString(App_Path+"/Screenshots/"+call+str+".png"));
-    }
-}*/
 void Main_Ms::Screenshot()//new 2.56
 {
     QString call = "NOCALL";
@@ -5296,7 +5367,7 @@ void Main_Ms::Screenshot()//new 2.56
 
     if (call.contains("/"))
     {
-        if (call.at(call.count()-1)=='/')
+        if (call.at(call.size()-1)=='/')
             call.replace("/","_SLASH");
         else
             call.replace("/","_SLASH_");
@@ -5311,22 +5382,23 @@ void Main_Ms::Screenshot()//new 2.56
     int tbh=titleBarHeight()+13;//qt5 +12
     QPixmap p;
 
-    QDesktopWidget dw;
-    QScreen* screen = QGuiApplication::screens()[dw.screenNumber(this)];
-    /*  tested no needed for the moment 2.61
+    //QDesktopWidget dw;
+    //QScreen* screen = QGuiApplication::screens()[dw.screenNumber(this)];
+    //tested no needed for the moment 2.61
     #if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
-        QScreen* screen0 = QGuiApplication::screenAt(this->mapToGlobal({this->width()/2,0}));
+        //QScreen* screen0 = QGuiApplication::screenAt(this->mapToGlobal({this->width()/2,0}));//qt6 stop
+        QScreen* screen0 = QGuiApplication::screenAt(this->mapToGlobal(QPoint(this->width() / 2, 0)));
     #else
         QDesktopWidget dw;
-        QScreen* screen = QGuiApplication::screens()[dw.screenNumber(this->mapToGlobal({this->width()/2,0}))];
+        QScreen* screen0 = QGuiApplication::screens()[dw.screenNumber(this->mapToGlobal({this->width()/2,0}))];
     #endif
-    */
-    if (!screen) return;
+    
+    if (!screen0) return;
 
-    if (const QWindow *window = windowHandle()) screen = window->screen();
-    if (!screen) return;
+    if (const QWindow *window = windowHandle()) screen0 = window->screen();
+    if (!screen0) return;
 
-    p=screen->grabWindow(
+    p=screen0->grabWindow(
           0,
           rect.x()-1,//-2 border left
           rect.y()-tbh,

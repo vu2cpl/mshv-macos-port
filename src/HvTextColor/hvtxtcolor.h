@@ -14,7 +14,7 @@
 #include <QGroupBox>
 #define C_COLORS 7
 #define C_SHEM 2
-#define C_CB 29
+#define C_CB 30
 #define C_BT 7
 
 #include "../HvTxW/hvinle.h"
@@ -42,9 +42,7 @@ public:
                 s.append(QString("%1").arg(collors[j][i].green()));
                 s.append("#");
                 s.append(QString("%1").arg(collors[j][i].blue()));
-
-                if (i<C_COLORS-1)
-                    s.append("#");
+                if (i<C_COLORS-1) s.append("#");
             }
             if (j<C_SHEM-1) s.append("|");
         }
@@ -54,7 +52,7 @@ public:
 
 signals:
     void EmitTextMark(bool *f,QString);
-    void EmitTextMarkColors(QColor*,int,bool,bool);
+    void EmitTextMarkColors(QColor*,int,bool,bool,bool);
 
 private slots:
     void TextMarkChanged(bool);

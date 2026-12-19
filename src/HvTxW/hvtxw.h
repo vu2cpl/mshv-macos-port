@@ -135,7 +135,7 @@ private:
 #include "hvqthloc.h"
 #include "hvmsdb.h"
 #include "HvLogW/hvlogw.h"
-#define  TEX_MARK_C 31
+#define  TEX_MARK_C 32
 #include "../config.h"
 #include "hvcustomw.h" 
 #include "hvmultianswermodw.h" 
@@ -285,7 +285,8 @@ public:
     void SetTxMessage(int); //2.49
     void ReadEDILog();//2.57
     void SendIdMshf();//2.76
-    void RefreshOtpKeyMsg();//2.76    
+    void RefreshOtpKeyMsg();//2.76 
+    //void FlexSetDefFreqGlobal(QString);//2.76.7 
 
 public slots:
 	//void SetFtDf1500(bool);
@@ -395,6 +396,7 @@ signals:
     void EmitFreqGlobalToDec(QString);//2.76.5
     void EmitMAMCalls(QStringList);
     void EmitUdpCmdDl(QStringList);
+    void EmitUdpConfigure(int);//2.76.7
     void EmitUdpCmdStop(bool);
     void EmitQrgParms(QString s,bool f);//2.45 
     void EmitQrgQSY(QStringList);//2.46 
@@ -667,8 +669,9 @@ private:
     bool prompt_log_qso;
     bool direct_log_qso;
     bool info_dupe_qso;
-    bool is_locked_tx_rst_msk_aseq;
-    void SetLockTxRstMskASeq(bool);
+    bool is_locked_tx_rst_aseq;
+    void SetLockTxRstASeq(bool);
+    //void LockTxRstASeq(int id_tx);
     void SetTxRstASeq(QString);
     bool isAddToLog(QString);//2.76.1 
        

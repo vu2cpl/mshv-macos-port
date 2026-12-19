@@ -326,6 +326,7 @@ int fano(
 	(sym) |= partab_pi4[(_tmp ^ (_tmp >> 8)) & 0xff];\
 }
 */
+#define I _Complex_I //2.76.8 QT6 problem
 void DecoderMs::fano232(char *symbol,int beg,int nbits,int maxcycles,unsigned char *dat,int &ncycles,int &ierr)
 {
 

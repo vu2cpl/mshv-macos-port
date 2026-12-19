@@ -4,7 +4,7 @@
 //-------------------------Semantic Versioning 2.0.0---------------------------------------//
 #define VERSION_MAJOR 2  //version when you make incompatible API changes
 #define VERSION_MINOR 76 //version when you add functionality in a backward compatible manner
-#define VERSION_PATCH 7  //version when you make backward compatible bug fixes
+#define VERSION_PATCH 8  //version when you make backward compatible bug fixes
 //#define VERSION_REVISION 1
 //--------------------END--Semantic Versioning 2.0.0--END----------------------------------//
 
@@ -39,7 +39,7 @@
 // release list` + `git ls-remote --tags origin` before picking the next
 // number.
 #define MSHV_MAC_REV 14
-#define MSHV_MAC_RC 2
+#define MSHV_MAC_RC 4
 #if MSHV_MAC_RC > 0
 #define MSHV_RC_SUFFIX " rc" TOSTR0(MSHV_MAC_RC)
 #else

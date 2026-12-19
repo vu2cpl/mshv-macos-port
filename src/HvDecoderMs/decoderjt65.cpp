@@ -470,19 +470,19 @@ finish:
     return count;
 }
 /////////////////////////end init_rs_int_rx, decode_rs_int Reed-Solomon decoder //////////
+#define I _Complex_I //2.76.8 QT6 problem
 #include "../Hv_Lib_fftw/fftw3.h"
-
 void DecoderMs::Set65DeepSearchDb(QStringList lst)
 {
     db_call_loc4_list = lst;
-    //qDebug()<<"db_call_loc4_list="<<db_call_loc4_list.count();//<<db_call_loc_list.at(0);
+    //qDebug()<<"db_call_loc4_list="<<db_call_loc4_list.size();//<<db_call_loc_list.at(0);
 }
 void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QString hiscall,
                        QString hisgrid,double &qual,QString &decoded)
 {
     QString msg = "";
     int MAXRPT = 63;
-    int MAXCALLS = db_call_loc4_list.count();
+    int MAXCALLS = db_call_loc4_list.size();
     int MAXMSG = (2*MAXCALLS + 2 + MAXRPT);
     //wsjt-x max=20065 maxcalls=10000  mshv max=30065 maxcalls=15000
     const int hv_limit = 30065;
@@ -492,7 +492,7 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
         MAXCALLS = (MAXMSG - (2 + MAXRPT))/2;
     }
     QString msg0[hv_limit+40];
-    //qDebug()<<"MAXMSG ="<<MAXMSG<<MAXCALLS<<db_call_loc4_list.count();
+    //qDebug()<<"MAXMSG ="<<MAXMSG<<MAXCALLS<<db_call_loc4_list.size();
 
     QString rpt[63]
     {
@@ -558,7 +558,7 @@ void DecoderMs::hint65(double s3_[63][64],int nadd,int nflip,QString mycall,QStr
             char cmsg[50];
             for (int x = 0; x < 50; x++)
             {
-                if (x < msg.count())
+                if (x < msg.size())
                     cmsg[x]=msg.at(x).toLatin1();
                 else
                     cmsg[x]=' ';
@@ -1571,7 +1571,7 @@ void DecoderMs::extract(double s3_[63][64],int nadd,int mode65,int ntrials,int n
         if (!mycall.isEmpty())
         {
             QString msgs = mycall+" "+mycall+" RRR";
-            for (int i =0; i<msgs.count(); i++)
+            for (int i =0; i<msgs.size(); i++)
                 apmessage[i]=msgs.at(i).toLatin1();
             itype=1;
             TGen65->packmsg(apmessage,ap,itype);
@@ -1588,7 +1588,7 @@ void DecoderMs::extract(double s3_[63][64],int nadd,int mode65,int ntrials,int n
                 msgs = mycall+" "+hiscall+" RRR";
                 for (int i =0; i<50;i++)
                     apmessage[i]=' ';
-                for (int i =0; i<msgs.count(); i++)
+                for (int i =0; i<msgs.size(); i++)
                     apmessage[i]=msgs.at(i).toLatin1();
                 itype=1;
                 TGen65->packmsg(apmessage,ap,itype);
@@ -1605,7 +1605,7 @@ void DecoderMs::extract(double s3_[63][64],int nadd,int mode65,int ntrials,int n
                 msgs = mycall+" "+hiscall+" 73";
                 for (int i =0; i<50;i++)
                     apmessage[i]=' ';
-                for (int i =0; i<msgs.count(); i++)
+                for (int i =0; i<msgs.size(); i++)
                     apmessage[i]=msgs.at(i).toLatin1();
                 itype=1;
                 TGen65->packmsg(apmessage,ap,itype);
@@ -1622,7 +1622,7 @@ void DecoderMs::extract(double s3_[63][64],int nadd,int mode65,int ntrials,int n
                     msgs = mycall+" "+hiscall+" "+hisgrid.mid(0,4);//apmessage=mycall//' '//hiscall//' '//hisgrid(1:4)
                     for (int i =0; i<50;i++)//call packmsg(apmessage,ap,itype,.false.)
                         apmessage[i]=' ';
-                    for (int i =0; i<msgs.count(); i++)
+                    for (int i =0; i<msgs.size(); i++)
                         apmessage[i]=msgs.at(i).toLatin1();
                     itype=1;
                     TGen65->packmsg(apmessage,ap,itype);
@@ -1637,7 +1637,7 @@ void DecoderMs::extract(double s3_[63][64],int nadd,int mode65,int ntrials,int n
                     msgs = "CQ "+hiscall+" "+hisgrid.mid(0,4);//apmessage='CQ'//' '//hiscall//' '//hisgrid(1:4)
                     for (int i =0; i<50;i++)//call packmsg(apmessage,ap,itype,.false.)
                         apmessage[i]=' ';
-                    for (int i =0; i<msgs.count(); i++)
+                    for (int i =0; i<msgs.size(); i++)
                         apmessage[i]=msgs.at(i).toLatin1();
                     itype=1;
                     TGen65->packmsg(apmessage,ap,itype);
@@ -1902,7 +1902,7 @@ c900: //continue
     if (decoded.mid(0,7)=="000AAA ") ncount=-1; //(decoded(1:7)=="000AAA ")//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     if (decoded.mid(0,7)=="0L6MWK ") ncount=-1; //(decoded(1:7)=="0L6MWK ")
     //LZ2HV	find bridge
-    if (decoded.count()==13)
+    if (decoded.size()==13)
     {
         //if(decoded.count(" ")==1 || !decoded.contains(" "))
         //if (decoded.count(" ")<2)//no pouse or only 1 //1.59=stop
@@ -1913,7 +1913,7 @@ c900: //continue
             ncount=-1;
     }
     /*
-    if (decoded.count()==12)
+    if (decoded.size()==12)
     {
     	//1.59=  problem -> RV6AGB/IMAGE ->SP9HWY_LZ2HV_JT65A_171106_110100.WAV
         if (!decoded.contains(" "))
@@ -1929,7 +1929,7 @@ c900: //continue
     {
         //if(nft>0)
         /*if(!decoded.isEmpty())
-          qDebug()<<"2 BBBBBBBridge="<<decoded<<decoded.count()<<decoded.count(" ")<<nft<<nhard<<nflip<<ltext;*/
+          qDebug()<<"2 BBBBBBBridge="<<decoded<<decoded.size()<<decoded.count(" ")<<nft<<nhard<<nflip<<ltext;*/
         nft=0;
         decoded=""; //decoded='                      '
     }
@@ -5015,7 +5015,7 @@ c5:
                     tstr.remove(">");//v2 protokol 2.02
                     QStringList tlist = tstr.split(" ");
                     bool fmyc = false;
-                    for (int x = 0; x<tlist.count(); x++)
+                    for (int x = 0; x<tlist.size(); x++)
                     {
                         if (tlist.at(x)==s_MyBaseCall || tlist.at(x)==s_MyCall)//2.02
                         {

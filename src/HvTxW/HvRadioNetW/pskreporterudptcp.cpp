@@ -30,10 +30,23 @@ namespace
 //quint16 SERVICE_PORT {14739};
 //int MIN_SEND_INTERVAL {15}; // in seconds
 //int FLUSH_INTERVAL {4 * 5}; // in send intervals
-bool ALIGNMENT_PADDING {true};
 //int MIN_PAYLOAD_LENGTH {508};
-int MAX_PAYLOAD_LENGTH {10000};//2.74 old=1400    2.70rc1=10000  2.61=1400
+//int MAX_PAYLOAD_LENGTH {10000};//2.74 old=1400    2.70rc1=10000  2.61=1400
 //int MAX_PAYLOAD_LENGTH {508};
+
+bool ALIGNMENT_PADDING {true};
+const int MAX_PENDING_SPOTS = 200;//2048 ws?
+//int MAX_UDP_IP_PACKET_BYTES = 1000;
+//int IPV6_HEADER_BYTES = 40;
+//int UDP_HEADER_BYTES = 8;
+const int MAX_UDP_IPFIX_PAYLOAD_BYTES = 952;//MAX_UDP_IP_PACKET_BYTES - IPV6_HEADER_BYTES - UDP_HEADER_BYTES;
+const int MAX_TCP_IPFIX_PAYLOAD_BYTES = 10000;//0xffff=65535;
+const int CALLSIGN_LIMIT = 32;
+const int LOCATOR_LIMIT = 16;
+const int MODE_LIMIT = 16;
+const int PROGRAM_INFO_LIMIT = 80;
+const int ANTENNA_LIMIT = 128;
+const int RIG_INFORMATION_LIMIT = 128;
 }
 class PSKReporter::impl : public QObject
 {
@@ -279,15 +292,29 @@ public:
 
 namespace
 {
-void writeUtfString(QDataStream& out, QString const& s)
+int num_pad_bytes(int len)
+{
+    return ALIGNMENT_PADDING ? (4 - len % 4) % 4 : 0;
+}	
+/*void writeUtfString(QDataStream& out, QString const& s)
 {
     auto const& utf = s.toUtf8 ().left (254);
     out << quint8 (utf.size ());
     out.writeRawData (utf, utf.size ());
-}
-int num_pad_bytes(int len)
+}*/
+QByteArray boundedUtf8 (QString const& value, int max_bytes)
 {
-    return ALIGNMENT_PADDING ? (4 - len % 4) % 4 : 0;
+    auto utf8 = value.toUtf8 ();
+    if (utf8.size () <= max_bytes) return utf8;
+    auto bounded_size = qMax (0, max_bytes);
+    while (bounded_size > 0 && (static_cast<quint8> (utf8[bounded_size]) & 0xc0) == 0x80) --bounded_size;
+    return utf8.left (bounded_size);
+}
+void writeUtfString (QDataStream& out, QString const& value, int max_bytes)
+{
+    auto const utf8 = boundedUtf8 (value, max_bytes);
+    out << quint8 (utf8.size ());
+    out.writeRawData (utf8.constData (), utf8.size ());
 }
 void set_length(QDataStream& out, QByteArray& b)
 {
@@ -435,11 +462,11 @@ void PSKReporter::impl::build_preamble(QDataStream& message)
         << quint16 (0u);        // Length (place-holder)
 
         // Set data
-        writeUtfString(out, rx_call_);
-        writeUtfString(out, rx_grid_);
-        writeUtfString(out, prog_id_);
-        writeUtfString(out, rx_ant_);
-        writeUtfString(out, rigInformation_);
+        writeUtfString(out, rx_call_,CALLSIGN_LIMIT);
+        writeUtfString(out, rx_grid_,LOCATOR_LIMIT);
+        writeUtfString(out, prog_id_,PROGRAM_INFO_LIMIT);
+        writeUtfString(out, rx_ant_,ANTENNA_LIMIT);
+        writeUtfString(out, rigInformation_,RIG_INFORMATION_LIMIT);
 
         // insert Length and move to payload
         set_length(out, data);
@@ -496,7 +523,7 @@ void PSKReporter::impl::send_report()//bool send_residue
             //Sender information
             //qDebug()<<spot.call_<<spot.mode_;
             //cc++;
-            writeUtfString(tx_out,spot.call_);
+            writeUtfString(tx_out,spot.call_,CALLSIGN_LIMIT);
 
             uint8_t data[5];
             long long int i64 = spot.freq_;
@@ -514,8 +541,8 @@ void PSKReporter::impl::send_report()//bool send_residue
             //tx_out
             //<< static_cast<quint32> (spot.freq_) //2.68 stoped
             << static_cast<qint8> (spot.snr_);
-            writeUtfString(tx_out, spot.mode_);
-            writeUtfString(tx_out, spot.grid_);
+            writeUtfString(tx_out, spot.mode_,MODE_LIMIT);
+            writeUtfString(tx_out, spot.grid_,LOCATOR_LIMIT);
             tx_out
             << quint8 (1u)          // REPORTER_SOURCE_AUTOMATIC
             << static_cast<quint32> (
@@ -533,11 +560,14 @@ void PSKReporter::impl::send_report()//bool send_residue
         /*if (len > MAX_PAYLOAD_LENGTH // our upper datagram size limit
                 || (!spots_.size () && len > MIN_PAYLOAD_LENGTH) // spots drained and above lower datagram size limit
                 || (flush && !spots_.size())) // send what we have, possibly no spots*/
-        if (len > MAX_PAYLOAD_LENGTH || !spots_.size ())
+        int max_payload_bytes = MAX_UDP_IPFIX_PAYLOAD_BYTES; //2.67.8
+        if (udptcp_) max_payload_bytes = MAX_TCP_IPFIX_PAYLOAD_BYTES;  
+		//qDebug()<<"Len="<<len<<"max_payload_bytes="<<max_payload_bytes;       
+        if (len > max_payload_bytes || !spots_.size ())
         {   //qDebug()<<len;
             if (tx_data_.size())
             {
-                if (len <= MAX_PAYLOAD_LENGTH)
+                if (len <= max_payload_bytes)
                 {
                     tx_data_size = tx_data_.size();
                 }
@@ -606,6 +636,9 @@ void PSKReporter::setLocalStation(QString const& call,QString const& gridSquare,
         m_->rigInformation_ = rigInformation; //qDebug()<<call<<gridSquare<<antenna<<rigInformation;//2.76.1
     }
 }
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+#include <QTimeZone>
+#endif 
 void PSKReporter::addRemoteStation(QString call,QString grid,QString freq,QString mode,int snr,QString hhmmsspt)
 {
     //m_->check_connection ();//hv stop
@@ -620,17 +653,21 @@ void PSKReporter::addRemoteStation(QString call,QString grid,QString freq,QStrin
         if (QAbstractSocket::ConnectedState == m_->socket_->state())
         {
             //QString s;
-            const int spot_max = 250;//2.74 protection Overload m_->spots_
-            if (m_->spots_.size() > spot_max)
+            //const int spot_max = 200;//250;//2.67.8=200 2.74=250 protection Overload m_->spots_
+            if (m_->spots_.size() > MAX_PENDING_SPOTS-1)
             {
                 //for (int i = 0; i < m_->spots_.size(); ++i) s.append(m_->spots_.at(i).call_+",");
-                //qDebug()<<"ALL"<<m_->spots_.size()<<s; s.clear();
-                for (int i = 0; i < spot_max / 3; ++i) m_->spots_.dequeue();
+                //qDebug()<<"ALL"<<m_->spots_.size()<<s; s.clear();                
+                //for (int i = 0; i < spot_max / 3; ++i) m_->spots_.dequeue();//<-old rem->2.67.8
+                while (m_->spots_.size () > MAX_PENDING_SPOTS-1)
+    			{
+					m_->spots_.dequeue();
+    			}    			
                 //for (int i = 0; i < m_->spots_.size(); ++i) s.append(m_->spots_.at(i).call_+",");
                 //qDebug()<<"REM"<<m_->spots_.size()<<s;
             }
-            QStringList hhmmss_pt = hhmmsspt.split("#");//2.76.4 //hhmmss_pt.clear(); qDebug()<<hhmmss_pt<<hhmmss_pt.count();
-            /*if (hhmmss_pt.count()<2)//protection
+            QStringList hhmmss_pt = hhmmsspt.split("#");//2.76.4 //hhmmss_pt.clear(); qDebug()<<hhmmss_pt<<hhmmss_pt.size();
+            /*if (hhmmss_pt.size()<2)//protection
             {
             	hhmmss_pt.clear();
             	hhmmss_pt<<"NA"<<"15";
@@ -642,8 +679,13 @@ void PSKReporter::addRemoteStation(QString call,QString grid,QString freq,QStrin
                 QDateTime SpotTime1;//QDateTime SpotTime1 = QDateTime(QDateTime::currentDateTimeUtc().date(),t,Qt::UTC);
                 float times = hhmmss_pt.at(0).toFloat();
                 float ptime = hhmmss_pt.at(1).toFloat();
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0) //6,9,0 ???
+                if (times + ptime < 236000.0) SpotTime1 = QDateTime(QDateTime::currentDateTimeUtc().date(),t,QTimeZone::UTC);
+                else SpotTime1 = QDateTime((QDateTime::currentDateTimeUtc().addDays(-1)).date(),t,QTimeZone::UTC);
+#else                 
                 if (times + ptime < 236000.0) SpotTime1 = QDateTime(QDateTime::currentDateTimeUtc().date(),t,Qt::UTC);
                 else SpotTime1 = QDateTime((QDateTime::currentDateTimeUtc().addDays(-1)).date(),t,Qt::UTC);
+#endif                
                 m_->spots_.enqueue({call,grid,snr,freq.toLongLong(),mode,SpotTime1});
                 //QDateTime SpotTime0 = QDateTime::currentDateTimeUtc();
                 //qDebug() << call << "Format 0 =" << SpotTime0.toString("yyyy-MM-dd hh:mm:ss") << QString("%1").arg((times + ptime),0,'f',2) << times << ptime;
@@ -653,7 +695,7 @@ void PSKReporter::addRemoteStation(QString call,QString grid,QString freq,QStrin
             //s.clear();
             //for (int i = 0; i < m_->spots_.size(); ++i) s.append(m_->spots_.at(i).call_+",");
             //qDebug()<<"ADD"<<m_->spots_.size()<<s;
-            //qDebug()<<m_->spots_.size()<<"-----------------------------------------------";
+            //qDebug()<<m_->spots_.size()<<m_->sequence_number_<<"-----------------------------------------------";
             if (mode=="FT4") m_->report_timer_.start(3000); //for 7.5s period
             else if (mode=="FT2") m_->report_timer_.start(2000); //for 3.75s period
             else m_->report_timer_.start(4400);//2.70 old=4500

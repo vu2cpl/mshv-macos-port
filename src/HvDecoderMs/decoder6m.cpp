@@ -17,6 +17,7 @@
 #include "../config_msg_all.h"
 
 //#include <QtGui>
+#define I _Complex_I //2.76.8 QT6 problem
 void DecoderMs::add_da2_da_to_da2(double a_[6][128],double *b,double c_[6][128],int begin,int row,int n)
 {
     //add(s2(ia,k),x(ia),s2(ia,k),ib-ia+1)
@@ -565,7 +566,7 @@ void DecoderMs::decode6m(double *data,int d_start,int jz,int minSigdb,int NFixLe
                     msg_out.append(msg); //qDebug()<<"SSS="<<tping<<msg<<syncsig[j]<<nslim;
                     msg.clear();
 
-                    /*if (msg_out.count()>part)
+                    /*if (msg_out.size()>part)
                     {
                         int pouse = msg_out.lastIndexOf(" ",part);
 
@@ -579,11 +580,11 @@ void DecoderMs::decode6m(double *data,int d_start,int jz,int minSigdb,int NFixLe
                         msg_out.replace(pouse,1,"\n");
                         //qDebug()<<"Kasaa1="<<part<<pouse<<(part - (pouse+2));
                         part+=max_count_msg - (part - (pouse+2));
-                        //qDebug()<<"Kasaa2="<<part<<msg_out.count();
+                        //qDebug()<<"Kasaa2="<<part<<msg_out.size();
                         //msg_out.insert(part,"\n");
                         //part+=max_count_msg;
                     }*/
-                    //qDebug()<<"1="<<msg_out<<msg_out.count()<<part;
+                    //qDebug()<<"1="<<msg_out<<msg_out.size()<<part;
 
                 }
                 n=0;

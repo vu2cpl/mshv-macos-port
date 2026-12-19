@@ -58,7 +58,7 @@ void GenMsk::Get_C1_C2_RX_Calls(QString &c1,QString &c2)
 }
 QString GenMsk::RemWSpacesInside(QString s)
 {
-    for (int i = 0; i<s.count(); i++)
+    for (int i = 0; i<s.size(); i++)
         s.replace("  "," ");
     return s;
 }
@@ -75,7 +75,7 @@ int GenMsk::hash(QString string,int len,int ihash)
                               ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',
                               ' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',
                               ' ',' ',' ',' ',' ',' ',' ',' ',' ',' '};
-    for (int i = 0; i < string.count(); i++)
+    for (int i = 0; i < string.size(); i++)
     {
         word[i] = (unsigned char)string[i].toLatin1();
         //qDebug()<<"word="<<(char)word[i]<<i;

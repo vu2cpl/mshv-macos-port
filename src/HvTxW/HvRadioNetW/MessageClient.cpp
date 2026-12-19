@@ -169,7 +169,7 @@ void MessageClient::impl::parse_message(QByteArray const& msg)
     x |= msg[3] & 0xFF;
     if (s != (qint32)NetworkMessage::Builder::magic) return;*/
     // protect from logger32 (0000)	<- msg
-    if (msg.count()<4) return; //2.70
+    if (msg.size()<4) return; //2.70
     QByteArray bmagic = msg.mid(0,4);
     if (bmagic.toHex() != "adbccbda") return; //from NetworkMessage.h -> "adbccbda" in hex for fast work
 
@@ -244,7 +244,7 @@ void MessageClient::impl::parse_message(QByteArray const& msg)
             break;
         case NetworkMessage::Configure:
             {
-                /*QByteArray mode;
+                QByteArray mode;
                 quint32 frequency_tolerance;
                 QByteArray submode;
                 bool fast_mode {false};
@@ -255,21 +255,19 @@ void MessageClient::impl::parse_message(QByteArray const& msg)
                 bool generate_messages {false};
                 in >> mode >> frequency_tolerance >> submode >> fast_mode >> tr_period >> rx_df
                 >> dx_call >> dx_grid >> generate_messages;
-
                 //qDebug()<<"Configure mode:"<<mode<<"frequency tolerance:"<< frequency_tolerance << "submode:" <<
-                // 		submode << "fast mode:" << fast_mode << "T/R period:" << tr_period << "rx df:" << rx_df <<
-                // 		"dx call:" << dx_call << "dx grid:" << dx_grid << "generate messages:" << generate_messages;
-                 		
+                //submode << "fast mode:" << fast_mode << "T/R period:" << tr_period << "rx df:" << rx_df <<
+                //"dx call:" << dx_call << "dx grid:" << dx_grid << "generate messages:" << generate_messages;
                 if (check_status (in) != Fail)
                 {
                     //Q_EMIT self_->configure (QString::fromUtf8 (mode), frequency_tolerance
                     //                         , QString::fromUtf8 (submode), fast_mode, tr_period, rx_df
                     //                         , QString::fromUtf8 (dx_call), QString::fromUtf8 (dx_grid)
                     //                         , generate_messages);
-                    QStringList list;
-                    list<<QString::fromUtf8(mode)<<QString::fromUtf8(submode)<<QString::fromUtf8(dx_call)<<QString::fromUtf8(dx_grid);
-                    Q_EMIT self_->configure(list,generate_messages);                
-                }*/
+                    QStringList list; //mode = mode.toUpper(); submode = submode.toUpper();
+                    list<<QString::fromUtf8(mode)<<QString::fromUtf8(submode);//<<QString::fromUtf8(dx_call)<<QString::fromUtf8(dx_grid);
+                    Q_EMIT self_->configure(list);//,generate_messages);                
+                }
             }
             break;
         case NetworkMessage::AnnotationInfo:
@@ -474,16 +472,27 @@ qint64 MessageClient::send_raw_datagramHV(QByteArray const& message) //,QHostAdd
     }
     return 0;
 }
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+#include <QTimeZone>
+#endif 
 void MessageClient::logged_QSO(QStringList ls)
 {
     if (m_->server_port_ && !m_->server_.isNull())
-    {
+    { 
         // QDateTime dateTime2 = QDateTime::fromString("M1d1y9800:01:02","'M'M'd'd'y'yyhh:mm:ss");
         // dateTime is 1 January 1998 00:01:02
         QDateTime t_off = QDateTime::fromString(ls.at(0),"yyyyMMdd hh:mm:ss");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)         
+        t_off.setTimeZone(QTimeZone::UTC); 
+#else
         t_off.setTimeSpec(Qt::UTC);//2.68
+#endif
         QDateTime t_on = QDateTime::fromString(ls.at(10),"yyyyMMdd hh:mm:ss");
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+		t_on.setTimeZone(QTimeZone::UTC);
+#else
         t_on.setTimeSpec(Qt::UTC);//2.68
+#endif
         quint64 f = ls.at(3).toLongLong();
 
         QByteArray message;
@@ -497,7 +506,7 @@ void MessageClient::logged_QSO(QStringList ls)
 
         m_->send_message(out, message);
         //m_->writeDatagram (message, m_->server_, m_->server_port_);
-        //qDebug() << "MessageClient Sent to=" <<message<<message.size()<<ls.at(4).toUtf8()<<f;
+        //qDebug() << "MessageClient Sent to=" <<message<<message.size()<<ls.at(4).toUtf8()<<f<<"Shema"<<m_->schema_;
         //qDebug() << ls;
     }
 }

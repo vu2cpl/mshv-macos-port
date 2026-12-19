@@ -7,16 +7,16 @@
             /*res.append("Content-Type: application/x-www-form-urlencoded\r\n");
             tmp = "<ADIF_VER:5>3.1.0<PROGRAMID:4>MSHV";
             QString s = "LZ2HV";
-            tmp.append("<EQSL_USER:"+QString("%1").arg(s.count())+">"+s);
+            tmp.append("<EQSL_USER:"+QString("%1").arg(s.size())+">"+s);
             s = "****";
-            tmp.append("<EQSL_PSWD:"+QString("%1").arg(s.count())+">"+s+"<EOH>\n");
+            tmp.append("<EQSL_PSWD:"+QString("%1").arg(s.size())+">"+s+"<EOH>\n");
             s = "Tarnovo";
-            tmp.append("<APP_EQSL_QTH_NICKNAME:"+QString("%1").arg(s.count())+">"+s);        
+            tmp.append("<APP_EQSL_QTH_NICKNAME:"+QString("%1").arg(s.size())+">"+s);        
             cnt = "ADIFData="+URLEncode(tmp+adiftrim);
             cnt = "ADIFData="+URLEncode("<ADIF_VER:5>3.1.0<PROGRAMID:4>MSHV<EOH>"+adiftrim);
             cnt.append("&EQSL_USER=LZ2HV");
             cnt.append("&EQSL_PSWD=****");
-            tmp = "Content-Length: "+QString("%1").arg(cnt.count());
+            tmp = "Content-Length: "+QString("%1").arg(cnt.size());
             res.append(tmp.toUtf8());
             tmp = "\r\n\r\n"+cnt;
             res.append(tmp.toUtf8());*/
@@ -52,14 +52,14 @@ void RadioAndNetW::readEQSL()
     QByteArray ba = socet_tcp_eqsl->readAll();
     QString sba = QString(ba.data()); 
     /*int icb = sba.indexOf("\r\n\r\n");
-    if (icb>-1) sba = sba.mid(icb+4,sba.count()-(icb+4));
+    if (icb>-1) sba = sba.mid(icb+4,sba.size()-(icb+4));
     else sba = "";
     if (sba.contains("RESULT=OK")) eqsl_err_flag = false;
     else if (sba.contains("REASON="))
     {
     	 if (sba.contains("duplicate")) eqsl_err_flag = false;
     	 icb = sba.indexOf("REASON=");
-    	 eqsl_error_str = sba.mid(icb,sba.count()-icb);   	
+    	 eqsl_error_str = sba.mid(icb,sba.size()-icb);   	
    	}
    	else eqsl_error_str = "Unknown Error";  	
    	if (!eqsl_err_flag && eqsl_is_act_send_check == 2)
@@ -101,7 +101,7 @@ void RadioAndNetW::UplEQSLAdif()
             /*cnt.append("&action=insert");
             //cnt.append("&action=status");
             cnt.append("&adif="+URLEncode("<PROGRAMID:4>MSHV<EOH>"+adiftrim));
-            tmp = "Content-Length: "+QString("%1").arg(cnt.count());
+            tmp = "Content-Length: "+QString("%1").arg(cnt.size());
             res.append(tmp.toUtf8());
             tmp = "\r\n\r\n"+cnt;
             res.append(tmp.toUtf8());

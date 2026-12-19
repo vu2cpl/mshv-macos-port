@@ -125,7 +125,7 @@ AggressiveDialog::AggressiveDialog(bool indsty,QWidget * parent )
     //QLabel *l_devo;
     //l_devo = new QLabel();
 
-    //connect(OutBuf, SIGNAL(currentIndexChanged(QString)), this, SLOT(OutDeviceChanged(QString)));*/
+    //connect(OutBuf, SIGNAL(current_IndexChanged(QString)), this, SLOT(OutDeviceChanged(QString)));*/
     //VL->addWidget(sl_aggres_ftd);
     //VL->addWidget(sl_aggres_deeps);
     this->setLayout(VL);
@@ -144,7 +144,7 @@ void AggressiveDialog::SetFont(QFont f)
 void AggressiveDialog::SetAggresLevels(QString str)
 {
     QStringList lstr = str.split("#");
-    if (lstr.count()==2)
+    if (lstr.size()==2)
     {
         sl_aggres_ftd->SetValue(lstr.at(0).toInt());
         sl_aggres_deeps->SetValue(lstr.at(1).toInt());

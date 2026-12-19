@@ -16,7 +16,11 @@ QWidget* MyDelegate::createEditor(QWidget* parent, const QStyleOptionViewItem& o
     st_lineEdit_hv = qobject_cast<QLineEdit*>(w);
     //2.72
     st_lineEdit_hv->setContentsMargins(3,0,0,0);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QVariant v = index.data(Qt::BackgroundRole);
+#else
     QVariant v = index.data(Qt::BackgroundColorRole);
+#endif            
     QColor c = v.value<QColor>();
     st_lineEdit_hv->setStyleSheet("QLineEdit{background-color:"+c.name()+";}");
     //2.72 end
@@ -152,6 +156,7 @@ DecodeList::DecodeList(int ident,bool f,QWidget *parent)
     s_my_loc = "";
     is_only_cqrr73_active = false;
     l_hiscals.clear();
+    list_spot.clear();
 
     count_dec = 0;
     is_filter_dec = false;
@@ -170,6 +175,7 @@ DecodeList::DecodeList(int ident,bool f,QWidget *parent)
     c_mark_txt[6] = QColor(100,210,255);//2.63 his call
     f_mark_tx = true;
     f_mark_qsy = true;
+    f_mark_loc = true;
     f_mark_txqsy = false;//tx=0 qsy=1;
     id_mark_otp_verif = 0;
     s_list_ident = ident;
@@ -369,7 +375,7 @@ int DecodeList::FindSelPosForTP(QString str,QString all_txt)//1.56=
     //1.56= find msg_pos 0,1,2 call
     QStringList list_all_txt = all_txt.split(" ");
     int msg_pos = 0;
-    for (msg_pos = 0; msg_pos < list_all_txt.count(); msg_pos++)
+    for (msg_pos = 0; msg_pos < list_all_txt.size(); msg_pos++)
     {
         QString tmp_s = list_all_txt.at(msg_pos);
         if (tmp_s.contains(str))
@@ -1265,7 +1271,7 @@ bool DecodeList::AllisDigitOrAllisLetter(QString s)
     bool res = false;
     bool alldig = true;
     bool alllet = true;
-    for (int j = 0; j < s.count(); ++j)
+    for (int j = 0; j < s.size(); ++j)
     {
         if (alldig && s.at(j).isLetter()) alldig = false;
         if (alllet && s.at(j).isDigit() ) alllet = false;
@@ -1276,7 +1282,7 @@ bool DecodeList::AllisDigitOrAllisLetter(QString s)
     /*bool res = true;
     bool alldig = true;
     bool alllet = true;
-    for (int j = 0; j < s.count(); ++j)
+    for (int j = 0; j < s.size(); ++j)
     {
         if (alldig && s.at(j).isLetter()) alldig = false;
         if (alllet && s.at(j).isDigit() ) alllet = false;
@@ -1306,7 +1312,7 @@ QString DecodeList::FindHisCall(QString c)
     //if (tstr.mid(0,4)=="TU; ")
     //tstr.remove("TU; ");
     QStringList lm = tstr.split(" ");
-    int clm = lm.count();
+    int clm = lm.size();
     bool clm2 = false;
     if (clm > 2) clm2 = true;
 
@@ -1324,7 +1330,7 @@ QString DecodeList::FindHisCall(QString c)
         QString t2c = lm.at(1);
         if (t2c!="...") // && t2c!="RR73;"  exception no find in dB prefix <...>
         {
-            if (clm2 && t2c.count()<3) res=lm.at(2); //"CQ RU LZ2HVV KN23"
+            if (clm2 && t2c.size()<3) res=lm.at(2); //"CQ RU LZ2HVV KN23"
             else
             {
                 bool alldorl = AllisDigitOrAllisLetter(t2c);
@@ -1336,7 +1342,7 @@ QString DecodeList::FindHisCall(QString c)
             if (res=="73" || res=="RR73" || res=="QSOB4") res=lm.at(0);
         }
     }
-    if (res.count()<3) res=""; //"TNX 73 GL"
+    if (res.size()<3) res=""; //"TNX 73 GL"
     else
     {
         bool alldorl = AllisDigitOrAllisLetter(res);
@@ -1356,11 +1362,11 @@ bool DecodeList::ShowDecode(QString s)// show CQ,73,RR73
     if (s.isEmpty()) return false;
     bool res = false;
 
-    int sc = s.count();
-    for (int i = 0; i<list_filter.count(); ++i)
+    int sc = s.size();
+    for (int i = 0; i<list_filter.size(); ++i)
     {
         QString flt = list_filter.at(i);
-        int cf = flt.count();
+        int cf = flt.size();
         if (sc<cf) continue;//exception msg small then filter
         int ss = 0;
         if (flt.at(0)==' ') ss = sc - cf; //qDebug()<<sc<<cf<<"fff="<<ss<<ss+cf;
@@ -1376,7 +1382,7 @@ bool DecodeList::ShowCDecode(QString call)// /P,/QRP
 {
     if (call.isEmpty()) return false;
     bool res = false;
-    for (int i = 0; i<list_customf.count(); ++i)
+    for (int i = 0; i<list_customf.size(); ++i)
     {
         if (call.contains(list_customf.at(i)))
         {
@@ -1391,9 +1397,9 @@ bool DecodeList::ShowCENDDecode(QString s)// KN,FN
     if (s.isEmpty()) return false;
     QString end = s;
     int ili = s.lastIndexOf(" ")+1;
-    if (ili>0) end = s.mid(ili,s.count()-ili);
+    if (ili>0) end = s.mid(ili,s.size()-ili);
     bool res = false;
-    for (int i = 0; i<list_cufend.count(); ++i)
+    for (int i = 0; i<list_cufend.size(); ++i)
     {
         if (end.contains(list_cufend.at(i)))
         {
@@ -1407,7 +1413,7 @@ bool DecodeList::ShowCSDecode(QString call)
 {
     if (call.isEmpty()) return false;
     bool res = false;
-    for (int i = 0; i<list_cufspec.count(); ++i)
+    for (int i = 0; i<list_cufspec.size(); ++i)
     {
         if (call==list_cufspec.at(i))
         {
@@ -1421,7 +1427,7 @@ bool DecodeList::HideB4Qso(QString call)
 {
     if (call.isEmpty()) return true;
     bool res = true;
-    for (int i = 0; i<list_b4qso.count(); ++i)
+    for (int i = 0; i<list_b4qso.size(); ++i)
     {
         if (call==list_b4qso.at(i))
         {
@@ -1448,8 +1454,8 @@ QString DecodeList::CalcDistance(QString sid,QString txt)
     res = "-";
     QString hloc = "";
     QStringList l = txt.split(" ");
-    QString s = l.at(l.count()-1);
-    if (l.count()>2 && s!="RR73") hloc = s;
+    QString s = l.at(l.size()-1);
+    if (l.size()>2 && s!="RR73") hloc = s;
     if (!THvQthLoc.isValidLocator(hloc) || !THvQthLoc.isValidLocator(s_my_loc)) return res;
     QString c_test_loc = THvQthLoc.CorrectLocator(hloc);
     QString c_my_loc = THvQthLoc.CorrectLocator(s_my_loc);
@@ -1472,9 +1478,9 @@ bool DecodeList::isFromHiscals(QString s)
     s.remove("<");
     s.remove(">");
     QStringList tlist = s.split(" ");
-    for (int i = 0; i<l_hiscals.count(); ++i)
+    for (int i = 0; i<l_hiscals.size(); ++i)
     {
-        for (int j = 0; j<tlist.count(); ++j)
+        for (int j = 0; j<tlist.size(); ++j)
         {
             if (tlist.at(j)==l_hiscals.at(i))
             {
@@ -1755,7 +1761,7 @@ void DecodeList::InsertItem_hv(QStringList list,bool ffopen,bool forme)
             }
             if (k!=falltxt[0] && k!=falltxt[1])//2.73
             {
-                if (k<list.count()-1) alltxt.append(txtin+"|");
+                if (k<list.size()-1) alltxt.append(txtin+"|");
                 else alltxt.append(txtin);
             }
             k++;
@@ -1807,11 +1813,12 @@ void DecodeList::Clear_List()
 {
 	s_mark_txt
 }*/
-void DecodeList::SetTextMarkColors(QColor *c,int c_c,bool f_c3,bool f_c4)
+void DecodeList::SetTextMarkColors(QColor *c,int c_c,bool f_c3,bool f_c4,bool f_loc)
 {
     for (int i =0; i<c_c; ++i) c_mark_txt[i] = c[i];
     f_mark_tx = f_c3;
     f_mark_qsy = f_c4;
+    f_mark_loc = f_loc;
     viewport()->update(); //qDebug()<<"Color="<<s_list_ident<<c_mark_txt[6]<<c_mark_txt[5]<<f_mark_tx<<f_mark_qsy;
 }
 void DecodeList::SetDListMarkText(QStringList l,int r12,int ih,int j,int k,int im)
@@ -1832,7 +1839,7 @@ void DecodeList::SetDListMarkText(QStringList l,int r12,int ih,int j,int k,int i
 
         viewport()->update();
         //qDebug()<<l;
-        //qDebug()<<s_mark_b4q_pos<<s_mark_loc_pos<<s_mark_myc_pos;
+        //qDebug()<<s_mark_myc_pos<<s_mark_loc_pos<<s_mark_b4q_pos<<s_mark_hisc_pos<<s_mark_r12_pos;
         //qDebug()<<list_b4qso<<list_b4qso.isEmpty();
         //qDebug()<<"--------------------------------";
     }
@@ -1849,7 +1856,7 @@ bool DecodeList::DrawCode(QString s,QString w0,int b,int i) const
     if (s=="CQ" || s=="QRZ" || s=="RRR" || s=="RR73" || s=="RR73;" || s=="73")
     {
     	QString w = " "+w0+" "; //const QChar c = '=';//no coded characters ; % ^ = ~  RR73;
-    	int e = b+s.count()+1;
+    	int e = b+s.size()+1;
     	if 		(i<1 && !isSingeWord(w,b,e)) res=false;
     	else if (i>0 &&  isSingeWord(w,b,e)) res=false;
     	//if 		(i<1 && !(w.at(b)==' ' && w.at(e)==' ')) res=false;
@@ -1857,13 +1864,59 @@ bool DecodeList::DrawCode(QString s,QString w0,int b,int i) const
    	}
     return res;
 }*/
+bool DecodeList::IsValidLoc0(const QString &loc,int c) const
+{	
+	if (loc=="RR73") return false;
+	QString corr_loc = loc;
+	if (c == 4) corr_loc = corr_loc +"LM";
+	QChar theChar = corr_loc.at(0);	
+    if (!theChar.isLetter()) return false;
+    if (theChar>'R') return false;
+    theChar = corr_loc.at(1);
+    if (!theChar.isLetter()) return false;
+    if (theChar>'R') return false;
+    theChar = corr_loc.at(2);
+    if (!theChar.isDigit())return false;
+    theChar = corr_loc.at(3);
+    if (!theChar.isDigit()) return false;
+    theChar = corr_loc.at(4);
+    if (!theChar.isLetter()) return false;
+    if (theChar>'X') return false;
+    theChar = corr_loc.at(5);
+    if (!theChar.isLetter()) return false;
+    if (theChar>'X') return false;        
+    return true;
+}
 void DecodeList::drawRow(QPainter *painter, const QStyleOptionViewItem & option, const QModelIndex & index ) const
 {
     QStyleOptionViewItem opt = option;
-
+    QString str_row = model.item(index.row(),msg_column)->text();
     if (selectionModel()->isSelected(index)) //(index == selectedIndexes()[0])//selectedIndexes()[0]
-    {
-        opt.font.setBold(true);
+    {    	
+#if defined _WIN32_
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    	QFont normFont = opt.font;
+#endif 
+#endif    	
+        opt.font.setBold(true);                
+#if defined _WIN32_        
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    normFont.setStretch(100);
+    QFontMetricsF normalMetrics(normFont);
+    QFontMetricsF boldMetrics(opt.font);
+    qreal normalWidth = normalMetrics.horizontalAdvance(str_row);
+    qreal boldWidth = boldMetrics.horizontalAdvance(str_row);   
+    if (boldWidth > 0.0) 
+    { 
+    	int targetStretch = qRound((normalWidth/boldWidth) * 100.0);
+    	opt.font.setStretch(qBound(1, targetStretch, 4000));
+    	//int targetStretch = (normalWidth/boldWidth) * 100.0;
+    	//if (targetStretch<1) targetStretch = 1;
+    	//if (targetStretch>4000) targetStretch = 4000;
+    	//opt.font.setStretch(targetStretch);
+    }
+#endif  
+#endif      
         opt.palette.setColor(QPalette::Highlight, model.itemFromIndex(index)->background().color());
 
         QColor cc = QColor(0,0,0);
@@ -1875,10 +1928,50 @@ void DecodeList::drawRow(QPainter *painter, const QStyleOptionViewItem & option,
         //QPoint pos = QPoint(opt.rect.x(),opt.rect.y());
         //QToolTip::showText(pos,THvCty->FindCountry(ss));
     }
-    ///painter->setOpacity(0.5);
+    //painter->setOpacity(0.5);
     QTreeView::drawRow(painter, opt, index);
-
-    if (!s_mark_txt.isEmpty())
+    
+	//QString str_row = model.item(index.row(),msg_column)->text();//2.76.8    
+    QString loc = "";
+    bool is_loc = false;
+    if (f_mark_loc && coded_mods)
+    {
+    	int iloc = str_row.lastIndexOf(" ");
+    	if (iloc>-1)
+    	{
+    		iloc = iloc + 1;
+    		int clast = str_row.size()-iloc; 
+    		if (clast==4 || clast==6)
+    		{
+    			loc = str_row.mid(iloc,clast);
+    			if (IsValidLoc0(loc,clast)) 
+    			{
+    				bool exist = false;
+    				for (int i=0; i<s_mark_r12_pos; ++i)//in first section
+    				{
+    					if (loc==s_mark_txt.at(i))
+    					{
+    						exist = true; //qDebug()<<"in ToRadio"<<loc<<exist;
+    						break;
+   						}
+   					}
+   					if (!exist)
+   					{
+   						for (int i=s_mark_loc_pos; i<s_mark_myc_pos; ++i)//in worked locators 
+    					{
+    						if (loc==s_mark_txt.at(i))
+    						{
+    							exist = true; //qDebug()<<"in Worked"<<loc<<exist;
+    							break;
+   							}
+   						}   						
+  					}
+   					if (!exist) is_loc = true; 
+   				}
+   			}
+   		}    	
+   	}
+    if (!s_mark_txt.isEmpty() || is_loc)
     {
         painter->setFont(opt.font);
         QRect r1;
@@ -1889,14 +1982,13 @@ void DecodeList::drawRow(QPainter *painter, const QStyleOptionViewItem & option,
         //int nex_row = 0;
         QString str_find;
         int i_mark_ = 0;
-
         //QString str_row = model.data(model.index(index.row(),msg_column,QModelIndex()),Qt::DisplayRole).toString();
-        QString str_row = model.item(index.row(),msg_column)->text();//2.48
-
-        for (int i=0; i<s_mark_txt.count(); ++i)
+        int istart = 0;
+		if (is_loc) istart = -1; 
+        for (int i=istart; i<s_mark_txt.size(); ++i)
         {
-            str_find=s_mark_txt.at(i);
-
+            if (i<0) str_find=loc;
+            else str_find=s_mark_txt.at(i);
             /*if 		(i>=s_mark_loc_pos)	 i_mark_ = 5;
             else if (i>=s_mark_b4q_pos)	 i_mark_ = 4;
             else if (i>=s_mark_hisc_pos) i_mark_ = 3;
@@ -1907,13 +1999,11 @@ void DecodeList::drawRow(QPainter *painter, const QStyleOptionViewItem & option,
             else if (i>=s_mark_b4q_pos)	 i_mark_ = 3;
             else if (i>=s_mark_hisc_pos) i_mark_ = 2;
             else if (i>=s_mark_r12_pos)	 i_mark_ = 1;
-
             //if(str_find.isEmpty()) continue;//1.60= no need for the moment
             int start = 0;
             int end = 0;
             int begin = 0;
             int nex_row = 0;
-
 try_again:
             end = str_row.indexOf(str_find,start);
 
@@ -1927,14 +2017,13 @@ try_again:
                     if (str_find=="CQ" || str_find=="QRZ" || str_find=="RRR" || str_find=="RR73" || str_find=="RR73;" || str_find=="73")
                     {
                         QString w0 = " "+str_row+" ";
-                        int e1 = end+str_find.count()+1;
+                        int e1 = end+str_find.size()+1;
                         if 		(i_mark_<1 && !(w0.at(end)==' ' && w0.at(e1)==' ')) draww=false;
                         else if (i_mark_>0 &&  (w0.at(end)==' ' && w0.at(e1)==' ')) draww=false;
                         //if 		(i_mark_<1 && !isSingeWord(w0,end,e1)) draww=false;
                         //else if (i_mark_>0 &&  isSingeWord(w0,end,e1)) draww=false;
                     }
                 }
-
                 //qDebug()<<str_row<<i<<str_find<<s_mark_myc_pos<<start<<end<<i_mark_;
                 QString s = str_row.mid(start-1,end-(start-1));
                 int count_n = s.count("\n");
@@ -1947,7 +2036,6 @@ try_again:
                         begin =+ str_row.indexOf("\n",begin)+1;
                     }
                 }
-
 #if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)//2.56
                 int sta_1 = fm.horizontalAdvance(str_row.mid(begin,(end-begin)));
                 int end_1 = fm.horizontalAdvance(str_find)+1;
@@ -1955,12 +2043,10 @@ try_again:
                 int sta_1 = fm.width(str_row.mid(begin,(end-begin)));
                 int end_1 = fm.width(str_find)+1;
 #endif
-
                 if (draww && (header()->sectionSize(msg_column) > sta_1+end_1+opt.rect.x()+5))
                 {
                     r1=QRect(sta_1,nex_row,end_1,fm.height()-2);
                     r1.translate(header()->sectionPosition(msg_column)+opt.rect.x()+5,opt.rect.y()+1);
-
                     /*if 		(i_mark_ == 2) painter->fillRect(r1,c_mark_txt[5]); //2.56 my call:
                     else if (i_mark_ == 3) painter->fillRect(r1,c_mark_txt[6]); //2.63 his call:
                     else if (i_mark_ == 4) painter->fillRect(r1,c_mark_txt[1]);	// calls
@@ -1971,9 +2057,7 @@ try_again:
                     else if (i_mark_ == 4) painter->fillRect(r1,c_mark_txt[2]);	// locs
                     else if (i_mark_ == 5) painter->fillRect(r1,c_mark_txt[5]); //2.56 my call:
                     else				   painter->fillRect(r1,c_mark_txt[0]);	// All others
-
                     r1.translate(0 ,-1);
-
                     painter->drawText(r1,str_find);
                 }
                 start = end+1;
@@ -2053,12 +2137,12 @@ void DecodeList::resizeEvent(QResizeEvent * event)
 }
 void DecodeList::ac_spot()
 {
-    QModelIndex index = selectionModel()->currentIndex();
+    /*QModelIndex index = selectionModel()->currentIndex();
     QStringList list;
-    for (int i = 0; i < model.columnCount(); i++) list << index.sibling(index.row(),i).data().toString();
+    for (int i = 0; i < model.columnCount(); i++) list << index.sibling(index.row(),i).data().toString();*/
     // no crash ->model.item(index.row(),1)->text();//2.48    
 	//2.76sf last -> 0=normal msg, 1=$VERIFY$, 2=C0ALL.123456, 3=verified
-    emit EmitRxStationInfo(list,1,false,3);//0->to psk reporter 1->to dx clusters  2.34, bool usefudpdectxt
+    emit EmitRxStationInfo(list_spot,1,false,3);//0->to psk reporter 1->to dx clusters  2.34, bool usefudpdectxt
 }
 /*
 void DecodeList::mouseDoubleClickEvent(QMouseEvent * event)
@@ -2077,15 +2161,24 @@ void DecodeList::mousePressEvent(QMouseEvent * event)
 {
     QTreeView::mousePressEvent(event);
     QModelIndex index = indexAt(event->pos());
-    if (event->button() == Qt::RightButton && !(index.row() == -1)) m_spot->exec(QCursor::pos());
-
+    if (event->button() == Qt::RightButton && !(index.row() == -1))
+    {
+    	list_spot.clear();//QModelIndex index = selectionModel()->currentIndex();
+    	for (int i = 0; i < model.columnCount(); ++i) list_spot << index.sibling(index.row(),i).data().toString();
+    	m_spot->exec(QCursor::pos());
+   	}
+   	
     if (f_click_on_call_show_cty && (s_mode==0 || s_mode==12 || s_mode==11 || s_mode==13 || s_mode==18 || allq65) &&
             event->button() == Qt::LeftButton && !(index.row() == -1))
     {
         QString ss = model.item(index.row(),msg_column)->text();//2.48
         QString call = "";
         emit EmitDetectTextInMsg(ss,call);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)         
+        QPoint post = event->globalPosition().toPoint();
+#else        
         QPoint post = event->globalPos();
+#endif        
         post += QPoint(+4,+6);
         THvToolTip->showText(post,THvCty->FindCountry(call,true),2500);//QToolTip::showText(post,THvCty->FindCountry(call),this,rect(),2500);
     }

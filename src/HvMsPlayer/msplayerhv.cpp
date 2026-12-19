@@ -331,8 +331,8 @@ void MsPlayerHV::xplaymessage(char *message,Rawplayer *player)
     //qDebug()<<"ss_prev_msg="<<ss_prev_msg<<"NewREAL="<<real_tx_msg<<"RealIn="<<(QString)message;
     if (!music.RealStop)//s_prev_tx_msg!=new_tx_msg &&
     {
-        QString tmp = new_tx_msg; //qDebug()<<new_tx_msg<<new_tx_msg.count()<<message<<strlen(message);
-        if (tmp.count()>1)//2.76 protection from Gen`S return empty string
+        QString tmp = new_tx_msg; //qDebug()<<new_tx_msg<<new_tx_msg.size()<<message<<strlen(message);
+        if (tmp.size()>1)//2.76 protection from Gen`S return empty string
         {
             if (tmp[0]=='@')
             {

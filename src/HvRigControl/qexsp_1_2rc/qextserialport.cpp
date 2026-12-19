@@ -32,7 +32,11 @@
 #include "qextserialport.h"
 #include "qextserialport_p.h"
 #include <stdio.h>
+
+#ifdef USE_QESP_WARNING
 #include <QtCore/QDebug>
+#endif
+
 #include <QtCore/QReadLocker>
 #include <QtCore/QWriteLocker>
 
@@ -67,14 +71,12 @@ QextSerialPortPrivate::QextSerialPortPrivate(QextSerialPort *q)
 
     platformSpecificInit();
 }
-
 QextSerialPortPrivate::~QextSerialPortPrivate()
 {
     platformSpecificDestruct();
 }
-
 void QextSerialPortPrivate::setBaudRate(BaudRateType baudRate, bool update)
-{
+{	
     switch (baudRate) {
 #ifdef Q_OS_WIN
     //Windows Special
@@ -104,7 +106,7 @@ void QextSerialPortPrivate::setBaudRate(BaudRateType baudRate, bool update)
     case BAUD1152000:
     case BAUD1500000:
     case BAUD2000000:
-    case BAUD2500000:
+    case BAUD2500000:   
     case BAUD3000000:
     case BAUD3500000: 
     case BAUD4000000: 
@@ -132,63 +134,72 @@ void QextSerialPortPrivate::setBaudRate(BaudRateType baudRate, bool update)
         break;
 #if !(defined(Q_OS_WIN) || defined(Q_OS_MAC))
     default:
+#ifdef USE_QESP_WARNING     
         QESP_WARNING()<<"QextSerialPort does not support baudRate:"<<baudRate;
+#endif  
+		break;      
 #endif
     }
 }
-
 void QextSerialPortPrivate::setParity(ParityType parity, bool update)
 {
     switch (parity) {
     case PAR_SPACE:
         if (settings.DataBits == DATA_8) {
 #ifdef Q_OS_WIN
+#ifdef USE_QESP_PORTABILITY_WARNING
             QESP_PORTABILITY_WARNING("QextSerialPort Portability Warning: Space parity with 8 data bits is not supported by POSIX systems.");
+#endif            
 #else
+#ifdef USE_QESP_WARNING
             QESP_WARNING("Space parity with 8 data bits is not supported by POSIX systems.");
+#endif
 #endif
         }
         break;
-
 #ifdef Q_OS_WIN
         /*mark parity - WINDOWS ONLY*/
     case PAR_MARK:
+#ifdef USE_QESP_PORTABILITY_WARNING    
         QESP_PORTABILITY_WARNING("QextSerialPort Portability Warning:  Mark parity is not supported by POSIX systems");
+#endif        
         break;
 #endif
-
     case PAR_NONE:
     case PAR_EVEN:
     case PAR_ODD:
         break;
     default:
+#ifdef USE_QESP_WARNING    
         QESP_WARNING()<<"QextSerialPort does not support Parity:" << parity;
+#endif        
+        break;
     }
-
     settings.Parity = parity;
     settingsDirtyFlags |= DFE_Parity;
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
 void QextSerialPortPrivate::setDataBits(DataBitsType dataBits, bool update)
 {
-    switch(dataBits) {
-
+    switch(dataBits) 
+	{
     case DATA_5:
         if (settings.StopBits == STOP_2) {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING("QextSerialPort: 5 Data bits cannot be used with 2 stop bits.");
+#endif            
         }
         else {
             settings.DataBits = dataBits;
             settingsDirtyFlags |= DFE_DataBits;
         }
         break;
-
     case DATA_6:
 #ifdef Q_OS_WIN
         if (settings.StopBits == STOP_1_5) {
+#ifdef USE_QESP_WARNING         	
             QESP_WARNING("QextSerialPort: 6 Data bits cannot be used with 1.5 stop bits.");
+#endif             
         }
         else
 #endif
@@ -197,11 +208,12 @@ void QextSerialPortPrivate::setDataBits(DataBitsType dataBits, bool update)
             settingsDirtyFlags |= DFE_DataBits;
         }
         break;
-
     case DATA_7:
 #ifdef Q_OS_WIN
         if (settings.StopBits == STOP_1_5) {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING("QextSerialPort: 7 Data bits cannot be used with 1.5 stop bits.");
+#endif            
         }
         else
 #endif
@@ -210,11 +222,12 @@ void QextSerialPortPrivate::setDataBits(DataBitsType dataBits, bool update)
             settingsDirtyFlags |= DFE_DataBits;
         }
         break;
-
     case DATA_8:
 #ifdef Q_OS_WIN
         if (settings.StopBits == STOP_1_5) {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING("QextSerialPort: 8 Data bits cannot be used with 1.5 stop bits.");
+#endif            
         }
         else
 #endif
@@ -224,28 +237,32 @@ void QextSerialPortPrivate::setDataBits(DataBitsType dataBits, bool update)
         }
         break;
     default:
+#ifdef USE_QESP_WARNING 
         QESP_WARNING()<<"QextSerialPort does not support Data bits:"<<dataBits;
+#endif
+        break;
     }
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
 void QextSerialPortPrivate::setStopBits(StopBitsType stopBits, bool update)
 {
-    switch (stopBits) {
-
+    switch (stopBits) 
+	{
         /*one stop bit*/
     case STOP_1:
         settings.StopBits = stopBits;
         settingsDirtyFlags |= DFE_StopBits;
         break;
-
 #ifdef Q_OS_WIN
         /*1.5 stop bits*/
     case STOP_1_5:
+#ifdef USE_QESP_PORTABILITY_WARNING    
         QESP_PORTABILITY_WARNING("QextSerialPort Portability Warning: 1.5 stop bit operation is not supported by POSIX.");
+#endif        
         if (settings.DataBits != DATA_5) {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING("QextSerialPort: 1.5 stop bits can only be used with 5 data bits");
+#endif            
         }
         else {
             settings.StopBits = stopBits;
@@ -253,11 +270,12 @@ void QextSerialPortPrivate::setStopBits(StopBitsType stopBits, bool update)
         }
         break;
 #endif
-
         /*two stop bits*/
     case STOP_2:
         if (settings.DataBits == DATA_5) {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING("QextSerialPort: 2 stop bits cannot be used with 5 data bits");
+#endif            
         }
         else {
             settings.StopBits = stopBits;
@@ -265,28 +283,25 @@ void QextSerialPortPrivate::setStopBits(StopBitsType stopBits, bool update)
         }
         break;
     default:
+#ifdef USE_QESP_WARNING     
         QESP_WARNING()<<"QextSerialPort does not support stop bits: "<<stopBits;
+#endif        
+        break;
     }
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
 void QextSerialPortPrivate::setFlowControl(FlowType flow, bool update)
 {
     settings.FlowControl = flow;
     settingsDirtyFlags |= DFE_Flow;
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
 void QextSerialPortPrivate::setTimeout(long millisec, bool update)
 {
     settings.Timeout_Millisec = millisec;
     settingsDirtyFlags |= DFE_TimeOut;
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
 void QextSerialPortPrivate::setPortSettings(const PortSettings &settings, bool update)
 {
     setBaudRate(settings.BaudRate, false);
@@ -296,11 +311,8 @@ void QextSerialPortPrivate::setPortSettings(const PortSettings &settings, bool u
     setFlowControl(settings.FlowControl, false);
     setTimeout(settings.Timeout_Millisec, false);
     settingsDirtyFlags = DFE_ALL;
-    if (update && q_func()->isOpen())
-        updatePortSettings();
+    if (update && q_func()->isOpen()) updatePortSettings();
 }
-
-
 void QextSerialPortPrivate::_q_canRead()
 {
     qint64 maxSize = bytesAvailable_sys();
@@ -313,7 +325,6 @@ void QextSerialPortPrivate::_q_canRead()
         Q_EMIT q->readyRead();
     }
 }
-
 /*! \class QextSerialPort
 
     \brief The QextSerialPort class encapsulates a serial port on both POSIX and Windows systems.
@@ -402,7 +413,6 @@ void QextSerialPortPrivate::_q_canRead()
     See the other constructors if you need to open a different port. Default \a mode is EventDriven.
     As a subclass of QObject, \a parent can be specified.
 */
-
 QextSerialPort::QextSerialPort(QextSerialPort::QueryMode mode, QObject *parent)
     : QIODevice(parent), d_ptr(new QextSerialPortPrivate(this))
 {
@@ -432,7 +442,6 @@ QextSerialPort::QextSerialPort(QextSerialPort::QueryMode mode, QObject *parent)
 #endif
     setQueryMode(mode);
 }
-
 /*!
     Constructs a serial port attached to the port specified by name.
     \a name is the name of the device, which is windowsystem-specific,
@@ -444,7 +453,6 @@ QextSerialPort::QextSerialPort(const QString &name, QextSerialPort::QueryMode mo
     setQueryMode(mode);
     setPortName(name);
 }
-
 /*!
     Constructs a port with default name and specified \a settings.
 */
@@ -455,7 +463,6 @@ QextSerialPort::QextSerialPort(const PortSettings &settings, QextSerialPort::Que
     setQueryMode(mode);
     d->setPortSettings(settings);
 }
-
 /*!
     Constructs a port with specified \a name , \a mode and \a settings.
 */
@@ -467,7 +474,6 @@ QextSerialPort::QextSerialPort(const QString &name, const PortSettings &settings
     setQueryMode(mode);
     d->setPortSettings(settings);
 }
-
 /*!
     Opens a serial port and sets its OpenMode to \a mode.
     Note that this function does not specify which device to open.
@@ -479,13 +485,9 @@ bool QextSerialPort::open(OpenMode mode)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (mode != QIODevice::NotOpen && !isOpen())
-        d->open_sys(mode);
-
+    if (mode != QIODevice::NotOpen && !isOpen()) d->open_sys(mode);
     return isOpen();
 }
-
-
 /*! \reimp
     Closes a serial port.  This function has no effect if the serial port associated with the class
     is not currently open.
@@ -502,7 +504,6 @@ void QextSerialPort::close()
         d->readBuffer.clear();
     }
 }
-
 /*!
     Flushes all pending I/O to the serial port.  This function has no effect if the serial port
     associated with the class is not currently open.
@@ -511,10 +512,8 @@ void QextSerialPort::flush()
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (isOpen())
-        d->flush_sys();
+    if (isOpen()) d->flush_sys();
 }
-
 /*! \reimp
     Returns the number of bytes waiting in the port's receive queue.  This function will return 0 if
     the port is not currently open, or -1 on error.
@@ -533,7 +532,6 @@ qint64 QextSerialPort::bytesAvailable() const
     }
     return 0;
 }
-
 /*! \reimp
 
 */
@@ -542,7 +540,6 @@ bool QextSerialPort::canReadLine() const
     QReadLocker locker(&d_func()->lock);
     return QIODevice::canReadLine() || d_func()->readBuffer.canReadLine();
 }
-
 /*!
  * Set desired serial communication handling style. You may choose from polling
  * or event driven approach. This function does nothing when port is open; to
@@ -569,11 +566,11 @@ void QextSerialPort::setQueryMode(QueryMode mode)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (mode != d->queryMode) {
+    if (mode != d->queryMode) 
+    {
         d->queryMode = mode;
     }
 }
-
 /*!
     Sets the \a name of the device associated with the object, e.g. "COM1", or "/dev/ttyS0".
 */
@@ -583,7 +580,6 @@ void QextSerialPort::setPortName(const QString &name)
     QWriteLocker locker(&d->lock);
     d->port = name;
 }
-
 /*!
     Returns the name set by setPortName().
 */
@@ -592,13 +588,11 @@ QString QextSerialPort::portName() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->port;
 }
-
 QextSerialPort::QueryMode QextSerialPort::queryMode() const
 {
     QReadLocker locker(&d_func()->lock);
     return d_func()->queryMode;
 }
-
 /*!
     Reads all available data from the device, and returns it as a QByteArray.
     This function has no way of reporting errors; returning an empty QByteArray()
@@ -609,7 +603,6 @@ QByteArray QextSerialPort::readAll()
     int avail = this->bytesAvailable();
     return (avail > 0) ? this->read(avail) : QByteArray();
 }
-
 /*!
     Returns the baud rate of the serial port.  For a list of possible return values see
     the definition of the enum BaudRateType.
@@ -619,7 +612,6 @@ BaudRateType QextSerialPort::baudRate() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->settings.BaudRate;
 }
-
 /*!
     Returns the number of data bits used by the port.  For a list of possible values returned by
     this function, see the definition of the enum DataBitsType.
@@ -629,7 +621,6 @@ DataBitsType QextSerialPort::dataBits() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->settings.DataBits;
 }
-
 /*!
     Returns the type of parity used by the port.  For a list of possible values returned by
     this function, see the definition of the enum ParityType.
@@ -639,7 +630,6 @@ ParityType QextSerialPort::parity() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->settings.Parity;
 }
-
 /*!
     Returns the number of stop bits used by the port.  For a list of possible return values, see
     the definition of the enum StopBitsType.
@@ -649,7 +639,6 @@ StopBitsType QextSerialPort::stopBits() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->settings.StopBits;
 }
-
 /*!
     Returns the type of flow control used by the port.  For a list of possible values returned
     by this function, see the definition of the enum FlowType.
@@ -659,7 +648,6 @@ FlowType QextSerialPort::flowControl() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->settings.FlowControl;
 }
-
 /*!
     \reimp
     Returns true if device is sequential, otherwise returns false. Serial port is sequential device
@@ -670,7 +658,6 @@ bool QextSerialPort::isSequential() const
 {
     return true;
 }
- 
 /*!
     Return the error number, or 0 if no error occurred.
 */
@@ -679,7 +666,6 @@ ulong QextSerialPort::lastError() const
     QReadLocker locker(&d_func()->lock);
     return d_func()->lastErr;
 }
-
 /*!
     Returns the line status as stored by the port function.  This function will retrieve the states
     of the following lines: DCD, CTS, DSR, and RI.  On POSIX systems, the following additional lines
@@ -706,15 +692,14 @@ unsigned long QextSerialPort::lineStatus()
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (isOpen())
-        return d->lineStatus_sys();
+    if (isOpen()) return d->lineStatus_sys();
     return 0;
 }
-
 /*!
   Returns a human-readable description of the last device error that occurred.
 */
-QString QextSerialPort::errorString()
+#if !defined(Q_OS_WIN)
+QString QextSerialPort::errorString()//2.76.8 stop for windows only
 {
     Q_D(QextSerialPort);
     QReadLocker locker(&d->lock);
@@ -759,7 +744,7 @@ QString QextSerialPort::errorString()
         return QString("Unknown error: %1").arg(d->lastErr);
     }
 }
-
+#endif
 /*!
    Destructs the QextSerialPort object.
 */
@@ -783,10 +768,8 @@ void QextSerialPort::setFlowControl(FlowType flow)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (d->settings.FlowControl != flow)
-        d->setFlowControl(flow, true);
+    if (d->settings.FlowControl != flow) d->setFlowControl(flow, true);
 }
-
 /*!
     Sets the parity associated with the serial port to \a parity.  The possible values of parity are:
     \code
@@ -801,10 +784,8 @@ void QextSerialPort::setParity(ParityType parity)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (d->settings.Parity != parity)
-        d->setParity(parity, true);
+    if (d->settings.Parity != parity) d->setParity(parity, true);
 }
-
 /*!
     Sets the number of data bits used by the serial port to \a dataBits.  Possible values of dataBits are:
     \code
@@ -826,10 +807,8 @@ void QextSerialPort::setDataBits(DataBitsType dataBits)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (d->settings.DataBits != dataBits)
-        d->setDataBits(dataBits, true);
+    if (d->settings.DataBits != dataBits) d->setDataBits(dataBits, true);
 }
-
 /*!
     Sets the number of stop bits used by the serial port to \a stopBits.  Possible values of stopBits are:
     \code
@@ -850,10 +829,8 @@ void QextSerialPort::setStopBits(StopBitsType stopBits)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (d->settings.StopBits != stopBits)
-        d->setStopBits(stopBits, true);
+    if (d->settings.StopBits != stopBits) d->setStopBits(stopBits, true);
 }
-
 /*!
     Sets the baud rate of the serial port to \a baudRate.  Note that not all rates are applicable on
     all platforms.  The following table shows translations of the various baud rate
@@ -900,7 +877,6 @@ void QextSerialPort::setStopBits(StopBitsType stopBits)
        BAUD4000000              X     4000000
     \endcode
 */
-
 void QextSerialPort::setBaudRate(BaudRateType baudRate)
 {
     Q_D(QextSerialPort);
@@ -908,7 +884,6 @@ void QextSerialPort::setBaudRate(BaudRateType baudRate)
     if (d->settings.BaudRate != baudRate)
         d->setBaudRate(baudRate, true);
 }
-
 /*!
     For Unix:
 
@@ -939,10 +914,8 @@ void QextSerialPort::setTimeout(long millisec)
 {
     Q_D(QextSerialPort);
     QWriteLocker locker(&d->lock);
-    if (d->settings.Timeout_Millisec != millisec)
-        d->setTimeout(millisec, true);
+    if (d->settings.Timeout_Millisec != millisec) d->setTimeout(millisec, true);
 }
-
 /*!
     Sets DTR line to the requested state (\a set default to high).  This function will have no effect if
     the port associated with the class is not currently open.
@@ -954,7 +927,6 @@ void QextSerialPort::setDtr(bool set)
     if (isOpen())
         d->setDtr_sys(set);
 }
-
 /*!
     Sets RTS line to the requested state \a set (high by default).
     This function will have no effect if
@@ -967,7 +939,6 @@ void QextSerialPort::setRts(bool set)
     if (isOpen())
         d->setRts_sys(set);
 }
-
 /*! \reimp
     Reads a block of data from the serial port.  This function will read at most maxlen bytes from
     the serial port and place them in the buffer pointed to by data.  Return value is the number of
@@ -992,7 +963,6 @@ qint64 QextSerialPort::readData(char *data, qint64 maxSize)
     }
     return bytesFromBuffer + bytesFromDevice;
 }
-
 /*! \reimp
     Writes a block of data to the serial port.  This function will write len bytes
     from the buffer pointed to by data to the serial port.  Return value is the number

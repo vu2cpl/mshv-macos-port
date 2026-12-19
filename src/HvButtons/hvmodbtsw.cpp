@@ -151,7 +151,7 @@ void HvWBtSw::SetSettings(QString s)
     {
         f = false;
         HvButton_ID *bt = (HvButton_ID*)H_bt_->itemAt(i)->widget();
-        for (int j = 0; j < l.count(); ++j)
+        for (int j = 0; j < l.size(); ++j)
         {
             if (bt->sid == l.at(j).toInt())
             {
@@ -168,7 +168,7 @@ void HvWBtSw::SetSettings(QString s)
         }
     }
     f = false;
-    for (int j = 0; j < l.count(); ++j)
+    for (int j = 0; j < l.size(); ++j)
     {
         if (l.at(j) == "220")
         {

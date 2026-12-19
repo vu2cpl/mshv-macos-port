@@ -30,7 +30,11 @@ namespace NetworkMessage
   }
 
   Builder::Builder (QByteArray * a, Type type, QString const& id, quint32 schema)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)  
+  	: QDataStream {a, QIODeviceBase::WriteOnly}
+#else  	
     : QDataStream {a, QIODevice::WriteOnly}
+#endif     
   {
     common_initialization (type, id, schema);
   }

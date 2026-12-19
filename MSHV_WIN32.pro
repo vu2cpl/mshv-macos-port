@@ -1,5 +1,14 @@
 QT += widgets axcontainer network websockets
-QMAKE_CXXFLAGS += -std=gnu++11 -pedantic-errors
+greaterThan(QT_MAJOR_VERSION, 5) {
+ QMAKE_CXXFLAGS +=  -std=gnu++17
+ LIBS =  src/Hv_Lib_DirectX90c/win32/libdsound1310.a  src/Hv_lib_fftw/win/libfftw3v3310_gcc1310_32bit.a
+}
+else {
+ QMAKE_CXXFLAGS +=  -std=gnu++11
+ LIBS =  src/Hv_Lib_DirectX90c/win32/libdsound730.a  src/Hv_lib_fftw/win/libfftw3v3310_gcc730_32bit.a
+}
+QMAKE_CXXFLAGS += -pedantic-errors
+LIBS += -lsetupapi
 CONFIG += warn_on release exceptions_off
 DESTDIR = bin
 OBJECTS_DIR = build
@@ -141,7 +150,7 @@ SOURCES = src/main.cpp \
  src/HvMsPlayer/libsound/HvGenMsk/genmesage_msk.cpp \
  src/HvMsPlayer/libsound/HvGen65/gen65.cpp \
  src/HvMsPlayer/libsound/HvGenFt8/gen_ft8.cpp \
- src/HvMsPlayer/libsound/HvGenFt8/gen_sfox.cpp \ 
+ src/HvMsPlayer/libsound/HvGenFt8/gen_sfox.cpp \
  src/HvMsPlayer/libsound/HvGenFt4/gen_ft4.cpp \
  src/HvMsPlayer/libsound/HvGenFt2/gen_ft2.cpp \
  src/HvMsPlayer/libsound/HvGenQ65/gen_q65.cpp \
@@ -206,6 +215,7 @@ SOURCES = src/main.cpp \
  src/HvRigControl/HvRigCat/omnirig/omnirighv.cpp \
  src/HvRigControl/HvRigCat/sdrs/sdrs.cpp \
  src/HvRigControl/HvRigCat/network/network.cpp \
+ src/HvRigControl/HvRigCat/network/vitanetwork.cpp \
  src/HvRigControl/HvRigCat/network/flexpanel.cpp \
  src/HvRigControl/HvRigCat/mits/mits.cpp \
  src/LabWidget/labw.cpp \
@@ -232,7 +242,6 @@ RESOURCES += src/main_ms.qrc \
  src/CpuWidget/HvProgBarSlowH/hvprogbarslowh.qrc \
  src/HvButtons/hvbuttons.qrc \
  src/HvSlider_H/hvslider_h.qrc
-LIBS = src/Hv_Lib_DirectX90c/win32/libdsound.a src/Hv_lib_fftw/win/libfftw3v3310_gcc730_32bit.a -lsetupapi
 RC_FILE = src/ms_ico_win.rc
 TEMPLATE = app
 TRANSLATIONS += src/HvTranslations/mshv_bg.ts \

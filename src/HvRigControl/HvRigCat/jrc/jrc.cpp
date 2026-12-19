@@ -144,8 +144,8 @@ void Jrc::set_freq(unsigned long long freq)
         frq.append("A\rH0\r");      
     }    
     
-    for (int i = 0; i < frq.count(); i++) cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count());
+    for (int i = 0; i < frq.size(); i++) cmdnc[i]=frq.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,frq.size());
 }
 void Jrc::set_mode(QString str)
 {
@@ -164,27 +164,27 @@ void Jrc::set_mode(QString str)
     if (s_ModelID==1 || s_ModelID==2) mod.append(EOMS);
     if (s_ModelID==3) mod.append("\rH0\r");  //JST-245  H1<cr>D2<cr>H0<cr>   
         
-    for (int i = 0; i < mod.count(); i++) cmdnc[i]=mod.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,mod.count());          
-    //qDebug()<<"JRC="<<mod<<mod.count();
+    for (int i = 0; i < mod.size(); i++) cmdnc[i]=mod.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,mod.size());          
+    //qDebug()<<"JRC="<<mod<<mod.size();
 }
 void Jrc::get_freq()
 {
     QString all = (char*)ncmd[s_ModelID][NATIVE_CAT_GET_FREQ].nseq;
     if (all=="None") return;
     char cmdnc[50];
-    for (int i = 0; i < all.count(); i++) cmdnc[i]=all.at(i).toLatin1();
+    for (int i = 0; i < all.size(); i++) cmdnc[i]=all.at(i).toLatin1();
     //s_read_array.clear(); //for error corection no word end
-    emit EmitWriteCmd(cmdnc,all.count());
+    emit EmitWriteCmd(cmdnc,all.size());
 }
 void Jrc::get_mode()
 {
     QString all = (char*)ncmd[s_ModelID][NATIVE_CAT_GET_MODE].nseq;
     if (all=="None") return;
     char cmdnc[50];
-    for (int i = 0; i < all.count(); i++) cmdnc[i]=all.at(i).toLatin1();
+    for (int i = 0; i < all.size(); i++) cmdnc[i]=all.at(i).toLatin1();
     //s_read_array.clear(); //for error corection no word end
-    emit EmitWriteCmd(cmdnc,all.count());
+    emit EmitWriteCmd(cmdnc,all.size());
 }
 void Jrc::SetReadyRead(QByteArray ar,int size0)
 {

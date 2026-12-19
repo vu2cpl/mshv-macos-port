@@ -12,7 +12,7 @@
 //#include <QObject>
 #include <QFile>
 #include <QTextStream>
-#include <QRegExp>
+#include <QRegularExpression>
 
 #if defined _WIN32_
 #include "windows.h"

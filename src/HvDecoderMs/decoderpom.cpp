@@ -2,12 +2,11 @@
  * Copyright 2020 Hrisimir Hristov, LZ2HV
  * May be used under the terms of the GNU General Public License (GPL)
  */
-//#include "decoderms.h"
+#include <QRegularExpression> 
 #include "decoderpom.h"
-#include <QRegExp>
 #include <unistd.h>
-
 //#include <QtGui>
+
 //// F2A ///
 //nflags=FFTW_ESTIMATE;
 //if (npatience==1) nflags=FFTW_ESTIMATE_PATIENT;
@@ -304,6 +303,7 @@ void F2a::DestroyPlansAll(bool imid)
 //// END F2A ///
 
 ////  POMALL ///
+#define I _Complex_I //2.76.8 QT6 problem
 void PomAll::initPomAll()
 {
     for (int i = 0; i < NMAX_PT+50; ++i) pctile_shell_tmp[i] = 0.0;//int NMAX=141072;
@@ -643,10 +643,8 @@ void PomAll::zero_double_comp_beg_end(double complex*d,int begin,int end)
 }
 double PomAll::ps_hv(double complex z)
 {
-    //(real(c(i))**2 + aimag(c(i))**2)
-    double d;
-    d = creal(z)*creal(z) + cimag(z)*cimag(z);
-    //d = pow(creal(z),2) + pow(cimag(z),2);
+    double d;//(real(c(i))**2 + aimag(c(i))**2)
+    d = creal(z)*creal(z) + cimag(z)*cimag(z);//d = pow(creal(z),2) + pow(cimag(z),2);
     return d;
 }
 /*double PomAll::ps_hv001(double complex z)
@@ -828,21 +826,42 @@ c5:
     }
     goto c1;
 }
-bool PomAll::isStandardCall(QString w)//2.61 same as  MultiAnswerModW
+//#define SAVED_WORDS_MAX 50
+bool PomAll::isStandardCall(QString w0)//2.61 same as  MultiAnswerModW
 {
-    //static QRegularExpression standard_call_re {
-    //  R"(
-    //      ^\s*				# optional leading spaces
-    //      ( [A-Z]{0,2} | [A-Z][0-9] | [0-9][A-Z] )  # part 1
-    //      ( [0-9][A-Z]{0,3} )                       # part 2
-    //      (/R | /P)?			# optional suffix
-    //      \s*$				# optional trailing spaces
-    //  )", QRegularExpression::CaseInsensitiveOption | QRegularExpression::ExtendedPatternSyntaxOption};
-    //return standard_call_re.match (w).hasMatch ();
-    QRegExp rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
-    rx.setCaseSensitivity(Qt::CaseInsensitive);
-    bool res0 = rx.exactMatch(w); //qDebug()<<w<<res0;
-    return res0;
+	static bool s_res = true;
+	static QString ws = "_NO_CALL_";
+	if (w0.isEmpty()) return false;
+	if (w0=="CQ") return false;
+	if (ws==w0) return s_res;
+	ws = w0;
+    QRegularExpression rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
+    rx.setPatternOptions(QRegularExpression::CaseInsensitiveOption); 
+    s_res = rx.match(w0).hasMatch(); //qDebug()<<s_res;
+    return s_res;
+	/*static int pos_w0 = 0;
+	static bool s_res[SAVED_WORDS_MAX+5]={true};
+	static QString ws[SAVED_WORDS_MAX+5]={"_N_"};
+	if (w0.isEmpty()) return false;
+	if (w0=="CQ") return false;
+	int ifind = -1;
+	for (int i = 0; i<SAVED_WORDS_MAX; ++i)
+	{
+		if (ws[i]==w0)
+		{
+			ifind=i; //qDebug()<<"------>"<<w0;
+			break;
+		}
+	}
+	if (ifind>-1) return s_res[ifind];
+	ws[pos_w0] = w0;
+    QRegularExpression rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
+    rx.setPatternOptions(QRegularExpression::CaseInsensitiveOption); 
+    s_res[pos_w0] = rx.match(w0).hasMatch(); 
+    bool res1 = s_res[pos_w0]; //qDebug()<<"Add="<<pos_w0<<w0<<res1;
+    pos_w0++;
+	if (pos_w0>SAVED_WORDS_MAX-1) pos_w0=0; 
+    return res1;*/      
 }
 void PomAll::smo121(double *x,int beg,int nz)
 {
@@ -858,7 +877,7 @@ void PomAll::smo121(double *x,int beg,int nz)
 {
     bool res = true;
     bool spr = true;
-    short n = w.count();
+    short n = w.size();
     if (n<2) return false;
     if (w[n-2]=='/')
     {
@@ -906,7 +925,7 @@ bool PomAll::isStandardCall(QString callsign0)//not correct XX2XX/P or R is stan
 {
 	char callsign[100];
     strncpy(callsign,callsign0.toUtf8(),32);
-	int n = callsign0.count();
+	int n = callsign0.size();
 
     bool res = true;
     bool spr = true;
@@ -970,7 +989,7 @@ void PomFt::initPomFt()
 bool PomFt::isgrid4(QString s)
 {
     bool res = false;
-    if (s.count()>3)
+    if (s.size()>3)
     {
         int c1 = (int)s.at(0).toLatin1();
         int c2 = (int)s.at(1).toLatin1();
@@ -1051,6 +1070,74 @@ void PomFt::twkfreq1(double complex *ca,int npts,double fsample,double *a,double
         w=w*wstep;
         cb[i]=w*ca[i];
     }
+}
+void PomFt::SetLlrFt2_4(double *llra,double *llrb,double *llrc,double *llrd,double *llre,double bitmetrics_[5][220],uint8_t to)
+{
+    const double scalefac=2.83;//0->to=ALL 3->to=C 4->to=D
+    for (int x = 0; x < 58; ++x)
+    {
+        llra[x]=bitmetrics_[0][x+8]*scalefac;
+        llra[x+58]=bitmetrics_[0][x+74]*scalefac;
+        llra[x+116]=bitmetrics_[0][x+140]*scalefac;
+        llrb[x]=bitmetrics_[1][x+8]*scalefac;
+        llrb[x+58]=bitmetrics_[1][x+74]*scalefac;
+        llrb[x+116]=bitmetrics_[1][x+140]*scalefac;
+        llrc[x]=bitmetrics_[2][x+8]*scalefac;
+        llrc[x+58]=bitmetrics_[2][x+74]*scalefac;
+        llrc[x+116]=bitmetrics_[2][x+140]*scalefac;
+        if (to==3) continue;
+        llrd[x]=bitmetrics_[3][x+8]*scalefac;
+        llrd[x+58]=bitmetrics_[3][x+74]*scalefac;
+        llrd[x+116]=bitmetrics_[3][x+140]*scalefac;
+        if (to==4) continue;
+        llre[x]=bitmetrics_[4][x+8]*scalefac;
+        llre[x+58]=bitmetrics_[4][x+74]*scalefac;
+        llre[x+116]=bitmetrics_[4][x+140]*scalefac;
+    }
+}
+int PomFt::count_eq_bits(bool *a,int b_a,const bool *b,int c)
+{
+    int ns1=0;
+    for (int x = 0; x < c; ++x)
+    {
+        if (a[x+b_a]==b[x]) ns1++;
+    }
+    return ns1;
+}
+int PomFt::SyncQualFt2_4(double *bitmetrics)
+{
+    const int ND=87;
+    const int NS=16;
+    const int NN=NS+ND;
+    const bool ms1[8] =
+        {
+            0,0,0,1,1,0,1,1
+        };
+    const bool ms2[8] =
+        {
+            0,1,0,0,1,1,1,0
+        };
+    const bool ms3[8] =
+        {
+            1,1,1,0,0,1,0,0
+        };
+    const bool ms4[8] =
+        {
+            1,0,1,1,0,0,0,1
+        };
+    int nsync_qual=0;
+    bool hbits[220];
+    for (int x = 0; x < 2*NN; ++x)
+    {
+        if (bitmetrics[x]>=0.0) hbits[x]=1;
+        else hbits[x]=0;
+    }
+    int ns1=count_eq_bits(hbits,0,  ms1,8);
+    int ns2=count_eq_bits(hbits,66, ms2,8);
+    int ns3=count_eq_bits(hbits,132,ms3,8);
+    int ns4=count_eq_bits(hbits,198,ms4,8);
+    nsync_qual=ns1+ns2+ns3+ns4;
+    return nsync_qual;
 }
 void PomFt::SetApFt2_4(double *llr,double *llr_c,bool *apmask,int *apbits,int *mcq,int *apmy_ru,int *aphis_fd,double apmag,int iaptype,int cont_type)
 {
@@ -1232,8 +1319,8 @@ bool PomFt::SetAp7Msg(QString call_1,bool std_1,QString call_2,bool std_2,QStrin
     }
     return false;
 }
-/*void PomFt::TryDecAp7(double *llra,double *llrb,double *llrc,double *llrd,bool *cw,double *dmm,int i,
-               QString msgsent,double pow0,double &dmin,QString &msgbest,double &pbest,int &nharderrors)
+void PomFt::TryDecAp7(double *llra,double *llrb,double *llrc,double *llrd,bool *cw,double *dmm,int i,
+                      QString msgsent,double pow0,double &dmin,QString &msgbest,double &pbest,int &nharderrors)
 {
     bool hdec[178];
     bool nxor[178];
@@ -1260,7 +1347,6 @@ bool PomFt::SetAp7Msg(QString call_1,bool std_1,QString call_2,bool std_2,QStrin
         nxor[z]=hdec[z] ^ cw[z];
         dd+=(double)nxor[z]*fabs(llrd[z]);
     }
-
     double dm = da;
     if (dbb<dm) dm=dbb;
     if (dc<dm)  dm=dc;
@@ -1301,7 +1387,7 @@ bool PomFt::SetAp7Msg(QString call_1,bool std_1,QString call_2,bool std_2,QStrin
             }
         }
     }
-}*/
+}
 /*void PomFt::twkfreq2(double complex *c3,double complex *c4,int npts,double fsample,double fshift)
 {
     //! Adjust frequency of complex waveform
@@ -1581,7 +1667,11 @@ void PomFt::get_crc14(bool *mc,int len,int &ncrc)
     //! 2. To check a received CRC, mc(1:len is the received message plus CRC.
     //!    ncrc will be zero if the received message/CRC are consistent
     bool r[15+5];
-    bool p[15]={1,1,0,0,1,1,1,0,1,0,1,0,1,1,1};//=26455
+    const bool p[15]=
+        {
+            1,1,0,0,1,1,1,0,1,0,1,0,1,1,1
+        }
+        ;//=26455
     //bool p[15]={1,1,0,0,1,1,1,0,1,0,1,0,1,1,1};
 
     //! divide by polynomial

@@ -19,7 +19,7 @@
 #endif
 */
 
-//#include <QRegExp>//hv
+
 //#include <QtGui>
 
 #if defined _LINUX_

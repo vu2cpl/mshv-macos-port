@@ -76,7 +76,6 @@ protected:
 };
 
 //#include <QApplication>
-//#include <QDesktopWidget>
 #include <QVBoxLayout>
 #include <QTextStream>
 #include <QFile>

@@ -10,7 +10,7 @@
 #include <QTabWidget>
 #include <QMessageBox>
 
-#include <QDesktopWidget>
+//#include <QDesktop_Widget>
 #include <QApplication>
 
 //#include <QtGui>

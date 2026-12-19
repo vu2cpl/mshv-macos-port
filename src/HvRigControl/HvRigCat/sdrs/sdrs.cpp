@@ -66,16 +66,16 @@ void SDRs::SetOnOffCatCommand(bool f, int model_id, int fact_id)
         char cmdnc[50];
         QString cmd = ncmd[s_ModelID].on;
         cmd.append(";");
-        for (int i = 0; i < cmd.count(); i++) cmdnc[i]=cmd.at(i).toLatin1();
-        emit EmitWriteCmd(cmdnc,cmd.count());
+        for (int i = 0; i < cmd.size(); i++) cmdnc[i]=cmd.at(i).toLatin1();
+        emit EmitWriteCmd(cmdnc,cmd.size());
     }
     if (!f && !ncmd[s_ModelID].off.isEmpty())
     {
         char cmdnc[50];
         QString cmd = ncmd[s_ModelID].off;
         cmd.append(";");
-        for (int i = 0; i < cmd.count(); i++) cmdnc[i]=cmd.at(i).toLatin1();
-        emit EmitWriteCmd(cmdnc,cmd.count());
+        for (int i = 0; i < cmd.size(); i++) cmdnc[i]=cmd.at(i).toLatin1();
+        emit EmitWriteCmd(cmdnc,cmd.size());
     }
 }
 void SDRs::SetCmd(CmdID i,ptt_t ptt,QString str)
@@ -111,8 +111,8 @@ void SDRs::set_ptt(ptt_t ptt)
     if (ptt==RIG_PTT_ON) cmd = ncmd[s_ModelID].ptton;       
     else cmd = ncmd[s_ModelID].pttoff;
     cmd.append(";");
-    for (int i = 0; i < cmd.count(); i++) cmdnc[i]=cmd.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,cmd.count());
+    for (int i = 0; i < cmd.size(); i++) cmdnc[i]=cmd.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,cmd.size());
 }
 void SDRs::set_freq(unsigned long long freq)
 {
@@ -123,8 +123,8 @@ void SDRs::set_freq(unsigned long long freq)
     frq.append(QString("%1").arg(freq,11,10,QChar('0')));
     frq.append(";");
 
-    for (int i = 0; i < frq.count(); i++) cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count()); /* get native sequence */
+    for (int i = 0; i < frq.size(); i++) cmdnc[i]=frq.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,frq.size()); /* get native sequence */
 }
 void SDRs::set_mode(QString str)
 {
@@ -137,24 +137,24 @@ void SDRs::set_mode(QString str)
     //else if (str=="LSB") md.append(ncmd[s_ModelID].setmodel+";");//LSB
     else return;
 
-    for (int i = 0; i < md.count(); i++) cmdnc[i]=md.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,md.count());
+    for (int i = 0; i < md.size(); i++) cmdnc[i]=md.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,md.size());
 }
 void SDRs::get_freq()
 {
     // IF;  answer -> 144.195.000 ->IF00144195000........;
     char cmdnc[50];
     QString cmd = ncmd[s_ModelID].getfreq+";";
-    for (int i = 0; i < cmd.count(); i++) cmdnc[i]=cmd.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,cmd.count());
+    for (int i = 0; i < cmd.size(); i++) cmdnc[i]=cmd.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,cmd.size());
 }
 void SDRs::get_mode()
 {
     // IF;  answer -> 144.195.000 ->IF00144195000........ 29=MD;
     char cmdnc[50];
     QString cmd = ncmd[s_ModelID].getmode+";";
-    for (int i = 0; i < cmd.count(); i++) cmdnc[i]=cmd.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,cmd.count());
+    for (int i = 0; i < cmd.size(); i++) cmdnc[i]=cmd.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,cmd.size());
 }
 void SDRs::SetReadyRead(QByteArray ar,int size0)
 {

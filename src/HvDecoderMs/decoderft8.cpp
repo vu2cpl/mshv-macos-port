@@ -41,6 +41,7 @@ static const int naptypes_2[6][4]=
     {//gjhghghj
         {1,2,0,0},{2,3,0,0},{2,3,0,0},{3,4,5,6},{3,4,5,6},{3,1,2,0}
     };
+#define I _Complex_I //2.76.8 QT6 problem    
 DecoderFt8::DecoderFt8(int id)
 {
     pomFt.initPomFt();
@@ -51,12 +52,47 @@ DecoderFt8::DecoderFt8(int id)
     first_ft8_downsample = true;
     gen_pulse_gfsk_(pulse_ft8_rx,2880.0,2.0,1920); //bt=2.0 fin   old->bt=4.0  <- Temporary compromise?
     gen_pulse_gfsk_(pulse_ft8_rxAp8,48.0,2.0,32);  //48=32*1.5 32=nsps
-    //first_subsft8 = true;
+    pi=4.0*atan(1.0);
+    
+	//-------- Critical process ---- tested gcc 7.3.0 32/64, gcc 13.1.0 32/64 ------ 
+	const int NMAX=180000;//15*DEC_SAMPLE_RATE;//=180000
+    const int NFFT=180000;//NMAX; need to be number if no crash  180000
+    const int NFILT=4000;//3700;//old NFILT=1400; 4000
+    const int offset_w = NFILT/2+25;
+	const double fac=1.0/double(NFFT);
+    //! Create and normalize the filter
+    double window[NFILT+256] __attribute__((aligned(16))); //<-- win32 problem  
+	for (int i = 0; i < NMAX+25; ++i) 
+	{
+		if (i < NFILT+100) window[i] = 0.0;
+		cw_subsft8[i] = 0.0+0.0*I;
+	}
+    double sumw=0.0;
+    for (int j = -NFILT/2; j < NFILT/2; ++j)
+    {//do j=-NFILT/2,NFILT/2
+        window[j+offset_w]=cos(pi*(double)j/(double)NFILT)*cos(pi*(double)j/(double)NFILT);
+        sumw+=window[j+offset_w];
+    }//qDebug()<<window[69]<<cabs(cw_subsft8[400])<<dd[50]<<f0<<dt<<"--33subtractft8";
+    if (sumw<=0.0) sumw=0.01;// no devide by zero
+    for (int i = 0; i < NFILT+1; ++i) cw_subsft8[i]=window[i+offset_w-NFILT/2]/sumw;//cw(1:NFILT+1)=window/sum
+    pomAll.cshift1(cw_subsft8,NMAX,(NFILT/2+1));
+    f2a.four2a_c2c(cw_subsft8,NFFT,-1,1,decid);//four2a(cw,nfft,1,-1,1)
+    for (int i = 0; i < NMAX; ++i) cw_subsft8[i]*=fac;
+    for (int j = 0; j < NFILT/2+1; ++j)
+    {// do j=1,NFILT/2+1  
+        double dell;
+        double summ = 0.0;
+        for (int z = j; z < NFILT/2; ++z) summ+=window[z+offset_w];//hv error  offset_w
+        dell = 1.0-summ/sumw;
+        if (dell<=0.0) dell = 0.0001;
+        endcorrectionft8[j]=1.0/dell;
+    } //qDebug()<<" DecID="<<decid<<"SubCW="<<creal(cw_subsft8[8020])<<creal(cw_subsft8[13020])<<creal(cw_subsft8[50800])<<creal(cw_subsft8[101000]); 
+	//--------END Critical process ------------------------------------------------	
+  
     first_ft8b_2 = true;
     cont_id0_ft8_2 = 0;
     DEC_SAMPLE_RATE = 12000.0;
     twopi=8.0*atan(1.0);
-    pi=4.0*atan(1.0);
     first_ft8sbl = true;
     //const int NTAB=65536;
     for (int i= 0; i < 65536; ++i)
@@ -85,40 +121,9 @@ DecoderFt8::DecoderFt8(int id)
             else one_ft8_2[i][j]=false;
         }
     }
-    s_ltry_a8=false;
-
-    const int NMAX=180000;//15*DEC_SAMPLE_RATE;//=180000
-    const int NFFT=180000;//NMAX; need to be number if no crash  180000
-    const int NFILT=4000;//3700;//old NFILT=1400; 4000
-    int offset_w = NFILT/2+25;
-    //! Create and normalize the filter
-    //double *window= new double[NFILT+250];
-    double window[NFILT+250] __attribute__((aligned(16)));
-    double fac=1.0/double(NFFT);
-    double sumw=0.0;
-    for (int j = -NFILT/2; j < NFILT/2; ++j)
-    {//do j=-NFILT/2,NFILT/2
-        window[j+offset_w]=cos(pi*(double)j/(double)NFILT)*cos(pi*(double)j/(double)NFILT);
-        sumw+=window[j+offset_w];
-    }//qDebug()<<window[69]<<cabs(cw_subsft8[400])<<dd[50]<<f0<<dt<<"--33subtractft8";
-    pomAll.zero_double_comp_beg_end(cw_subsft8,0,NMAX+25);
-    if (sumw<=0.0) sumw=0.01;// no devide by zero
-    for (int i = 0; i < NFILT+1; ++i) cw_subsft8[i]=window[i+offset_w-NFILT/2]/sumw;//cw(1:NFILT+1)=window/sum
-    pomAll.cshift1(cw_subsft8,NMAX,(NFILT/2+1));    //cw=cshift(cw,NFILT/2+1);
-    f2a.four2a_c2c(cw_subsft8,NFFT,-1,1,decid);//four2a(cw,nfft,1,-1,1)
-    for (int i = 0; i < NMAX; ++i) cw_subsft8[i]*=fac;
-    for (int j = 0; j < NFILT/2+1; ++j)
-    {// do j=1,NFILT/2+1
-        // endcorrection(j)=1.0/(1.0-sum(window(j-1:NFILT/2))/sumw)
-        double dell;
-        double summ = 0.0;
-        for (int z = j; z < NFILT/2; ++z) summ+=window[z+offset_w];//hv error  offset_w
-        dell = 1.0-summ/sumw;
-        if (dell<=0.0) dell = 0.0001;
-        endcorrectionft8[j]=1.0/dell;
-    } //(need to be) ----> SubCW 5.68004e-14 8.00183e-17 -1.57806e-16  <--Criticle (need to be)
-    //qDebug()<<" ----> SubCW"<<creal(cw_subsft8[13020])<<creal(cw_subsft8[50800])<<creal(cw_subsft8[101000]);
+    s_ltry_a8=false;   
     ft8var_init();
+    band8 = 200;
 }
 DecoderFt8::~DecoderFt8()
 {}
@@ -175,6 +180,11 @@ void DecoderFt8::SetStApDecode(bool f)
 {
     s_lapon8 = f;
     lapmyc = f;//???
+}
+static uint8_t s_band8 = 0;
+void DecoderFt8::SetBandChangedStaticAll(uint8_t i)//2.76.7 for reset ap78
+{
+    s_band8 = i; 
 }
 int DecoderFt8::s_nQSOProgress8 = 0;
 int DecoderFt8::s_nlasttx = 0;
@@ -279,7 +289,7 @@ void DecoderFt8::ft8_downsample(double *dd,bool &newdat,double f0,double complex
     }
     if (newdat)
     {
-        double *x = new double[NFFT1+150];//double x[NFFT1+150]; //! Data in dd have changed, recompute the long FFT
+        double *x = new double[NFFT1+1024];//double x[NFFT1+150]; //! Data in dd have changed, recompute the long FFT
         for (int i = 0; i < NFFT1; ++i)
         {
             if (i < NMAX) x[i]=dd[i]*0.01;
@@ -726,21 +736,19 @@ bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1
                     double max1v=0.0;
                     for (int zz = 0; zz < nt; ++zz)
                     {
-                        if (one_ft8_2[ibmax-ib][zz]==true)
+                        if (one_ft8_2[ibmax-ib][zz])
                         {
                             double tmax1v=s2[zz];
-                            if (tmax1v>max1v)
-                                max1v=tmax1v;
+                            if (tmax1v>max1v) max1v=tmax1v;
                         }
                     }
                     double max2v=0.0;
                     for (int zz = 0; zz < nt; ++zz)
                     {
-                        if (one_ft8_2[ibmax-ib][zz]==false)
+                        if (!one_ft8_2[ibmax-ib][zz])
                         {
                             double tmax2v=s2[zz];
-                            if (tmax2v>max2v)
-                                max2v=tmax2v;
+                            if (tmax2v>max2v) max2v=tmax2v;
                         }
                     }
                     double bm=max1v-max2v; //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
@@ -753,12 +761,9 @@ bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1
                         //den=max(maxval(s2(0:nt-1),one(0:nt-1,ibmax-ib)), maxval(s2(0:nt-1),.not.one(0:nt-1,ibmax-ib)))
                         double den = max1v;
                         if (max2v > max1v) den = max2v;
-
                         double cm = 0.0;
-                        if (den>0.0) //if(den.gt.0.0) then
-                            cm=bm/den;
-                        else
-                            cm=0.0; //! erase it
+                        if (den>0.0) cm=bm/den;//if(den.gt.0.0) then
+                        else cm=0.0; //! erase it
                         bmetd[i32+ib]=cm;
                     }
                     else if (nsym==2) bmetb[i32+ib]=bm;//bmetb(i32+ib)=bm
@@ -846,6 +851,100 @@ void DecoderFt8::first_ft8b_and_ft8var(QString hiscall12,int cont_id)
         TGenFt8->save_hash_call_from_dec(c13,n10,n12,n22);
         hiscall12_0_ft8_2=hiscall12;
     }
+}
+//#define DEB_FALSEDEC
+uint8_t DecoderFt8::isFalseDecode(QString msg,int nsnr,double qual,int nharderror,int sync,int ap)
+{
+    //int harde = 36; msg="CQ 534TENQFR59"; 
+    const int len = msg.size();
+    if (len < 1) return 1;
+
+    //if (nsnr >= -2 || qual >= 0.4 || nharderror <= 20 || sync >= 16) return 0;//at the end of the tests
+
+    const bool has_P_or_R = msg.contains(QLatin1String("/P")) || msg.contains(QLatin1String("/R"));
+    const bool has_R_mid  = msg.indexOf(QLatin1String(" R ")) > 2;
+    const bool has_dots   = msg.contains(QLatin1String("<...>"));
+
+    //if (nsnr<-20 && qual<0.15 && nharderror>30 && sync<10) return 2;
+    if (nsnr<-20 && qual<0.001 && nharderror>25 && sync<8) return 2;
+    //D=  CQ CO9EAA FL91           Snr=-22.2 Qual=-0.028 nhrr=30 ap=1 sync=7
+    //D=  MZ1YYM WP3RKI PM02       Snr=-20.6 Qual=-0.069 nhrr=27 ap=0 sync=10
+    //D=  WL4THS XN2ZXV AA17      Snr=-21,4 Qual=0,124  nhrr=35 ap=0 sync=9
+    //D=  CQ 4C2YAF MJ64           Snr=-23.9 Qual=-0.375 nhrr=34 ap=1 sync=7
+    if (nsnr<-12 && qual<0.04 && has_P_or_R && nharderror>25 && sync<9) return 3;
+    //D=  OK0XOU/P HT7FRM/P GH26   Snr=-22.7 Qual=-0.013 nhrr=31 ap=0 sync=8
+    //Falsh=3 Snr=-19.6 Qual=0.056 FalseDec=IU7KEK F5OYA/P JN13 nhrr=33 ap=0 sync=9
+    //CandDec=7L7SAX/R 740AOK/R AK81 ---> Snr=-20.3 Qual=-0.0898 nhrr=28 ap=0 sync=13
+    //D=  611WYG/R IR4SZN +56 TU   Snr=-13.1 Qual=-0.001 nhrr=27 ap=0 sync=7  
+    if (nsnr<-8  && qual<0.3  && msg.startsWith("<...> <...> ") && nharderror>24 && sync<17) return 4;//qual<0.4
+    //if (nsnr<-17 && qual<0.17 && msg.startsWith("<...> <...> ") && nharderror>25 && sync<17) return 4;
+    //D=  <...> <...> 520700 NH28IL Snr=-18.7 Qual=0.144  nhrr=29 ap=0 sync=16
+    //D=  <...> <...> 550979 EE48HJ Snr=-11.1 Qual=-0.063 nhrr=27 ap=0 sync=13	
+    //D=  <...> <...> 570413 MH43AF Snr=-9.9  Qual=0.038  nhrr=26 ap=0 sync=12
+    if (nsnr<-17 && qual<0.01 && has_R_mid && nharderror>25 && sync<10) return 5;//sync<10
+    //CandDec=C05ATP WU1OKM R CM82 ---> Snr=-22.9 Qual=-0.1093 nhrr=26 ap=0 sync=8
+    if (nsnr<-9 && qual<0.2 && has_P_or_R && has_R_mid && nharderror>21 && sync<15) return 6;
+    //D=  EA3ZHM 8D1BPG/P R RN50   Snr=-21.1 Qual=0.149  nhrr=27 ap=0 sync=12
+    //D=  GD2VAB YZ9GSR/R R OF50  Snr=-10,9 Qual=0,197  nhrr=26 ap=0 sync=10
+    //CandDec= 4V1QBB/P 6R7QTE/P R DJ46 ---> Snr=-13,1 Qual=0,121 nhrr=22 ap=0 sync=7
+	//CandDec= 694REL KC4XMW/R R BP21 ---> Snr=-19,5 Qual=-0,219 nhrr=26 ap=0 sync=14
+    if (nsnr<-16 && qual<0.4 && msg.indexOf(' ')<0 && nharderror>19 && sync<17) return 7;//i3=0 n3=5 Telemetry (18 hex)
+    //D=  4CFA7B2404B84DF4        Snr=-22,9 Qual=0,319  nhrr=20 ap=0 sync=16
+    //CandDec=5EC7C22D8AF283CE ---> Snr=-20.8 Qual=-0.1226 nhrr=27 ap=0 sync=9
+	//CandDec=3D290E3D2157FC353 ---> Snr=-24.2 Qual=0.1197 nhrr=25 ap=0 sync=9
+    if (nsnr<-17 && qual<0.3 && has_dots && nharderror>23 && sync<8) return 8;//sync<8?   prev=sync<10    	
+    if (nsnr<-4 && qual<0.001 && has_dots && nharderror>25 && sync<11) return 9;
+    //D=  <...> YL2IV KO06         Snr=-8.0  Qual=-0.017 nhrr=27 ap=0 sync=10
+    //CandDec= 1KGH6PRH0N3 <...> ---> Snr=-5,9 Qual=-0,085 nhrr=36 ap=0 sync=10
+    //CandDec=<...> CBTXKEY9IKS RRR ---> Snr=-24.5 Qual=-0.0327 nhrr=24 ap=0 sync=11
+	//CandDec=<...> 47MA8X0FNGL RR73 ---> Snr=-20,7 Qual=0,2264 nhrr=24 ap=0 sync=8  	
+	if (nsnr<-2 && qual<0.3 && msg.count('<')>1 && msg.count('>')>1 && has_R_mid && nharderror>24 && sync<12) return 10;
+	//D=  <NA5M> <...> R 590252 HR66PB Snr=-3.3  Qual=0.139  nhrr=25 ap=0 sync=11 //i3=5 n3=0 EU VHF contest
+	//D=  <...> <...> R 521373 PE98IR Snr=-16.9 Qual=0.296  nhrr=27 ap=0 sync=10	 	
+    if (nsnr<-5 && qual<0.1 && has_dots && msg.count('/')>1 && nharderror>20 && sync<16) return 11;//LZ2HV/P/O <...>   
+    if (nsnr<-6 && qual<0.3 && msg.startsWith("TU; ") && nharderror>20 && sync<16) return 12; 
+    //D=  TU; E91KFL AL3WZU R 589 7850 Snr=-24.1 Qual=0.123  nhrr=29 ap=0 sync=9
+    //D=  TU; UI0GUI YF2EUJ R 539 5239 Snr=-21.3 Qual=0.188  nhrr=22 ap=0 sync=8
+    //D=  TU; R54KIZ IX0VMQ 589 3329 Snr=-15.2 Qual=0.254  nhrr=30 ap=0 sync=9
+    //D=  TU; BF5IRP 8H1BLH 529 5339 Snr=-8.4  Qual=0.142  nhrr=22 ap=0 sync=7
+    //D=  TU; 3T1JUY C4OMG R 549 2978 Snr=-22.7 Qual=0.045  nhrr=24 ap=0 sync=7
+    //D=  TU; LQ1YA 2L3ERT 589 4227 ---> Snr=-19.9 Qual=0.0771 nhrr=32 ap=0 sync=7
+    //D=  TU; SM0IXZ Y00LIW 559 7342 ---> Snr=-7.5 Qual=-0.076 nhrr=32 ap=0 sync=11
+    if (nsnr<-3 && qual<0.4 && msg.indexOf("ZZ9ZZZ/R")>-1 && nharderror>22 && sync<16 && ap==2) return 13;//&& sync<15
+    if (nsnr<-15 && qual<0.1 && len>5)
+    {   						  //CandDec=K9GDY U93OUO 579 0727 ---> Snr=-17.0 Qual=-0.0637 nhrr=26 ap=0 sync=12
+        if (msg.at(len-5)==' ')//CandDec=0R4GUM 4K2IRX R 579 6773 ---> Snr=-26,2 Qual=-0,0957 nhrr=33 ap=0 sync=11
+        {
+            bool fend4D = true;
+            for (int i=len-4; i<len; ++i)
+            {
+                if (msg.at(i).isLetter())
+                {
+                    fend4D = false;
+                    break;
+                }
+            }
+            if (fend4D && nharderror>25 && sync<14) return 14; 
+		}
+    }
+    if (nsnr<-17 && qual<0.15 && msg.startsWith("CQ ") && nharderror>25 && sync<11)
+    {   							 //D=  CQ HI5YGVGMXKM ---> Snr=-18,7 Qual=0,127 nhrr=29 ap=0 sync=7
+        QString s = msg.mid(3,len-3);//D=  CQ 534TENQFR59 Snr=-23.2 Qual=-0.071 nhrr=34 ap=0 sync=9
+        if (s.indexOf(' ')<0) return 15; //D=  CQ 65W/1EI6GET Snr=-23.5 Qual=-0.063 nhrr=30 ap=0 sync=10
+    }
+    if (nsnr<-19 && qual<0.1 && msg.indexOf(s_MyCall8)>-1 && nharderror>23 && sync<15 && ap==2) return 16; 
+    //D=  LZ2HV 8K3QVX GN84        Snr=-21.1 Qual=0.080  nhrr=31 ap=2 sync=14
+    //D=  LZ2HV 9K8MMP/R QN86      Snr=-24.1 Qual=-0.168 nhrr=25 ap=2 sync=7
+    //if (nsnr<-20 && qual<0.17 && nharderror>24 && sync<9 && ap==1) return 17;//???
+    //D=  CQ KU9TKE EM31           Snr=-24.7 Qual=0.108  nhrr=26 ap=1 sync=8
+    
+    //ARRL Field Day = s_ty_cont_ft8_28=3;
+    //if (nsnr<-10 && qual<0.1 && i3==0 && (n3==0 || n3==3 || n3==4) && nharderror>25 && sync<10) return 16;//ARRL Field Day  + Free Text
+    //D=  3N2AEI 4T2ZAE 13E WPA   Snr=-11,2 Qual=-0,077 nhrr=29 ap=0 sync=8
+    //D=  L05VBU 3Q8JMN 11C ONN   Snr=-19,5 Qual=0,089  nhrr=33 ap=0 sync=7 
+    //D=  6E8SFI L45YEP 6H NTX 	  Snr=-9.1  Qual=-0.049 nhrr=31 ap=0 sync=9	 
+    //D=  2S 53?T V 			  Snr=-8.6  Qual=-0.163 nhrr=26 ap=0 sync=11 <-Free Text i3=0 n3=0
+    return 0;
 }
 void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,double nftx,int ndepth,bool n4pas3int,bool lapon,
                       double napwid,bool lsubtract,bool nagain,int cont_id,int cont_type,int imetric,int &iaptype,double &f1,double &xdt,
@@ -1037,8 +1136,7 @@ void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,doub
             }
             if (iaptype==2) //then //! MyCall,???,???
             {
-                for (int z = 0; z < 174; ++z)
-                    apmask[z]=0;
+                for (int z = 0; z < 174; ++z) apmask[z]=0;
                 if (cont_type==0 || cont_type==1)//hv new || cont_type==5
                 {
                     for (int z = 0; z < 29; ++z)
@@ -1135,12 +1233,9 @@ void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,doub
                 {
                     for (int z = 0; z < 57; ++z)
                     {
-                        if (z<56)
-                            apmask[z]=1;//apmask(1:56)=1
-                        if (z<28)
-                            llrz[z]=apmag*(double)apsym[z];//llrd(1:28)=apmag*apsym(1:28)
-                        if (z>28)
-                            llrz[z-1]=apmag*(double)apsym[z];//llrd(29:56)=apmag*apsym(30:57)
+                        if (z<56) apmask[z]=1;//apmask(1:56)=1
+                        if (z<28) llrz[z]=apmag*(double)apsym[z];//llrd(1:28)=apmag*apsym(1:28)
+                        if (z>28) llrz[z-1]=apmag*(double)apsym[z];//llrd(29:56)=apmag*apsym(30:57)
                     }
                     apmask[71]=1;//apmask(72:74)=1
                     apmask[72]=1;
@@ -1156,12 +1251,9 @@ void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,doub
                 {
                     for (int z = 0; z < 57; ++z)
                     {
-                        if (z>0)
-                            apmask[z]=1;//apmask(2:57)=1
-                        if (z<28)
-                            llrz[z+1]=apmag*(double)apsym[z];//llrd(2:29)=apmag*apsym(1:28)
-                        if (z>28)
-                            llrz[z]=apmag*(double)apsym[z];//llrd(30:57)=apmag*apsym(30:57)
+                        if (z>0) apmask[z]=1;//apmask(2:57)=1
+                        if (z<28) llrz[z+1]=apmag*(double)apsym[z];//llrd(2:29)=apmag*apsym(1:28)
+                        if (z>28) llrz[z]=apmag*(double)apsym[z];//llrd(30:57)=apmag*apsym(30:57)
                     }
                     apmask[74]=1;//apmask(75:77)=1
                     apmask[75]=1;
@@ -1174,25 +1266,20 @@ void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,doub
             //if(iaptype==5 && ncontest==7) continue;//cycle !Hound
             if (iaptype==4 || iaptype==5 || iaptype==6)
             {
-                for (int z = 0; z < 174; ++z)
-                    apmask[z]=0;//apmask=0
+                for (int z = 0; z < 174; ++z) apmask[z]=0;//apmask=0
                 //if(ncontest.le.5 || (ncontest.eq.7.and.iaptype.eq.6)) then
                 if (cont_type<=4)//HV new=4
                 {
                     for (int z = 0; z < 77; ++z)
                     {
                         apmask[z]=1;//apmask(1:77)=1   //! mycall, hiscall, RRR|73|RR73
-                        if (z<58)
-                            llrz[z]=apmag*(double)apsym[z];//llrd(1:58)=apmag*apsym
+                        if (z<58) llrz[z]=apmag*(double)apsym[z];//llrd(1:58)=apmag*apsym
                     }
                     for (int z = 0; z < 19; ++z)
                     {
-                        if (iaptype==4)
-                            llrz[z+58]=apmag*(double)mrrr_ft8_2[z]; //llrd(59:77)=apmag*mrrr
-                        if (iaptype==5)
-                            llrz[z+58]=apmag*(double)m73_ft8_2[z]; //llrd(59:77)=apmag*m73
-                        if (iaptype==6)
-                            llrz[z+58]=apmag*(double)mrr73_ft8_2[z];//llrd(59:77)=apmag*mrr73
+                        if (iaptype==4) llrz[z+58]=apmag*(double)mrrr_ft8_2[z]; //llrd(59:77)=apmag*mrrr
+                        if (iaptype==5) llrz[z+58]=apmag*(double)m73_ft8_2[z]; //llrd(59:77)=apmag*m73
+                        if (iaptype==6) llrz[z+58]=apmag*(double)mrr73_ft8_2[z];//llrd(59:77)=apmag*mrr73
                     }
                 }
                 //HOUND = MSHV no
@@ -1295,6 +1382,25 @@ void DecoderFt8::ft8b(double *dd,bool &newdat,int nQSOProgress,double nfqso,doub
             nbadcrc=1;
             return;
         }
+
+		double qual=1.0-((double)nharderrors+dmin)/60.0;
+		uint8_t false_dec = 0;
+#if defined DEB_FALSEDEC		
+		if ((xsnr<-18 && nharderrors>19) || (qual<0.3 && nsync<17))
+		{	
+			printf("   D=  %-24s Snr=%-5.1f Qual=%-6.3f nhrr=%-2d ap=%d sync=%d\n",qPrintable(message),xsnr,qual,nharderrors,iaptype,nsync);
+		} 
+#endif
+        false_dec = isFalseDecode(message,(int)xsnr,qual,nharderrors,nsync,iaptype);
+        if (false_dec>0)
+        {
+#if defined DEB_FALSEDEC
+            printf("-->Falsh=%d Snr=%.1f Qual=%.3f FalseDec=%s nhrr=%d ap=%d sync=%d\n",false_dec,xsnr,qual,qPrintable(message),nharderrors,iaptype,nsync);
+#endif
+            //message="";
+            nbadcrc=1;
+            return;
+        }		     
 
         if (xsnr < -25.0) xsnr=-25.0;
         if (xsnr > 49.0)  xsnr=49.0; //2.31
@@ -1813,7 +1919,7 @@ void DecoderFt8::ft8apset(QString mycall12,QString hiscall12,int *apsym2)
 
     //! Encode a dummy standard message: i3=1, 28 1 28 1 1 15
     //!
-    QString msgs2;
+    QString msgs2; //qDebug()<<decid<<mycall12<<pomAll.isStandardCall(mycall12.trimmed());
     if (pomAll.isStandardCall(mycall12.trimmed())) msgs2.append(mycall12.trimmed()); //2.61
     else msgs2.append("<"+mycall12.trimmed()+">");   //2.61
 
@@ -1864,9 +1970,9 @@ void DecoderFt8::Decode3intFt(bool f)//2.39 remm
 int DecoderFt8::ft8_even_odd(QString s)//res=0 (even first), or res=1 (odd second)
 {
     bool res = 0;
-    if (s.count()<6) return 0; //2.70 protection
-    int time_ss =  s.midRef(4,2).toInt();//get seconds 120023
-    int time_mm =  s.midRef(2,2).toInt();//get min 120023
+    if (s.size()<6) return 0; //2.70 protection
+    int time_ss =  s.mid(4,2).toInt();//get seconds 120023
+    int time_mm =  s.mid(2,2).toInt();//get min 120023
     int time_p = (time_mm*60)+time_ss;
     //int ntrperiod = 15;
     time_p = time_p % (15*2); //j=mod(nutc/5,2)
@@ -1898,7 +2004,7 @@ void DecoderFt8::ft8_a7_save(QString nutc,double dt,double f,QString msg)
     msg0[1][j][i]=w[0].trimmed()+" "+w[1].trimmed();
 
     QString s = w[1].trimmed();
-    if (w[0].mid(0,3)=="CQ " && s.count()<=2)
+    if (w[0].mid(0,3)=="CQ " && s.size()<=2)
     {
         msg0[1][j][i]="CQ "+w[1].trimmed()+" "+w[2].trimmed();//Save "CQ DX Call_2" ???
     }
@@ -1957,16 +2063,18 @@ void DecoderFt8::ft8_a7d(double *dd0,bool &newdat,QString call_1,QString call_2,
     double llrd[174];
     //double rcw[174];
     int itone[105];//NN
-    bool hdec[178];
-    bool nxor[178];
+    //bool hdec[178];
+    //bool nxor[178];
     double dmm[MAXMSG+50];
     QString msgbest = "";
     QString msgsent = "";
     double pbest;
 
     //call_1="CQ"; call_2="LZ444HV"; grid4="    ";
+    //qDebug()<<decid<<"1 isStd"<<call_1.trimmed();
     std_1 = pomAll.isStandardCall(call_1.trimmed());
     if (call_1=="CQ") std_1=true;
+    //qDebug()<<decid<<"2 isStd"<<call_2.trimmed();
     std_2 = pomAll.isStandardCall(call_2.trimmed());
     //qDebug()<<"     IN================="<<call_1<<call_2<<grid4<<"std"<<std_1<<std_2;
 
@@ -1996,10 +2104,9 @@ void DecoderFt8::ft8_a7d(double *dd0,bool &newdat,QString call_1,QString call_2,
     for (int i = 0; i < MAXMSG; ++i)
     {
         QString msg;
-        if (pomFt.SetAp7Msg(call_1,std_1,call_2,std_2,grid4,i,msg,count_msg)) break;
-
         int i3=0;
         int n3=0;
+        if (pomFt.SetAp7Msg(call_1,std_1,call_2,std_2,grid4,i,msg,count_msg)) break;
         for (int z= 0; z < 176; ++z)
         {
             if (z<100) c77[z]=0;
@@ -2016,85 +2123,13 @@ void DecoderFt8::ft8_a7d(double *dd0,bool &newdat,QString call_1,QString call_2,
         }
         //if (msgsent!=msg.trimmed()) qDebug()<<"---------------"<<i<<msg<<msgsent; //no-std-call problem  "CQ <TM22KPW> R-26"
         //if (msgsent.isEmpty()) msgsent = "QU1RK ";
-
-        //for (int z= 0; z < 176; ++z) rcw[]=2*cw-1 //rcw=2*cw-1
-        /*double pow0=0.0;
-        for (int z= 0; z < 79; ++z)//double s8_[NN][8];
-        {
-            pow0+=s8_[z][itone[z]]*s8_[z][itone[z]];  //pow=pow+s8_(itone[i],i)**2
-        }*/
         double pow0=0.0;
         for (int z = 0; z < 79; ++z)
         {
             double s88 = s8_[z][itone[z]]*0.001;//1000.0; //s8_/1000.0 = s2_  HV from v1.
             pow0+=(s88*s88);
-        }
-
-        double da = 0.0;
-        double dbb= 0.0;
-        double dc = 0.0;
-        double dd = 0.0;
-        for (int z= 0; z < 174; ++z)
-        {
-            hdec[z] = 0;
-            if (llra[z]>=0.0) hdec[z] = 1;
-            nxor[z]=hdec[z] ^ cw[z];
-            da+=(double)nxor[z]*fabs(llra[z]);
-            hdec[z] = 0;
-            if (llrb[z]>=0.0) hdec[z] = 1;
-            nxor[z]=hdec[z] ^ cw[z];
-            dbb+=(double)nxor[z]*fabs(llrb[z]);
-            hdec[z] = 0;
-            if (llrc[z]>=0.0) hdec[z] = 1;
-            nxor[z]=hdec[z] ^ cw[z];
-            dc+=(double)nxor[z]*fabs(llrc[z]);
-            hdec[z] = 0;
-            if (llrd[z]>=0.0) hdec[z] = 1;
-            nxor[z]=hdec[z] ^ cw[z];
-            dd+=(double)nxor[z]*fabs(llrd[z]);
-        }
-
-        double dm = da;
-        if (dbb<dm) dm=dbb;
-        if (dc<dm)  dm=dc;
-        if (dd<dm)  dm=dd;
-        dmm[i]=dm;
-        if (dm<dmin)
-        {
-            dmin=dm;
-            msgbest=msgsent;
-            pbest=pow0;
-            nharderrors = -1;
-            if (dm==da)
-            {
-                for (int z= 0; z < 174; ++z)
-                {
-                    if ((double)(2*cw[z]-1)*llra[z]<0.0) nharderrors++;
-                }
-            }
-            else if (dm==dbb)
-            {
-                for (int z= 0; z < 174; ++z)
-                {
-                    if ((double)(2*cw[z]-1)*llrb[z]<0.0) nharderrors++;
-                }
-            }
-            else if (dm==dc)
-            {
-                for (int z= 0; z < 174; ++z)
-                {
-                    if ((double)(2*cw[z]-1)*llrc[z]<0.0) nharderrors++;
-                }
-            }
-            else if (dm==dd)
-            {
-                for (int z= 0; z < 174; ++z)
-                {
-                    if ((double)(2*cw[z]-1)*llrd[z]<0.0) nharderrors++;
-                }
-            }
-        }
-        //pomFt.TryDecAp7(llra,llrb,llrc,llrd,cw,dmm,i,msgsent,pow0,dmin,msgbest,pbest,nharderrors);
+        }        
+        pomFt.TryDecAp7(llra,llrb,llrc,llrd,cw,dmm,i,msgsent,pow0,dmin,msgbest,pbest,nharderrors);
     }
 
     int pos = 0;
@@ -2253,8 +2288,7 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
     QString msg,msgsent;
     for (int i = 0; i < NMSGS; ++i)//do imsg=1,NMSGS
     {
-        //call getmsg(imsg,mycall,dxcall,dxgrid,msg)
-        msg = mycall+" "+dxcall;
+        msg = mycall+" "+dxcall;//call getmsg(imsg,mycall,dxcall,dxgrid,msg)
         if (!my_std)
         {
             //if (i==0) msg = "<"+mycall+"> "+hiscall;
@@ -2271,7 +2305,6 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
             if (i>=6) msg = mycall+" <"+dxcall+">";
         }
         //else if (i==0) msg = msg0.trimmed();
-
         if (i==1) msg.append(" RRR");
         if (i==2) msg.append(" RR73");
         if (i==3) msg.append(" 73");
@@ -2281,7 +2314,6 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
             if (!his_std) msg="CQ "+dxcall;//KN23SF
         }
         if (i==5 && his_std) msg.append(" "+dxgrid.mid(0,4));
-
         if (i>=6 && i<206)
         {
             int isnr = -50 + (i-6)/2; //isnr = -50 + (i-7)/2 ss.append(QString("%1").arg(abs(s.toInt()),2,10,QChar('0')));
@@ -2296,7 +2328,6 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
                 else msg.append(" R-"+QString("%1").arg(abs(isnr),2,10,QChar('0')));
             }
         }
-
         //! Source-encode the message, get itone(), and generate complex FT8 waveform.
         //int i3=-1;
         //int n3=-1;//bool cw[180];
@@ -2331,7 +2362,6 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
                 }
                 for (int ii = NWAVE; ii < NZZ; ++ii) cd0[ii]=0.0+0.0*I;//cd0(NWAVE:)=0.
                 f2a.four2a_c2c(cd0,NFFT,-1,1,decid);// call four2a(cd0,NFFT,1,-1,1) //!Forward c2c FFT
-
                 for (int ii = 0; ii < NFFT; ++ii)
                 {//do i=0,NFFT-1
                     int j=ii;
@@ -2355,7 +2385,6 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
                 }//! j*/
             }
         }
-
         if (spk>sbest)
         {
             sbest=spk;
@@ -2451,7 +2480,7 @@ void DecoderFt8::ft8_a8d(double *dd,QString mycall,QString dxcall,QString dxgrid
     //delete [] cd;
 }
 void DecoderFt8::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString message,
-                          int iaptype,float nhr,float dmi,bool &have_dec,bool fshow,bool qual_eq_dmin)
+                          int iaptype,float nhr,float dmi,bool &have_dec,bool fshow,bool qual_eq_dmin,bool fsd)
 {
     if (fshow)//2.69
     {
@@ -2461,16 +2490,14 @@ void DecoderFt8::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
             emit EmitBackColor();
         }
         float qual=1.0-(nhr+dmi)/60.0; //scale qual to 0.0-1.0
-        if (qual_eq_dmin)//222 iaptype==8
-        {
-            qual=dmi;//iaptype = 8;
-        }
+        if (qual_eq_dmin) qual=dmi;
         if (qual<0.001) qual=0.0;//no show -0.0
         QString str_iaptype = "";
         if (qual<0.17) str_iaptype = "? ";
         if (iaptype!=0) str_iaptype.append("AP");
         if (iaptype>8) iaptype=9;//2.76.5
         str_iaptype.append(QString("%1").arg(iaptype));
+        if (fsd) str_iaptype.append("s");
         int df_hv = f1-s_nftx8;
         QString sdtx = QString("%1").arg(xdt,0,'f',1);
         if (sdtx=="-0.0") sdtx="0.0";//remove -0.0 exception
@@ -2482,15 +2509,15 @@ void DecoderFt8::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
         <<QString("%1").arg((int)f1);
         emit EmitDecodetTextFt(list);//1.27 psk rep fopen bool true, false no file open
         have_dec = true; //qDebug()<<message.indexOf(s_HisCall8)<<s_HisCall8;
-        if (s_HisCall8.count()>2 && message.indexOf(s_HisCall8)>-1) s_ltry_a8=false;//ws300rc1 if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
+        if (s_HisCall8.size()>2 && message.indexOf(s_HisCall8)>-1) s_ltry_a8=false;//ws300rc1 if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
     }
-    if (!s_fopen8 && message.count()>2) ft8_a7_save(tmm,xdt,f1,message);//2.70 for ap7 s_fopen8 and no empty msg
+    if (!s_fopen8 && message.size()>2) ft8_a7_save(tmm,xdt,f1,message);//2.70 for ap7 s_fopen8 and no empty msg
 }
 void DecoderFt8::TryAp8(double *dd,bool fl_lapon,int id3dec,int cont_type,double nfqso,bool &have_dec)
 {
-	//if (fl_lapon && id3dec>2 && s_ltry_a8 && s_HisCall8.count()>2 && s_HisGrid8.count()>3 && !s_fopen8 && cont_type==0)
-	if (!fl_lapon || s_fopen8 || s_HisCall8.count()<3 || s_HisGrid8.count()<4) return;
-	//if (!s_ltry_a8 || id3dec<3 || !fl_lapon || s_fopen8 || cont_type!=0 || s_HisCall8.count()<3 || s_HisGrid8.count()<4) return;
+	//if (fl_lapon && id3dec>2 && s_ltry_a8 && s_HisCall8.size()>2 && s_HisGrid8.size()>3 && !s_fopen8 && cont_type==0)
+	if (!fl_lapon || s_fopen8 || s_HisCall8.size()<3 || s_HisGrid8.size()<4) return;
+	//if (!s_ltry_a8 || id3dec<3 || !fl_lapon || s_fopen8 || cont_type!=0 || s_HisCall8.size()<3 || s_HisGrid8.size()<4) return;
     if (id3dec>2 && s_ltry_a8 && cont_type==0)
     {
         double f1=nfqso;//! Try for an a8 decode at nfqso
@@ -2505,7 +2532,7 @@ void DecoderFt8::TryAp8(double *dd,bool fl_lapon,int id3dec,int cont_type,double
             int nsnr=(int)xsnr;//sync=10.0;//  !### ???
             double qual=1.0;
             if (plog<-147.0) qual=0.16;//call this%callback(sync,nsnr,xdt,fbest,msg37,iaptype,qual)
-            PrintMsg(s_time8,nsnr,xdt,f1,message,8,qual,qual,have_dec,true,true);
+            PrintMsg(s_time8,nsnr,xdt,f1,message,8,qual,qual,have_dec,true,true,false);
         }
     }
 }
@@ -2513,10 +2540,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                             int id3dec,double w_f00,double w_f01)//,int /*npts no need*/)
 {
     have_dec = false;
-    if (f_new_p)
-    {
-        s_ndecodes=0;
-    }
+    if (f_new_p) s_ndecodes=0;
 
     double nfqso=fqso; //1500.0; // mybe from waterfull scale
     double nfqso2=fqso;//2.72
@@ -2550,7 +2574,12 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
     if (jseqr==0) f_eve0_odd1=false;
     if (use_var_dec)
     {
-        if (id3dec==1 || id3dec==100) ft8_SetStart_ev_od_var(f_eve0_odd1);
+        if (id3dec==1 || id3dec==100) 
+        {
+        	lqsomsgdcd=false;//HV if not early decode period, make only if full period
+    		msgroot=s_MyCall8+" "+s_HisCall8;//if (decid==0) qDebug()<<"---------------------------"; qDebug()<<decid<<"   ---SD Reset="<<msgroot<<lqsomsgdcd;
+        	ft8_SetStart_ev_od_var(f_eve0_odd1,s_band8);        	
+       	}
         if (!s_3intFt8_d_)
         {
             ft8_decodevar(dd,c_dd,nfa,nfb,nfqso,have_dec,w_f00,w_f01,nagain,lqsothread,f_eve0_odd1);
@@ -2592,7 +2621,6 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
     {
         if (ndec[1][jseq]==0) c_zerop++; //2.66 HV add
         else c_zerop=0;
-
         int iz=ndec[1][jseq];
         for (int i = 0; i < iz; ++i)
         {
@@ -2600,15 +2628,15 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
             f0[0][jseq][i]   = f0[1][jseq][i];
             msg0[0][jseq][i] = msg0[1][jseq][i];
         }
-        int t_ss1 =  s_time8.midRef(4,2).toInt();
-        int t_mm1 =  s_time8.midRef(2,2).toInt();
-        int t_hh1 =  s_time8.midRef(0,2).toInt();
+        int t_ss1 =  s_time8.mid(4,2).toInt();
+        int t_mm1 =  s_time8.mid(2,2).toInt();
+        int t_hh1 =  s_time8.mid(0,2).toInt();
         int t_p1  = (t_hh1*3600)+(t_mm1*60)+t_ss1;
-        t_ss1 =  nutc0.midRef(4,2).toInt();
-        t_mm1 =  nutc0.midRef(2,2).toInt();
-        t_hh1 =  nutc0.midRef(0,2).toInt();
+        t_ss1 =  nutc0.mid(4,2).toInt();
+        t_mm1 =  nutc0.mid(2,2).toInt();
+        t_hh1 =  nutc0.mid(0,2).toInt();
         int t_p0  = (t_hh1*3600)+(t_mm1*60)+t_ss1;
-        if (t_p1-t_p0>45 || c_zerop>2)//2.66 HV add=3p   if (t_p1-t_p0>60 || c_zerop>3)//2.66 HV add=4p
+        if (t_p1-t_p0>45 || c_zerop>2 || s_band8!=band8)//2.66 HV add=3p   if (t_p1-t_p0>60 || c_zerop>3)//2.66 HV add=4p
         {
             //ft8 45 and 3 for 3 periods//60 and 4 for 4 periods ...
             //1. We lost 3 periods (no decode),= data is not actual, ap7 not permitted
@@ -2622,7 +2650,8 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                	dt0[0][1][i]=0.0;
                	f0[0][1][i]=0.0; 
             }*/
-            c_zerop=0;
+            c_zerop=0; //qDebug()<<" FT8 Reset8="<<decid<<s_band8<<band8;
+            band8=s_band8;
         }
         else
         {
@@ -2661,7 +2690,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
     !   5        MyCall DxCall RRR
     !   6        MyCall DxCall 73
     !   7        MyCall DxCall RR73
-    !   8        ???    DxCall ??? */
+    !   8        ???    DxCall ???*/
     //qDebug()<<s_dxcall<<My_Grid_Loc<<MyCall;
 
     ft8apset(s_MyBaseCall8,s_HisCall8,apsym2);//JO90NH test iaptype HisGridLoc,msk144_ft8_cont_msg My_Grid_Loc,
@@ -2882,10 +2911,19 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
                         xdt_save[s_ndecodes]=xdt+0.5;
                         for (int is = 0; is < 79; ++is) itone_save[s_ndecodes][is]=itone[is];
                     }
-                    if (s_ndecodes < (ALL_MSG_SNR-1)) s_ndecodes++;
-                    PrintMsg(s_time8,nsnr,xdt,f1,message,iaptype,(float)nharderrors,(float)dmin,have_dec,true,false);
+                    if (s_ndecodes < (ALL_MSG_SNR-1)) s_ndecodes++; //qDebug()<<decid<<"   DEC OUT="<<message<<" -> "<<iaptype<<xsnr<<lqsomsgdcd<<msgroot;
+                    PrintMsg(s_time8,nsnr,xdt,f1,message,iaptype,(float)nharderrors,(float)dmin,have_dec,true,false,false);
                     if (use_var_dec)
                     {
+                    	QString rem_msg37 = message;
+                    	rem_msg37.remove("<");
+                    	rem_msg37.remove(">");
+                    	rem_msg37=rem_msg37+" ";
+                    	if (!lqsomsgdcd && s_HisCall8.size()>2 && rem_msg37.startsWith(msgroot+" "))
+                    	{
+							//HV QSO message already decoded (protect SD decoder)
+                        	lqsomsgdcd=true; //qDebug()<<decid<<"  Set lqsomsgdcd="<<lqsomsgdcd;                  		
+                   		}
                     	bool lFreeText=false;
                         if (i3==0 && n3==0) lFreeText=true;
                     	ft8_Write_evt_odt_var(message,i3,f_eve0_odd1,f1,xdt,lFreeText,false,false);                    	
@@ -2904,7 +2942,8 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
     	if (ndec[0][jseqr]>0 && !s_fopen8) qDebug()<<"Read="<<jseqr<<ndec[0][jseqr]<<msg0[0][jseqr][0];
     	else  qDebug()<<"NO Read="<<jseqr<<ndec[0][jseqr];    
     }*/
-    if (/*fl_lapon && */id3dec>2 && ndec[0][jseqr]>0 && !s_fopen8)////2.69 for ap7 s_fopen8 260r5=+fl_lapon
+    
+    if (id3dec>2 && ndec[0][jseqr]>0 && !s_fopen8)////2.69 for ap7 s_fopen8 260r5=+fl_lapon //fl_lapon && 
     {
         bool newdat = true;
         for (int i = 0; i<ndec[0][jseqr]; ++i)
@@ -2918,7 +2957,7 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
             int i2=message.indexOf(" ",i1+1);
             QString call_1=message.mid(0,i1);
             QString call_2=message.mid(i1+1,i2-i1-1);
-            QString grid4 =message.mid(i2+1,4); //qDebug()<<i1<<i2+1<<i2+1+4<<message.count()<<message;
+            QString grid4 =message.mid(i2+1,4); //qDebug()<<i1<<i2+1<<i2+1+4<<message.size()<<message;
             //if(grid4.eq.'RR73' .or. index(grid4,'+').gt.0 .or. index(grid4,'-').gt.0) grid4='    '
             if (grid4=="RR73" || grid4.indexOf("+")>-1 || grid4.indexOf("-")>-1) grid4="    ";
             double xdt=dt0[0][jseqr][i];
@@ -2930,20 +2969,13 @@ void DecoderFt8::ft8_decode(double *dd,int c_dd,double f0a,double f0b,double fqs
             double dmin = 0.0;
             //qDebug()<<"======="<<call_1<<call_2<<grid4<<newdat<<s_fopen8;
             ft8_a7d(dd,newdat,call_1,call_2,grid4,xdt,f1,xbase,nharderrors,dmin,message,xsnr);
-
             if (nharderrors>=0)
             {
                 int nsnr=(int)xsnr; //iaptype=7;
                 bool fshow = true;
                 float qual=1.0-((float)nharderrors+(float)dmin)/60.0;
-                if (w_f00>f1 || w_f01<f1 || (!fl_lapon && qual<0.2))//2.69
-                {
-                    /*float qual=1.0-((float)nharderrors+(float)dmin)/60.0; //!scale qual to [0.0,1.0]
-                    if (qual<0.001) qual=0.0;//no show -0.0*/
-                    //qDebug()<<"F0="<<w_f00<<"F1="<<w_f01<<message<<"FDecod="<<f1<<qual<<fl_lapon;
-                    fshow = false;
-                }
-                PrintMsg(s_time8,nsnr,xdt,f1,message,7,(float)nharderrors,(float)dmin,have_dec,fshow,false);
+                if (w_f00>f1 || w_f01<f1 || (!fl_lapon && qual<0.2)) fshow = false;//2.69
+                PrintMsg(s_time8,nsnr,xdt,f1,message,7,(float)nharderrors,(float)dmin,have_dec,fshow,false,false);
             }
         }
     }

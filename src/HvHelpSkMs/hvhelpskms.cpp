@@ -6,7 +6,6 @@
 
 #include <QVBoxLayout>
 #include <QLabel>
-//#include <QDesktopWidget>
 //#include <QApplication>
 #include <QIcon>
 //#include <QByteArray>

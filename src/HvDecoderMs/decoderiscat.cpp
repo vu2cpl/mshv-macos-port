@@ -16,7 +16,7 @@
 #define _ISCAT_DH_
 #include "../config_msg_all.h"
 //#include <QtGui>
- 
+ #define I _Complex_I //2.76.8 QT6 problem
 int DecoderMs::ana932(double *dat,int npts0,double complex *cdat)
 {
     int npts = 0;
@@ -602,14 +602,14 @@ void DecoderMs::iscat(double complex*cdat0,int npts0,double t2,bool pick,int Min
             //if (mpk==0)
             //msg=msg1(2:)
             //copy_c2c(msg,0,msg1,1,29);
-            // msg.append(msg1.mid(1,msg1.count()));
+            // msg.append(msg1.mid(1,msg1.size()));
             if (mpk!=-1 && mpk<msglen)
                 //msg=msg1(mpk+1:msglen)//msg1(1:mpk-1)
                 //copy_c2c(msg,0,msg1,mpk+1,msglen);// hv +1 reze @ otpred
             {
                 //qDebug()<<"1="<<msg1;
-                msg.append(msg1.midRef(mpk+1,(msg1.count()-(mpk+1))));
-                msg.append(msg1.midRef(0,mpk-0));
+                msg.append(msg1.mid(mpk+1,(msg1.size()-(mpk+1))));
+                msg.append(msg1.mid(0,mpk-0));
                 //qDebug()<<"2="<<msg;
             }
             else

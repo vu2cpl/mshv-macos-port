@@ -26,19 +26,19 @@ QString PackUnpackMsg::RemBegEndWSpaces(QString str)
 {
     QString s;
     /*int msg_count = 0;//2.64 stop
-    for (msg_count = str.count()-1; msg_count>=0; msg_count--)
+    for (msg_count = str.size()-1; msg_count>=0; msg_count--)
     {
         if (str.at(msg_count)!=' ')
             break;
     }
     s = str.mid(0,msg_count+1);
     msg_count = 0;
-    for (msg_count = 0; msg_count<s.count(); msg_count++)
+    for (msg_count = 0; msg_count<s.size(); msg_count++)
     {
         if (s.at(msg_count)!=' ')
             break;
     }
-    s = s.mid(msg_count,(s.count()-msg_count));*/
+    s = s.mid(msg_count,(s.size()-msg_count));*/
 	s = str.trimmed();
     return s;
 }
@@ -131,7 +131,7 @@ void PackUnpackMsg::unpackcall(int ncall,QString &word,int &iv2,QString &psfx)
     }
     goto c999;
 c10:
-    word=qstr_beg_end(word,i,word.count());
+    word=qstr_beg_end(word,i,word.size());
     goto c999;
 
 c20:
@@ -247,8 +247,8 @@ c20:
     }
 
 c999:
-    if (qstr_beg_end(word,0,3)=="3D0") word="3DA0"+qstr_beg_end(word,3,word.count());//word(4:)
-    if (qstr_beg_end(word,0,1)=="Q") word="3X"+qstr_beg_end(word,1,word.count());
+    if (qstr_beg_end(word,0,3)=="3D0") word="3DA0"+qstr_beg_end(word,3,word.size());//word(4:)
+    if (qstr_beg_end(word,0,1)=="Q") word="3X"+qstr_beg_end(word,1,word.size());
     //if(word(1:1).eq.'Q') word='3X'//word(2:)
 
     word = RemBegEndWSpaces(word);
@@ -546,7 +546,7 @@ c100: //continue
     if (qstr_beg_end(msg,0,2)=="E9" &&
             msg[2]>='A' && msg[2]<='Z' &&
             msg[3]>='A' && msg[3]<='Z' &&
-            msg[4]==' ') msg="CQ "+qstr_beg_end(msg,2,msg.count());
+            msg[4]==' ') msg="CQ "+qstr_beg_end(msg,2,msg.size());
 
     msg = RemBegEndWSpaces(msg);
 
@@ -698,13 +698,13 @@ c100: //continue
     if (qstr_beg_end(msg,0,2)=="E9" &&
             msg[2]>='A' && msg[2]<='Z' &&
             msg[3]>='A' && msg[3]<='Z' &&
-            msg[4]==' ') msg="CQ "+qstr_beg_end(msg,2,msg.count());
+            msg[4]==' ') msg="CQ "+qstr_beg_end(msg,2,msg.size());
        
         
     //if(msg(1:5).eq.'CQ 00' .and. msg(6:6).ge.'0' .and.                 &
     //msg(6:6).le.'9') msg='CQ '//msg(6:)
     //and CQ 0..9 HV  
-    if(qstr_beg_end(msg,0,5)=="CQ 00" && msg[5]>='0' &&  msg[5]<='9') msg="CQ "+qstr_beg_end(msg,5,msg.count());
+    if(qstr_beg_end(msg,0,5)=="CQ 00" && msg[5]>='0' &&  msg[5]<='9') msg="CQ "+qstr_beg_end(msg,5,msg.size());
 
     msg = RemBegEndWSpaces(msg);
 

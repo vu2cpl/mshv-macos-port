@@ -23,15 +23,12 @@ struct ComEnumSort
     bool operator()(const QString &s1, const QString &s2) const
     {
         QString st1 = s1.left(s1.indexOf('M'));
-        int it1 = s1.rightRef(s1.size() - s1.indexOf('M') - 1).toInt();
+        int it1 = s1.right(s1.size() - s1.indexOf('M') - 1).toInt();//int it1 = s1.rightRef(s1.size() - s1.indexOf('M') - 1).toInt();
         QString st2 = s2.left(s2.indexOf('M'));
-        int it2 = s2.rightRef(s2.size() - s2.indexOf('M') - 1).toInt();
-        if (st1 < st2)
-            return true;
-        if (st1 > st2)
-            return false;
-        if (it1 < it2)
-            return true;
+        int it2 = s2.right(s2.size() - s2.indexOf('M') - 1).toInt();//int it2 = s2.rightRef(s2.size() - s2.indexOf('M') - 1).toInt();
+        if (st1 < st2) return true;
+        if (st1 > st2) return false;
+        if (it1 < it2) return true;
         return false;
     }
 };
@@ -369,11 +366,11 @@ HvRigControl::HvRigControl( QWidget *parent )
     netTciChSmp[1].channels = 1;
     netTciChSmp[1].samples  = "2048";
     netTciChSmp[1].type  = 3;
-    connect(tci_rample_rate, SIGNAL(currentIndexChanged(QString)), this, SLOT(TCPSPChanged(QString)));
-    connect(tci_tx_buff, SIGNAL(valueChanged(QString)), this, SLOT(TCPSPChanged(QString)));    
-    connect(tci_channels, SIGNAL(currentIndexChanged(QString)), this, SLOT(TCPSPChanged(QString)));
-    connect(tci_samples, SIGNAL(currentIndexChanged(QString)), this, SLOT(TCPSPChanged(QString)));
-    connect(tci_tcistype, SIGNAL(currentIndexChanged(QString)), this, SLOT(TCPSPChanged(QString)));
+    connect(tci_rample_rate, SIGNAL(currentTextChanged(QString)), this, SLOT(TCPSPChanged(QString)));
+    connect(tci_tx_buff, SIGNAL(valueChanged(int)), this, SLOT(intTCPSPChanged(int)));    
+    connect(tci_channels, SIGNAL(currentTextChanged(QString)), this, SLOT(TCPSPChanged(QString)));
+    connect(tci_samples, SIGNAL(currentTextChanged(QString)), this, SLOT(TCPSPChanged(QString)));
+    connect(tci_tcistype, SIGNAL(currentTextChanged(QString)), this, SLOT(TCPSPChanged(QString)));
 
     QHBoxLayout *H_addr_port_bt = new QHBoxLayout();
     H_addr_port_bt->setContentsMargins (0,0,0,0);
@@ -541,8 +538,8 @@ HvRigControl::HvRigControl( QWidget *parent )
 
     QLabel *l_offs_tr = new QLabel(tr("Frequency In")+" Hz:");
     le_offset_trsv_rig = new QLineEdit();
-    QRegExp rx("^[1-9][0-9]*$");//if dot -> "^[1-9][0-9.]*$"
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QRegularExpression rx("^[1-9][0-9]*$");//if dot -> "^[1-9][0-9.]*$"
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     le_offset_trsv_rig->setValidator(validator);
     le_offset_trsv_rig->setMaxLength(12);
     le_offset_trsv_rig->setEnabled(false);
@@ -600,9 +597,9 @@ HvRigControl::HvRigControl( QWidget *parent )
     lmod = new  QLabel();
     lmod->setText("TRANSCEIVER REAL MODE: NO MODE");
     lefrq = new  QLineEdit();
-    QRegExp rx("^[1-9][0-9]*$");
+    QRegularExpression rx("^[1-9][0-9]*$");
     lefrq = new QLineEdit();
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     lefrq->setValidator(validator);
     lefrq->setMaxLength(14);
     lefrq->setText("14250000");
@@ -776,8 +773,8 @@ HvRigControl::HvRigControl( QWidget *parent )
     port2 = new QextSerialPort("None", settings, QextSerialPort::Polling);
 
 
-    connect(cb_port, SIGNAL(currentIndexChanged(QString)), this, SLOT(PortNameChanged(QString)));
-    connect(cb_baud, SIGNAL(currentIndexChanged(QString)), this, SLOT(BaudRateChanged(QString)));
+    connect(cb_port, SIGNAL(currentTextChanged(QString)), this, SLOT(PortNameChanged(QString)));
+    connect(cb_baud, SIGNAL(currentTextChanged(QString)), this, SLOT(BaudRateChanged(QString)));
     connect(rb_rts, SIGNAL(toggled(bool)), this, SLOT(PttChanget(bool)));
     connect(rb_dtr, SIGNAL(toggled(bool)), this, SLOT(PttChanget(bool)));
     connect(rb_cat, SIGNAL(toggled(bool)), this, SLOT(PttChanget(bool)));
@@ -804,8 +801,8 @@ HvRigControl::HvRigControl( QWidget *parent )
 #endif
     ////// omnirig end /////////////
 
-    connect(cb_port2, SIGNAL(currentIndexChanged(QString)), this, SLOT(PortNameChanged2(QString)));
-    connect(cb_baud2, SIGNAL(currentIndexChanged(QString)), this, SLOT(BaudRateChanged2(QString)));
+    connect(cb_port2, SIGNAL(currentTextChanged(QString)), this, SLOT(PortNameChanged2(QString)));
+    connect(cb_baud2, SIGNAL(currentTextChanged(QString)), this, SLOT(BaudRateChanged2(QString)));
     connect(rb_rts2, SIGNAL(toggled(bool)), this, SLOT(PttChanget2(bool)));
     connect(rb_dtr2, SIGNAL(toggled(bool)), this, SLOT(PttChanget2(bool)));
 
@@ -957,7 +954,7 @@ void HvRigControl::SetTxFreq(double f)
 void HvRigControl::SetStaticTxParms(QString s)
 {
     QStringList ls=s.split("#");
-    if (ls.count()>1)
+    if (ls.size()>1)
     {
         sb_static_tx->setValue(ls.at(1).toInt());
         if (ls.at(0)=="1") rb_static_tx->setChecked(true);
@@ -1033,7 +1030,7 @@ void HvRigControl::SetOmniRigActive(bool f1,QString s)
     if (id0>-1)
     {
         int id1 = s.indexOf("=");
-        if (id1>-1 && s.count()>id1+2)
+        if (id1>-1 && s.size()>id1+2)
         {
             s.replace(id0,id1-id0+1,"");
             SetFullRigInfo(s);//qDebug()<<"OmniRigFullName="<<s;
@@ -1046,18 +1043,18 @@ void HvRigControl::SetOmniRigActive(bool f1,QString s)
 void HvRigControl::SetNetRigSrvPort(QString s)
 {
     QStringList ls = s.split("#");  //HRD=7809, FlRig=12345, DXCommander=52002
-    int cls = ls.count();
+    int cls = ls.size();
     if (cls > NETWORK_COUNT) cls = NETWORK_COUNT;
     for (int i = 0; i < cls; ++i)
     {
         QString s0 = ls.at(i);
         QStringList ls0 = s0.split(";");
-        if (ls0.count()==2)
+        if (ls0.size()==2)
         {
             netServPort[i].serv = ls0.at(0);
             netServPort[i].port = ls0.at(1);
         }
-        if (ls0.count()==7 && (i==3 || i==4))//tci 1,2
+        if (ls0.size()==7 && (i==3 || i==4))//tci 1,2
         {
             netServPort[i].serv = ls0.at(0);
             netServPort[i].port = ls0.at(1); //qDebug()<<i<<ls0.at(3)<<ls0.at(3);
@@ -1102,6 +1099,10 @@ void HvRigControl::TCPSPChanged(QString)
             netTciChSmp[id].txbuff = tci_tx_buff->value();
         }
     }
+}
+void HvRigControl::intTCPSPChanged(int)
+{
+	TCPSPChanged("a");
 }
 void HvRigControl::SetNetConnect()
 {
@@ -1196,7 +1197,7 @@ void HvRigControl::onReadyRead()
 void HvRigControl::SetTxWatchdogParms(QString s)
 {
     QStringList ls=s.split("#");
-    if (ls.count()>2)
+    if (ls.size()>2)
     {
         sb_mintxwatch->setValue(ls.at(1).toInt());
         sb_coutxwatch->setValue(ls.at(2).toInt());
@@ -1296,7 +1297,7 @@ QStringList HvRigControl::portNamesFromHardwareDeviceMap()
 }
 QStringList HvRigControl::StrListToUpper(QStringList lst)
 {
-    for (int i = 0; i<lst.count(); i++)
+    for (int i = 0; i<lst.size(); i++)
     {
         lst[i] = lst.at(i).toUpper();
     }
@@ -1336,19 +1337,23 @@ void HvRigControl::ScanComPorts()
     //lst_ports_hdm << "COM1"<< "cOM6"<< "COm3"<< "COM2";
     //lst_ports     << "COM1"<< "COm2"<< "COM17"<< "COM6";
 
-    if ( lst_ports.count() > 0 )
+    if ( lst_ports.size() > 0 )
         lst_ports = StrListToUpper(lst_ports);
 
-    if ( lst_ports_hdm.count() > 0 )
+    if ( lst_ports_hdm.size() > 0 )
     {
         lst_ports_hdm = StrListToUpper(lst_ports_hdm);
-        for (int i = 0; i<lst_ports_hdm.count(); i++)
+        for (int i = 0; i<lst_ports_hdm.size(); i++)
         {
-            if ( lst_ports.contains(lst_ports_hdm.at(i),Qt::CaseInsensitive) != true )
+/*        	
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)        	
+        	//if ( lst_ports.contains(lst_ports_hdm.at(i),Qt::CaseSensitivity::CaseInsensitive) != true )
+*/        	
+            if ( lst_ports.contains(lst_ports_hdm.at(i),Qt::CaseInsensitive) != true )//qt6 Qt::CaseSensitivity::CaseInsensitive/
                 lst_ports << lst_ports_hdm.at(i);
         }
     }
-    if ( lst_ports.count() > 0 )
+    if ( lst_ports.size() > 0 )
     {
         //q_Sort(lst_ports.begin(), lst_ports.end(), le);
         std::sort(lst_ports.begin(), lst_ports.end(), le);
@@ -1955,7 +1960,7 @@ void HvRigControl::SetQrgParms(QString s,bool f)//2.45
         }
         QString newqrg = _gfreq_;
         QString qrg = QString("%1").arg(s.toInt(),3,10,QChar('0'));
-        int beg = newqrg.count() - 6;
+        int beg = newqrg.size() - 6;
         newqrg.replace(beg,3,qrg);
         SetFreq(newqrg,3);//2.74 0=mybe frq,no mod, 1=mybe frq,mod, 2=frq,mod, 3=frq,no mod//2.51 true= ignore only button F flag from Interface Control
     }
@@ -2157,13 +2162,13 @@ void HvRigControl::SetOffsetTrsvRigParms(QString s)
     for (int i=0; i<COUNT_BANDS; i++)
     {
         QString tstr = lsm[i];
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
                 ls[j].remove(tstr);
                 QStringList lss = ls[j].split("|");
-                if (lss.count()==2)
+                if (lss.size()==2)
                 {
                     offset_trsv_rig[i].rb_id = lss.at(0).toInt();
                     long long int ioff = lss.at(1).toLongLong();//2.74
@@ -2300,7 +2305,7 @@ void HvRigControl::SetFreqOffsetTR()
         inf = lof + inf;
     }
     frq_b = (QString("%1").arg(inf));
-    int k = frq_b.count();
+    int k = frq_b.size();
     k -= 3;
     if (k>0)
         frq_b.insert(k,".");

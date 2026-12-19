@@ -9,7 +9,6 @@
 
 #include <QWidget>
 //#include <QDialog>
-//#include <QDesktopWidget>
 //#include <QApplication>
 //#include <QIcon>
 //#include <QTextBrowser>

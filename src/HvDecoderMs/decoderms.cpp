@@ -19,7 +19,7 @@ using namespace std; // zaradi max(
 static const double DEC_SAMPLE_RATE_11025 = 11025.0;
 static const double DEC_SAMPLE_RATE_12000 = 12000.0;
 //#include <QtGui>
-
+#define I _Complex_I //2.76.8 QT6 problem
 DecoderMs::DecoderMs(QString p)//QObject *parent
 //: QObject(parent)
 {	
@@ -430,23 +430,23 @@ QString DecoderMs::FormatFoldMsg(QString str)
     QString s;
     int beg = 0;
     int end;
-    for (beg = 0; beg<str.count(); beg++)
+    for (beg = 0; beg<str.size(); beg++)
     {
         if (str.at(beg)==' ')
             break;
     }
-    for (end = str.count()-1; end>=0; end--)
+    for (end = str.size()-1; end>=0; end--)
     {
         if (str.at(end)==' ')
             break;
     }
-    //qDebug()<<beg<<end<<str.count();
-    if (beg==0 || end==str.count()-1 || beg==str.count()) s = str;
+    //qDebug()<<beg<<end<<str.size();
+    if (beg==0 || end==str.size()-1 || beg==str.size()) s = str;
     else
     {
-        s.append(str.midRef((end+1),(str.count()-(end+1))));    //qDebug()<<"2="<<s<<end+1;
-        s.append(str.midRef(0,beg));                            //qDebug()<<"3="<<s<<beg;
-        s.append(str.midRef(beg,(end-beg+1)));                  //qDebug()<<"4="<<s<<beg<<end;
+        s.append(str.mid((end+1),(str.size()-(end+1))));    //qDebug()<<"2="<<s<<end+1;
+        s.append(str.mid(0,beg));                            //qDebug()<<"3="<<s<<beg;
+        s.append(str.mid(beg,(end-beg+1)));                  //qDebug()<<"4="<<s<<beg<<end;
     }
     return s;
 }
@@ -457,7 +457,7 @@ QString DecoderMs::AlignMsgSpecWord(QString msg,QString word, bool &f_align)
     //int end = 0;
     bool f_start_str = false;
 
-    for (int i = 0; i<msg.count(); i++)
+    for (int i = 0; i<msg.size(); i++)
     {
         if (msg.at(i) != ' ' && !f_start_str)
         {
@@ -467,10 +467,10 @@ QString DecoderMs::AlignMsgSpecWord(QString msg,QString word, bool &f_align)
 
         if (f_start_str)
         {
-            if (msg.at(i) == ' ' || i==msg.count()-1)
+            if (msg.at(i) == ' ' || i==msg.size()-1)
             {
                 int end;
-                if (i==msg.count()-1 && msg.at(i) != ' ')
+                if (i==msg.size()-1 && msg.at(i) != ' ')
                     end = i+1;
                 else
                     end = i;
@@ -479,14 +479,14 @@ QString DecoderMs::AlignMsgSpecWord(QString msg,QString word, bool &f_align)
                 if (msg.mid(beg,end-beg)==word)
                 {
                     s.prepend(" ");
-                    s.prepend(msg.mid(beg,(msg.count()-beg)));
+                    s.prepend(msg.mid(beg,(msg.size()-beg)));
                     f_align = true;
                     return s;
                 }
                 else
                 {
                     f_start_str = false;
-                    s.append(msg.midRef(beg,(end-beg)));
+                    s.append(msg.mid(beg,(end-beg)));
                     s.append(" ");
                     //qDebug()<<s;
                 }
@@ -499,25 +499,25 @@ QString DecoderMs::RemBegEndWSpaces(QString str)
 {
     QString s;
     /*int msg_count = 0;//2.64 stop
-    for (msg_count = str.count()-1; msg_count>=0; msg_count--)
+    for (msg_count = str.size()-1; msg_count>=0; msg_count--)
     {
         if (str.at(msg_count)!=' ')
             break;
     }
     s = str.mid(0,msg_count+1);
     msg_count = 0;
-    for (msg_count = 0; msg_count<s.count(); msg_count++)
+    for (msg_count = 0; msg_count<s.size(); msg_count++)
     {
         if (s.at(msg_count)!=' ')
             break;
     }
-    s = s.mid(msg_count,(s.count()-msg_count));*/
+    s = s.mid(msg_count,(s.size()-msg_count));*/
     s = str.trimmed();
     return s;
 }
 QString DecoderMs::RemWSpacesInside(QString s)
 {
-    for (int i = 0; i<s.count(); i++)
+    for (int i = 0; i<s.size(); i++)
         s.replace("  "," ");
     return s;
 }
@@ -527,7 +527,7 @@ QString DecoderMs::FormatLongMsg(QString msg,int max_count_msg)
     msg = RemWSpacesInside(msg);
     msg = RemBegEndWSpaces(msg);
 c222:
-    if (msg.count()>part)
+    if (msg.size()>part)
     {
         int pouse = msg.lastIndexOf(" ",part);
         int pouse_n = msg.lastIndexOf("\n",part);
@@ -604,21 +604,25 @@ void DecoderMs::SetZap(bool f)
 {
     s_nzap = f; //qDebug()<<s_nzap;
 }
+void DecoderMs::setBand(int ident)//2.76.7 for reset ap7
+{
+	static int prev_band = -1;
+	if (prev_band==ident) return;
+	prev_band=ident;
+	uint8_t iu8 = (uint8_t)prev_band;
+	DecFt2_0->SetBandChangedStaticAll(iu8); //qDebug()<<"BandChenged="<<ident;
+	DecFt4_0->SetBandChangedStaticAll(iu8);
+	DecFt8_0->SetBandChangedStaticAll(iu8);
+}
 void DecoderMs::setMode(int ident)
 {
     static int prev_mod = 2;
     s_mode = ident;
     if (s_mode == 14 || s_mode == 15 || s_mode == 16 || s_mode == 17) allq65 = true;
     else allq65 = false;
-    /*if (s_mode == 0 || s_mode == 7 || s_mode == 8 || s_mode == 9 || s_mode == 10 || s_mode == 11 ||
-            s_mode == 12 || s_mode == 13 || allq65)//jt65abc //zaradi zap msk144 pi4 ft8 ft4
-        DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_12000;
-    else
-        DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_11025;*/
-    if (s_mode>0 && s_mode<7) //2.65
-        DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_11025;
-    else
-        DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_12000;
+    
+    if (s_mode>0 && s_mode<7) DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_11025;//2.65  
+    else DEC_SAMPLE_RATE = DEC_SAMPLE_RATE_12000;
 
     is_new_rpt_msk = false;//reset s_list_rpt_msk QStringList
     f2a.DestroyPlansAll(true);//2.09  true inidiatly
@@ -2196,7 +2200,7 @@ void *DecoderMs::ThreadDecode(void *argom)
     tstr.remove(">");//v2 protokol 2.02
     QStringList tlist = tstr.split(" ");
     bool fmyc = false;
-    for (int x = 0; x<tlist.count(); ++x)
+    for (int x = 0; x<tlist.size(); ++x)
     {
         if (tlist.at(x)==s_MyBaseCall || tlist.at(x)==s_MyCall)//2.02
         {
@@ -2227,7 +2231,7 @@ void DecoderMs::SetDecodetTextQ65(QStringList list)//,bool to2list
     bool fmyc = false;
     //if (to2list)
     //{
-    for (int x = 0; x<tlist.count(); ++x)
+    for (int x = 0; x<tlist.size(); ++x)
     {
         if (tlist.at(x)==s_MyBaseCall || tlist.at(x)==s_MyCall)//2.02
         {
@@ -2273,7 +2277,7 @@ void DecoderMs::SetDecodetTextFtQ65(QStringList list)//2.66
     tstr.remove(">");
     QStringList tlist = tstr.split(" ");
     bool fmyc = false;
-    for (int x = 0; x<tlist.count(); ++x)
+    for (int x = 0; x<tlist.size(); ++x)
     {
         if (tlist.at(x)==s_MyBaseCall || tlist.at(x)==s_MyCall)//2.02
         {
@@ -2506,11 +2510,11 @@ void DecoderMs::SETftBuff()
         is_ftBuff = false; //qDebug()<<"STOP TIMM";
     }
 } 
-void DecoderMs::SetDecode(int *raw,int count_q,QString time, int t_istart,int mousebutton,bool f_rtd,bool end_rtd,bool ffopen)//1.27 psk rep   fopen bool true    false no file open
+void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mousebutton,bool f_rtd,bool end_rtd,bool ffopen)//1.27 psk rep   fopen bool true    false no file open
 {
 	//int raw[200000];
 	//for (int i = 0; i<count_q; ++i) raw[i]=0;    		
-    //printf("Limit=%d Count=%d\n",(int)(6*DEC_SAMPLE_RATE),count_q);
+    //printf("Limit=%d Count=%d" "But=%d\n",(int)(6*DEC_SAMPLE_RATE),count_q,mousebutton);
     if (count_q<1024) return; //2.76.2=1024 2.69=512 min samples 2.51 200, old=100 msk144=7000
     if (s_mode == 11)
     {
@@ -2554,7 +2558,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time, int t_istart,int mo
     {
 		//qDebug()<<"thred_busy";
     	return;    	
-   	}
+   	} //printf("Limit=%d Count=%d\n",(int)(6*DEC_SAMPLE_RATE),count_q);
     int static_dat_max = 0;
     f_dec_sfox = false;//2.76
     s_time = time;//2.76
@@ -2741,14 +2745,14 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time, int t_istart,int mo
     //if (nthr==1) qDebug()<<"Used Thread= 1"<<"-> THD BW= All";
     //else qDebug()<<"Used Thread="<<nthr<<"-> THD BW="<<thrsum;
 
-    //int poly;
+    //int poly; 
     //pthread_attr_t thread_attr;
     //struct sched_param param;
     //pthread_getschedparam(th,&poly,&param);
     //qDebug()<<param.sched_priority<<poly;
     /*pthread_attr_init(&thread_attr);  // Initialise the attributes
     pthread_attr_setschedpolicy(&thread_attr, SCHED_RR);  // Set attributes to FIFO RR policy    
-    param.sched_priority = 0;
+    param.sched_priority = 50;
     pthread_attr_setschedparam(&thread_attr, &param); // Set attributes to priority 30*/
     /*pthread_create(&thread1, &thread_attr, KBD_thr, NULL);     // low priority: keyboard monitor
     param.sched_priority = 50;

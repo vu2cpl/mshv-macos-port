@@ -65,7 +65,7 @@ void HvLeNoSpace::mousePressEvent(QMouseEvent *event)
     //QChar s = QChar::fromAscii(text().at(cursorPosition()).toAscii());
     //int i = text().at(cursorPosition()).toLatin1();
     if (!text().at(cursorPosition()).isPrint())//stana HV
-        setCursorPosition(text().count());
+        setCursorPosition(text().size());
     // qDebug()<<"t="<<s<<i;
 }
 
@@ -170,7 +170,7 @@ void HvInLe::SetFocus()
     le_in->setFocus();
     //if (le_in->text().at(le_in->cursorPosition()).toLatin1() == 0 )
     if (le_in->text().at(le_in->cursorPosition()).isPrint())
-        le_in->setCursorPosition(le_in->text().count());
+        le_in->setCursorPosition(le_in->text().size());
     //focusNextChild();
 }
 void HvInLe::setFixedWidthLine(int w)
@@ -701,7 +701,7 @@ void HvRptLe::SetFocus()
     le_in->setFocus();
     //if (le_in->text().at(le_in->cursorPosition()).toLatin1() == 0 )
     if (le_in->text().at(le_in->cursorPosition()).isPrint())
-        le_in->setCursorPosition(le_in->text().count());
+        le_in->setCursorPosition(le_in->text().size());
     //focusNextChild();
 }
 void HvRptLe::setFixedWidthLine(int w)
@@ -754,13 +754,13 @@ void HvRptLe::SndCheck_s(QString s)
             else if (s_cont_type==5)//529-599
             {
                 QString corr = le_in->text(); //qDebug()<<"corr"<<s_mode<<s_id_contest_mode<<corr;
-                if (s.midRef(0,1).toInt() < 5)
+                if (s.mid(0,1).toInt() < 5)
                     corr="529";
-                if (s.midRef(0,1).toInt() > 5)
+                if (s.mid(0,1).toInt() > 5)
                     corr="599";
-                if (s.midRef(1,1).toInt() < 2)
+                if (s.mid(1,1).toInt() < 2)
                     corr="529";
-                if (s.midRef(2,1).toInt() < 9)
+                if (s.mid(2,1).toInt() < 9)
                     corr="599";
                 if (s.toInt() > 599)
                     corr="599";
@@ -776,7 +776,7 @@ void HvRptLe::SndCheck_s(QString s)
         }
         if (s_mode == 1 || s_mode == 2 || s_mode == 3 || s_mode == 6 || s_mode == 12)//JTMS FSK441 FSK315 JT6M MSK144MS //lz2hv Hanbook 7.00
         {
-            if (s.count() == 1)//1 digit
+            if (s.size() == 1)//1 digit
             {
                 if (s.toInt()<2 || s.toInt()>5)//2345
                 {
@@ -784,16 +784,16 @@ void HvRptLe::SndCheck_s(QString s)
                     le_in->setCursorPosition(1);
                 }
             }
-            else if (s.count() == 2)
+            else if (s.size() == 2)
             {
                 //if (s[1]<'6' || s[1]>'9')//6789
-                if (s.midRef(1,1).toInt()<6 || s.midRef(1,1).toInt()>9)//6789
+                if (s.mid(1,1).toInt()<6 || s.mid(1,1).toInt()>9)//6789
                 {
                     le_in->setText("26");
                     le_in->setCursorPosition(2);
                 }
             }
-            else if (s.count() >= 3)
+            else if (s.size() >= 3)
             {
                 le_in->setText("26");
                 le_in->setCursorPosition(2);
@@ -820,13 +820,13 @@ void HvRptLe::SndCheck_s(QString s)
             else if (s_cont_type==5)//529-599
             {
                 QString corr = le_in->text(); //qDebug()<<"corr"<<s_mode<<s_cont_type<<corr;
-                if (s.midRef(0,1).toInt() < 5)
+                if (s.mid(0,1).toInt() < 5)
                     corr="529";
-                if (s.midRef(0,1).toInt() > 5)
+                if (s.mid(0,1).toInt() > 5)
                     corr="599";
-                if (s.midRef(1,1).toInt() < 2)
+                if (s.mid(1,1).toInt() < 2)
                     corr="529";
-                if (s.midRef(2,1).toInt() < 9)
+                if (s.mid(2,1).toInt() < 9)
                     corr="599";
                 if (s.toInt() > 599)
                     corr="599";
@@ -928,9 +928,9 @@ HvInLeFreq::HvInLeFreq(QString name, QWidget * parent )
 {
     QLabel *l_n = new QLabel();
     l_n->setText(name);
-    QRegExp rx("^[1-9][0-9.]*$");
+    QRegularExpression rx("^[1-9][0-9.]*$");
     le_frq = new QLineEdit();
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     le_frq->setValidator(validator);
     le_frq->setMaxLength(14);
     //le_in->setFixedHeight(20);
@@ -1000,7 +1000,11 @@ void HvLabQrg::mousePressEvent(QMouseEvent *)
 static QString tooltip_ltext_ = "Random QRG: For MSK And FSK\n If CAT Is Active";
 void HvLabQrg::mouseReleaseEvent(QMouseEvent * event)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+	QPoint post = event->globalPosition().toPoint();
+#else	
     QPoint post = event->globalPos();
+#endif    
     post += QPoint(0,+5);
     QToolTip::showText(post,tooltip_ltext_,this,rect(),3000);
 }
@@ -1058,7 +1062,7 @@ void HvQrg::SetQrgFromRig(QString s)
         return;
     }
 
-    int beg = s.count() - 6;
+    int beg = s.size() - 6;
     QString skhz = s.mid(beg,3);
     if (l_qrg->active_id!=2 || rx_sqrg==skhz) return;
     rx_sqrg=skhz;
@@ -1070,7 +1074,7 @@ void HvQrg::SetQrgFromRig(QString s)
 }
 void HvQrg::SetQrgInfoFromCat(QString frq)
 {
-    int k = frq.count();
+    int k = frq.size();
     k -= 3;
     if (k>0)
         frq.insert(k,".");

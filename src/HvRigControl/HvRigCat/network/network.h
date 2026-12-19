@@ -25,10 +25,10 @@ MSHV Native FlexRadio VITA-49 audio and control backend, Copyright (C) 2026 Mano
 
 //----- vita49 ---------------------------------------------------
 #include <QUdpSocket>    //flex native vita-49
-#include <QHostAddress>  //flex native vita-49
+//#include <QHostAddress>  //flex native vita-49
 #include <QElapsedTimer> //flex native vita-49
-#include <QHash>         //flex native vita-49
-#include <QStringList>   //flex native vita-49
+//#include <QHash>         //flex native vita-49
+//#include <QStringList>   //flex native vita-49
 //----- end vita49 -----------------------------------------------
 
 class ThreadRefr : public QThread
@@ -82,14 +82,12 @@ private:
 };
 
 //----- vita49 ---------------------------------------------------
-// ---------------------------------------------------------------- flex native vita-49
-//
 // Hooks for the rest of MSHV.  All are safe to call at any time, on any
 // rig model; they answer "idle" / false / empty until the Flex backend is up.
 // Audio comes and goes through the same seam the TCI client uses:
 // _SetRxAudioTci_() for receive, _SetTxAudioTci_() for transmit (which hands
 // the block to _SetTxAudioFlex_() when Flex owns the output device).
-//extern bool        _SetTxAudioFlex_(int *raw);
+extern bool        _SetTxAudioFlex_(int *raw);
 extern bool        _FlexVitaRxActive_();
 extern bool        _FlexVitaTxActive_();
 extern QString     _FlexVitaStatus_();
@@ -167,17 +165,21 @@ public slots:
     void SetRxStream(uint);             // DAX RX stream id; 0 stops receive
     void SetTxStream(uint);             // DAX TX stream id; 0 = TX torn down
     void SetTxKeyed(bool);              // PTT: stream audio only while keyed
+    void SetHandle(uint);               // client handle; starts the udp_register keep-alive, 0 stops it
     void Reset();
 
 private slots:
     void ReadAudio();
     void SendTxPacket();
+    void SendRegister();
 
 private:
     bool ParseVita(const char *data, int len, int *payload_offset, int *payload_bytes);
 
     QUdpSocket   *audio_;
     QTimer       *tx_timer_;
+    QTimer       *reg_timer_;
+    quint32       handle_;
     QHostAddress  radio_addr_;
     quint32       rx_stream_;
     quint32       tx_stream_;
@@ -220,7 +222,6 @@ private slots:
     void wTextMessageReceived(const QString &);//tci
     void SetTciTxOnRX2();//tci
     void SetTciSelect(int,int,bool);//tci
-    
 	//----- vita49 ---------------------------------------------------    
     void VitaTimeout();//flex native vita-49
     void VitaQuit();//flex native vita-49: release the radio on the way out
@@ -232,6 +233,7 @@ private slots:
     //void onError(QAbstractSocket::SocketError errorCode);//tci
 
 private:
+	int cretr_nt;
 	QString GetModeStr(QString);
 	QString GetModeStrKenwood(QChar);
     QString s_nethost;
@@ -278,9 +280,18 @@ private:
 	bool isMyTCICommand(QString);//tci
 	void SetTciStrtStopAudio(bool);
 	
-	//----- vita49 --------------------------------------------------- 	
+	//----- vita49 --------------------------------------------------- 
+	void VitaCreate();
+	void VitaDestroy();	
+	void VitaDisconnect();
 	int vita_rx;//flex native vita-49: RX DAX channel, 0 = off
 	bool vita_tx;//flex native vita-49: TX enabled
+	void SetVitaSelect(int,bool);
+	void VitaReadNet(QByteArray,QString &);
+	void VitaStartTimer();
+	void VitaSetPTTON();
+	void VitaSetPTTOFF();
+	void SetVitaLastFreq(unsigned long long); 
 	//flex native vita-49: control on `socket` (one API session with the CAT),
 	//UDP audio in vita_ on vThread.  See the block in network.cpp.
 	void UpdateFlexVita();

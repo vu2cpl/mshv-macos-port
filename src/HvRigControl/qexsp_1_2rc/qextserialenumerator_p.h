@@ -45,6 +45,24 @@
 
 #include "qextserialenumerator.h"
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#ifdef Q_OS_WIN
+#ifndef WINVER
+#define WINVER 0x0A00
+#endif
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0A00
+#endif
+#ifndef NTDDI_VERSION
+#define NTDDI_VERSION 0x0A000006
+#endif
+#endif
+#endif
+
+//#define WINVER 0x0A00
+//#define NTDDI_VERSION 0x0A000006
+//#include <private/qiodevice_p.h>
+
 #ifdef Q_OS_WIN
 // needed for mingw to pull in appropriate dbt business...
 // probably a better way to do this

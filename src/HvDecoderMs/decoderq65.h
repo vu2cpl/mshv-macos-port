@@ -17,7 +17,7 @@
 #include <complex.h>
 #define complex		_Complex
 #include "../mac_complex_shim.h"
-#include "../Hv_Lib_fftw/fftw3.h"
+//#include "../Hv_Lib_fftw/fftw3.h"
 #include "../HvMsPlayer/libsound/HvGenQ65/gen_q65.h"
 #include "../HvMsPlayer/libsound/HvGenQ65/q65_subs.h"
 #include "decoderpom.h"

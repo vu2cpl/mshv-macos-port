@@ -27,15 +27,18 @@ HvTcpClient::HvTcpClient(QObject *parent) : QObject(parent)
 {
 	//stat_disp = 0;
     tray_once_agen = false;
+    test_acc = false;
+    //answer_check = false;
     socket = new QTcpSocket(this);
     connect(socket, SIGNAL(readyRead()), this, SLOT(readTelnet()));
     connect(socket, SIGNAL(connected()), this, SLOT(connected_s()));
     connect(socket, SIGNAL(disconnected()), this, SLOT(disconnected_s()));
+    //connect(socket, SIGNAL(stateChanged(QAbstractSocket::SocketState)), this, SLOT(StateChanged(QAbstractSocket::SocketState)));   
     s_pass = "";
     rx_login.setPattern("(login:|callsign:|login :|callsign :)");
-    rx_login.setCaseSensitivity(Qt::CaseInsensitive);
+    rx_login.setPatternOptions(QRegularExpression::CaseInsensitiveOption);//.setCaseSensitivity(Qt::CaseInsensitive);
     rx_passw.setPattern("(password:|password :)");
-    rx_passw.setCaseSensitivity(Qt::CaseInsensitive);
+    rx_passw.setPatternOptions(QRegularExpression::CaseInsensitiveOption);//.setCaseSensitivity(Qt::CaseInsensitive);
 }
 #include "../../pfx_sfx.h"
 bool HvTcpClient::is_pfx(QString s)
@@ -57,7 +60,7 @@ QString HvTcpClient::FindBaseCallRemAllSlash(QString str)
     if (str.contains("/"))
     {
         QStringList list_str = str.split("/");
-        if (list_str.count() >= 3) res = list_str.at(1);//more then 2 shlashes SP9/LZ2HV/QRP
+        if (list_str.size() >= 3) res = list_str.at(1);//more then 2 shlashes SP9/LZ2HV/QRP
         else
         {// only 2 count
             bool call_0 = false;
@@ -79,8 +82,8 @@ void HvTcpClient::Connect(QString host,QString port,QString login_name,QString p
     s_tcphost = host;
     s_tcpport = port;
     s_login_name = FindBaseCallRemAllSlash(login_name);
-    s_pass = pas;
-    connectToHost();
+    s_pass = pas; //qDebug()<<"Extern -> connectToHost="<<s_tcphost<<s_tcpport<<s_login_name<<socket->state()<<tray_once_agen;
+    connectToHost(); 
 }
 /*void HvTcpClient::SetData(QString data)
 {
@@ -92,6 +95,7 @@ void HvTcpClient::connected_s()
     //emit ConectionInfo("<font color='#00b300'>"+tr("Connected to")+" "+s_tcphost+" "+tr("and logged in as")+" "+s_login_name+"</font>");
     //stat_disp = 0;
     emit ConectionInfo("<font color='#00b300'>"+tr("Connected to")+" "+s_tcphost+"</font>");
+    //qDebug()<<"connected_s=";
 }
 void HvTcpClient::disconnected_s()
 {
@@ -99,51 +103,77 @@ void HvTcpClient::disconnected_s()
     emit ConectionInfo("<font color='red'>"+tr("Disconnected")+itcp_call_err+"</font>");
     if (tray_once_agen)
     {
-        tray_once_agen = false;
-        connectToHost();
-    }//qDebug()<<"disconnected_s=";
+        tray_once_agen = false; //qDebug()<<"If Discon -> connectToHost="<<socket->state();
+        QTimer::singleShot(1000, this, SLOT(connectToHost()));//2.76.8 connectToHost();
+    } //qDebug()<<"disconnected_s=real";
 }
 void HvTcpClient::DisconectOnly()
 {
 	//stat_disp = 0;
     if (socket->state() == QAbstractSocket::ConnectedState)
     {
-        writeData("bye"); //qDebug()<<"DisconectOnly=";
-    }
+        writeData("bye"); //qDebug()<<"DisconectOnly=bye"<<writeData("bye");
+    }    
 }
+/*void HvTcpClient::StateChanged(QAbstractSocket::SocketState e)
+{
+	qDebug()<<e;
+	//if (e == QAbstractSocket::UnconnectedState) socket->disconnectFromHost();
+}*/
+/*void HvTcpClient::NoAnswerCheck()
+{
+	if (!answer_check)
+	{
+		if (socket->state() == QAbstractSocket::ConnectedState)
+		{
+			writeData("bye");
+			socket->disconnectFromHost();
+		}
+	}
+}*/
 void HvTcpClient::connectToHost()
 {
 	//stat_disp = 0;
     if (socket->state() == QAbstractSocket::ConnectedState)
     {
-        writeData("bye");
-        tray_once_agen = true; //qDebug()<<"Disconnect="<<s_tcphost<<s_tcpport<<s_login_name<<tray_once_agen;
+        writeData("bye"); //if (!writeData("bye")) socket->disconnectFromHost();
+        tray_once_agen = true; //qDebug()<<"Disconnect=bay --> NEW Host="<<s_tcphost<<s_tcpport<<s_login_name<<tray_once_agen;
         return;
-    } //qDebug()<<"connectToHost="<<s_tcphost<<s_tcpport<<s_login_name<<tray_once_agen;
+    } //qDebug()<<"connectToHost="<<s_tcphost<<s_tcpport<<s_login_name<<tray_once_agen<<socket->state()<<tray_once_agen;
     int p1 = s_tcpport.toInt();
     socket->connectToHost(s_tcphost, p1);
-    socket->waitForConnected(350);//importent for TCP hv
+    socket->waitForConnected(450);//importent for TCP hv
+    //QTimer::singleShot(8000, this, SLOT(NoAnswerCheck()));
+    //answer_check = false;
 }
+void HvTcpClient::TestAccess()
+{
+	test_acc = true;
+	writeData("talk "+s_login_name+" test");
+}	
 void HvTcpClient::readTelnet()
 {
 	static uint8_t stat_disp = 0;
 	//if (stat_disp > 10) return;	//end refresh read
     QByteArray ba = socket->readAll();
     QString itcptxt = ba.data();
+    if (itcptxt.isEmpty()) return;
     itcptxt.remove("\r");
     itcptxt.remove("\n");
-    itcptxt.remove("\007");
-	//if (itcptxt.startsWith("DX de")) return;
+    itcptxt.remove("\007");//<-bell
+ 	//printf("%s\n",qPrintable(ba.data())); printf("------------- RX MSG END ---------------\n");
+    if (itcptxt.isEmpty()) return;
+    //answer_check = true;	
+	if (itcptxt.startsWith("DX de")) return;//2.76.8 no need to read this messages in MSHV
     //login: LZ2HV/P Sorry LZ2HV/P is an invalid callsign
     if (itcptxt.contains("invalid callsign")) itcp_call_err = " "+s_login_name+" is an invalid callsign";        
     else itcp_call_err="";
-    //itcptxt= "callsign:"; 
-    //printf("%s\n",qPrintable(ba.data())); printf("------------- RX MSG END ---------------\n");  
+    //itcptxt= "callsign:";
     if (itcptxt.contains(rx_login))//if ((itcptxt.contains("login",Qt::CaseInsensitive) || itcptxt.contains("callsign",Qt::CaseInsensitive)) && itcptxt.contains(":"))
     {
     	writeData(s_login_name); //printf("   --MSHV SEND login Call-->%s\n",qPrintable(s_login_name));
     	stat_disp = 1;               	
-   	} 	
+   	}
    	if (itcptxt.contains(rx_passw))//if (itcptxt.contains("password",Qt::CaseInsensitive) && itcptxt.contains(":"))
     {
     	writeData(s_pass); //printf("   --MSHV SEND Password-->%s\n",qPrintable(s_pass));
@@ -152,19 +182,67 @@ void HvTcpClient::readTelnet()
    	//LZ2HV\n Hello Unknown Name.<-for this exception  stop-> itcptxt.contains("Hello "+s_login_name) 
    	if (itcptxt.contains("Hello ",Qt::CaseInsensitive) && itcptxt.contains(s_login_name,Qt::CaseInsensitive))
    	{
-   		//if (itcptxt.contains("not registered",Qt::CaseInsensitive) stat_disp == 1;
    		QString sci = "<font color='#00b300'>"+tr("Connected to")+" "+s_tcphost+" "+tr("and logged in as")+" "+s_login_name;
    		if (stat_disp == 1) 
    		{
    			//stat_disp = 6;//end refresh read after 4 reads
-   			emit ConectionInfo(sci+"</font>");   			
+   			emit ConectionInfo(sci+"</font>");
+   			QTimer::singleShot(1000, this, SLOT(TestAccess()));
   		} 
    		if (stat_disp == 2)
    		{   			
    			//stat_disp = 6;//end refresh read after 4 reads
-			emit ConectionInfo(sci+" "+tr("Registered")+"</font>");   			
-  		}		
+			emit ConectionInfo(sci+" "+tr("Registered")+"</font>");
+  		} 			
   	} 
+  	//Sorry, you need to be registered (SP G1TLH to register)
+  	if (itcptxt.contains("Sorry, you need to be registered",Qt::CaseInsensitive))
+  	{
+  		if (test_acc)
+  		{
+  			QString sci = "<font color='#00b300'>"+tr("Connected to")+" "+s_tcphost+" "+tr("and logged in as")+
+							" "+s_login_name+"<font color='red'> Read Only Access</font></font>";
+  			emit ConectionInfo(sci);
+  			test_acc = false;
+ 		}
+ 		else
+ 		{
+ 			test_acc = false;//<div align='center'>Line 1<br>Line 2</div> <p style='text-align: center;'> <div style='margin: 5px 5px;'>
+  			QString s1 = " MSHV\n --- "+s_tcphost+"  -  Information: ---\n";
+        	s1.append(ba.data());
+        	s1.remove("\r");
+        	if (s1.endsWith('\n')) s1 = s1.mid(0,s1.size()-1);
+  			emit EmitTelNetError(s1); 				
+		}
+ 	}
+ 	//Sorry LZ2HV but you are already connected to 3 other nodes (on DO5SSB-2,I3ITX-6,IZ7AUH-6)
+ 	if (itcptxt.contains("Sorry "+s_login_name+" but you are already connected",Qt::CaseInsensitive))
+ 	{
+ 		QString sci = "<font color='red'>Sorry "+s_login_name+" already connected to other nodes</font>";
+  		emit ConectionInfo(sci);
+	}
+	//Sorry LZ2HV you are connected to me on another port
+	if (itcptxt.contains("Sorry "+s_login_name+" you are connected to me on another port",Qt::CaseInsensitive))
+	{
+		QString sci = "<font color='red'>Sorry "+s_login_name+" you are connected to me on another port</font>";
+		emit ConectionInfo(sci);
+	}
+	//new_channel nextlogin LZ2HV on 194.141.64.2 is not allowed to login for another 129 secs, disconnected
+	if (itcptxt.contains("is not allowed to login for another",Qt::CaseInsensitive) && itcptxt.contains(s_login_name,Qt::CaseInsensitive))
+	{
+		int ierr = itcptxt.indexOf("is not allowed to login for another");
+		if (ierr>-1)
+		{
+			QString sci = "<font color='red'>"+s_login_name+" "+itcptxt.mid(ierr,itcptxt.size()-ierr)+"</font>";		
+			emit ConectionInfo(sci);			
+		}
+	}
+	//Error on connect to 127.0.0.1 port 27754 (111)
+	if (itcptxt.contains("Error on connect to",Qt::CaseInsensitive))
+	{
+		QString sci = "<font color='red'>"+itcptxt+"</font>";
+		emit ConectionInfo(sci);
+	}
   	//if (stat_disp >= 6) stat_disp++; 
   	//qDebug()<<"stat_disp="<<stat_disp;  	    		 	    
     /*switch (socket->state ())
@@ -205,8 +283,8 @@ bool HvTcpClient::writeData(QString str)
         //socket->write(IntToArray(data.size())); //write size of data
         socket->write(data); //write the data itself
         //socket->write(result.toLocal8Bit());
-        //qDebug()<<"close"<<socket->readAll();
-        return socket->waitForBytesWritten(300); //500
+  		//qDebug()<<"data=------------------------->"<<data;
+        return socket->waitForBytesWritten(350); //500
     }
     else return false;
 }
@@ -234,10 +312,10 @@ SpotDialog::SpotDialog(bool indsty,QWidget * parent)
     //le_my_loc->setMaximumWidth(220);
 
     le_freq = new HvInLe("freq", tr("Frequency In")+" kHz:",indsty);
-    //QRegExp rx("[0-9]*");
-    QRegExp rx("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
+    //QRegularExpression rx("[0-9]*");
+    QRegularExpression rx("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
 
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     le_freq->SetValidatorHv(validator);// only digits
     le_freq->setMinimumWidth(126);
     le_freq->setMaxLength(9);
@@ -359,8 +437,8 @@ SpotDialog::SpotDialog(bool indsty,QWidget * parent)
     connect(le_dx_loc, SIGNAL(EmitSndCheck(QString)), this, SLOT(InfoChanged(QString)));
     //connect(le_my_loc, SIGNAL(SndCheck(QString)), this, SLOT(InfoChanged(QString)));
 
-    connect(Cb_prop, SIGNAL(currentIndexChanged(QString)), this, SLOT(InfoChanged(QString)));
-    connect(Cb_prop, SIGNAL(currentIndexChanged(QString)), this, SLOT(PropChanged(QString)));//for set fokus
+    connect(Cb_prop, SIGNAL(currentTextChanged(QString)), this, SLOT(InfoChanged(QString)));
+    connect(Cb_prop, SIGNAL(currentTextChanged(QString)), this, SLOT(PropChanged(QString)));//for set fokus
 
     connect(b_recon_host, SIGNAL(released()), this, SIGNAL(EmitReconnect()));
 
@@ -417,7 +495,7 @@ void SpotDialog::Check(QString s_type)
 {
     if (s_type == "call")
     {
-        //if (le_dx_call->getText().count()>1)
+        //if (le_dx_call->getText().size()>1)
         if (THvQthLoc.isValidCallsign(le_dx_call->getText()))
         {
             le_dx_call->setError(false);
@@ -559,8 +637,8 @@ void SpotDialog::SetTcpconInfo(QString str)
 void SpotDialog::CheckForWalidSpot(QString)
 {
     if (l_tcpcon_info->text().contains(tr("Connected to"))
-            && le_dx_call->getText().count()>2 && le_my_call->getText().count()>2
-            && le_freq->getText().toLongLong()>99) //here in khz min is 100khz  le_freq->getText().count()>2
+            && le_dx_call->getText().size()>2 && le_my_call->getText().size()>2
+            && le_freq->getText().toLongLong()>99) //here in khz min is 100khz  le_freq->getText().size()>2
         b_send_spot->setEnabled(true);
     else
         b_send_spot->setEnabled(false);
@@ -1120,7 +1198,7 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     connect(TCPServer, SIGNAL(textChanged(QString)), this, SLOT(TCPServPortChanged(QString)));
     connect(TCPPort, SIGNAL(textChanged(QString)), this, SLOT(TCPServPortChanged(QString)));
 #endif
-    connect(Cb_telnet, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbTelnetChanged(QString)));
+    connect(Cb_telnet, SIGNAL(currentTextChanged(QString)), this, SLOT(CbTelnetChanged(QString)));
     /////////////END TCP///////////////////////////////////////////
     QGroupBox *GB_udp_broad_settings = new QGroupBox(tr("UDP Broadcast Settings")+":");   //Network Services:
     QVBoxLayout *V_udp = new QVBoxLayout();
@@ -1563,7 +1641,7 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     //LeSFoxServer->setEnabled(false);
     LeOtpPort->setText("443");//443 80
     LeOtpPort->setEnabled(false);
-    connect(CbOTPServers,SIGNAL(currentIndexChanged(QString)),this,SLOT(CbOTPServersChanged(QString)));       
+    connect(CbOTPServers,SIGNAL(currentTextChanged(QString)),this,SLOT(CbOTPServersChanged(QString)));       
     connect(cb_otp_key,SIGNAL(toggled(bool)),this,SLOT(cb_otp_key_toggled()));
     //connect(cb_otp_mamd_key,SIGNAL(toggled(bool)),this,SLOT(cb_otp_key_toggled()));
     connect(LeOtpKey,SIGNAL(textEdited(QString)),this,SLOT(LeOtpKeyEdited(QString)));
@@ -1667,6 +1745,7 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
 
     TelnetClient = new HvTcpClient();
     connect(TelnetClient, SIGNAL(ConectionInfo(QString)), this, SLOT(SetConectionTcpInfo(QString)));
+    connect(TelnetClient, SIGNAL(EmitTelNetError(QString)), this, SLOT(SetTelNetError(QString)));
     //qDebug()<<"Time===========================";
 
     if (!inst.isEmpty()) inst = " -"+inst;
@@ -1681,6 +1760,7 @@ RadioAndNetW::RadioAndNetW(QString inst,QString path,bool indsty,int x,int y,QWi
     connect(m_messageClientBroad, SIGNAL(error(QString)), this, SLOT(networkErrorUDPBrodcast(QString)));
     connect(m_messageClientBroad, SIGNAL(replay()), this, SLOT(replayDecodes()));
     connect(m_messageClientBroad, SIGNAL(reply_clr(QStringList)), this, SLOT(set_reply_clr(QStringList)));
+    connect(m_messageClientBroad, SIGNAL(configure(QStringList)), this, SLOT(set_configure(QStringList)));
     connect(m_messageClientBroad, SIGNAL(halt_tx(bool)), this, SLOT(set_halt_tx(bool)));
     connect(m_messageClientBroad, SIGNAL(ConectionInfo(QString)), this, SLOT(ConectionInfoBroad(QString)));
     connect(cb_udp_broad_log_qso, SIGNAL(toggled(bool)), this, SLOT(StartStopUdpBroad(bool)));
@@ -1804,7 +1884,7 @@ bool RadioAndNetW::isUnsafe(QChar compareChar)
         };
     bool bcharfound = false;
     QChar tmpsafeChar;
-    for (int ichar_pos = 0; ichar_pos < c_c; ++ichar_pos) //m_strLen = csUnsafeString.count();
+    for (int ichar_pos = 0; ichar_pos < c_c; ++ichar_pos) //m_strLen = csUnsafeString.size();
     {
         tmpsafeChar = csUnsafe[ichar_pos]; //qDebug()<<csUnsafeString[ichar_pos];
         if (tmpsafeChar == compareChar)
@@ -1837,9 +1917,9 @@ QString RadioAndNetW::decToHex(QChar num, int radix)
         csTmp = hexVals[temp];
     }
     csTmp += hexVals[num_char];
-    if (csTmp.count() < 2) csTmp += '0';
+    if (csTmp.size() < 2) csTmp += '0';
     QString strdecToHex; // Reverse the String
-    for (int i = csTmp.count()-1; i >= 0; --i) strdecToHex.append(csTmp.at(i));
+    for (int i = csTmp.size()-1; i >= 0; --i) strdecToHex.append(csTmp.at(i));
     return strdecToHex;
 }
 QString RadioAndNetW::convert(QChar val)
@@ -1854,7 +1934,7 @@ QString RadioAndNetW::URLEncode(QString strEncode)
     QString  strSrc;
     QString  strDest;
     strSrc = strEncode;
-    for (int i = 0; i < strSrc.count(); ++i)
+    for (int i = 0; i < strSrc.size(); ++i)
     {
         QChar ch = strSrc[i];
         if (!isUnsafe(ch)) strDest += ch;// Safe Character
@@ -1972,7 +2052,7 @@ void RadioAndNetW::ParseOtpMsg(QString sba,uint8_t id)
     for (int i = 0; i < otp_pos_ch_writ; ++i)
     {
         QString call0 = otp_all_data[i].call;
-        for (int j = 0; j < l0.count(); ++j)
+        for (int j = 0; j < l0.size(); ++j)
         {
             if (l0.at(j)==call0)
             {
@@ -2011,12 +2091,12 @@ void RadioAndNetW::readOtp()
     */
     QByteArray ba = socet_tcp_otp->readAll();
     QString sba = QString(ba.data());
-    //if (sba.count()<1) return;//2.76.5
+    //if (sba.size()<1) return;//2.76.5
     int ibeg = sba.indexOf("\r\n\r\n");
-    int csba = (sba.count()-(ibeg+4)); //qDebug()<<sba;
-    if (ibeg>-1 && csba>0)//2.77 //if (ibeg>-1 && sba.count()>5)//2.77 
+    int csba = (sba.size()-(ibeg+4)); //qDebug()<<sba;
+    if (ibeg>-1 && csba>0)//2.77 //if (ibeg>-1 && sba.size()>5)//2.77 
     {        
-        sba = sba.mid(ibeg+4,csba); //qDebug()<<"INDEX="<<sba;//sba = sba.mid(ibeg+4,sba.count()-(ibeg+4));
+        sba = sba.mid(ibeg+4,csba); //qDebug()<<"INDEX="<<sba;//sba = sba.mid(ibeg+4,sba.size()-(ibeg+4));
         if		(sba.contains(" VERIFIED")) ParseOtpMsg(sba,1);
         else if (sba.contains(" INVALID"))  ParseOtpMsg(sba,2);
 #if defined _TEST_OTP_        
@@ -2102,7 +2182,7 @@ void RadioAndNetW::SendOtpCheck(QString s)
     //{
     //s = "101200 $VERIFY$ K1JT 958844 751";//20250108 		101200 	958844  HH2AA K1JT
     QStringList l = s.split(" "); //qDebug()<<l;//"173730 $VERIFY$ LZ2HV 477064 751"
-    if (l.count()<5) return;
+    if (l.size()<5) return;
     if (l.at(3)=="000000") return;		//no check 000000 code
     if (l.at(2).contains("...")) return;//no check <...>
     if (otp_pos_ch_writ > MAXOTPCHECK) return; //qDebug()<<l;
@@ -2147,20 +2227,20 @@ void RadioAndNetW::readEQSL()
     QString sba = QString(ba.data());
     int ice = 0;
     int icb = sba.indexOf("\r\n\r\n");
-    if (icb>-1) sba = sba.mid(icb+4,sba.count()-(icb+4));
+    if (icb>-1) sba = sba.mid(icb+4,sba.size()-(icb+4));
     else sba = "";
     if (sba.contains("Error")) //if (sba.contains("Result: 1 out of 1 records added")) eqsl_err_flag = false;
     {
         icb = sba.indexOf("Error");
         ice = sba.indexOf("\r\n",icb);
-        if (ice<icb) ice = sba.count();
-        eqsl_error_str = sba.mid(icb,ice-icb);  //sba.mid(icb,sba.count()-icb);
+        if (ice<icb) ice = sba.size();
+        eqsl_error_str = sba.mid(icb,ice-icb);  //sba.mid(icb,sba.size()-icb);
     }
     else if (sba.contains("Warning"))
     {
         icb = sba.indexOf("Warning");
         ice = sba.indexOf("\r\n",icb);
-        if (ice<icb) ice = sba.count();
+        if (ice<icb) ice = sba.size();
         eqsl_error_str = sba.mid(icb,ice-icb);
         eqsl_error_str.remove("<BR>");
     }
@@ -2168,7 +2248,7 @@ void RadioAndNetW::readEQSL()
     {
     	 icb = sba.indexOf("Caution"); 
     	 ice = sba.indexOf("\r\n",icb);
-    	 if (ice<icb) ice = sba.count();
+    	 if (ice<icb) ice = sba.size();
     	 eqsl_error_str = sba.mid(icb,ice-icb);  
     	 eqsl_error_str.remove("<BR>");	
     }*/
@@ -2216,7 +2296,7 @@ void RadioAndNetW::UplEQSLAdif()
             adiftrim.remove(adiftrim.size()-1,1);//remove last \n  //adiftrim = adiftrim.trimmed();
             QString s = LeEQSLmsg->text();
             s = s.trimmed();
-            if (!s.isEmpty()) adiftrim.insert(adiftrim.count()-5,"<QSLMSG:"+QString("%1").arg(s.count())+">"+s);//<EOR>
+            if (!s.isEmpty()) adiftrim.insert(adiftrim.size()-5,"<QSLMSG:"+QString("%1").arg(s.size())+">"+s);//<EOR>
             QByteArray res = "POST /"+LeEQSLPost->text().toUtf8()+" HTTP/1.1\r\n";
             res.append("Host: "+LeEQSLServer->text().toUtf8()+"\r\n");
             QString tmp = "User-Agent: MSHV/"+QString(VER_MS)+"\r\n";
@@ -2225,16 +2305,16 @@ void RadioAndNetW::UplEQSLAdif()
             res.append("Content-Type: application/x-www-form-urlencoded\r\n");
             tmp = "<ADIF_VER:5>3.1.0<PROGRAMID:4>MSHV";
             s = LeEQSLUser->text();
-            tmp.append("<EQSL_USER:"+QString("%1").arg(s.count())+">"+s);
+            tmp.append("<EQSL_USER:"+QString("%1").arg(s.size())+">"+s);
             s = LeEQSLPass->text();
-            tmp.append("<EQSL_PSWD:"+QString("%1").arg(s.count())+">"+s+"<EOH>\n");
+            tmp.append("<EQSL_PSWD:"+QString("%1").arg(s.size())+">"+s+"<EOH>\n");
             s = LeEQSLQTHNick->text();
-            tmp.append("<APP_EQSL_QTH_NICKNAME:"+QString("%1").arg(s.count())+">"+s); //qDebug()<<tmp+adiftrim;
+            tmp.append("<APP_EQSL_QTH_NICKNAME:"+QString("%1").arg(s.size())+">"+s); //qDebug()<<tmp+adiftrim;
             QString cnt = "ADIFData="+URLEncode(tmp+adiftrim);
             //cnt = "ADIFData="+URLEncode("<ADIF_VER:5>3.1.0<PROGRAMID:4>MSHV<EOH>"+adiftrim);
             //cnt.append("&EQSL_USER="+LeEQSLUser->text().toUtf8());
             //cnt.append("&EQSL_PSWD="+LeEQSLPass->text().toUtf8());
-            tmp = "Content-Length: "+QString("%1").arg(cnt.count());
+            tmp = "Content-Length: "+QString("%1").arg(cnt.size());
             res.append(tmp.toUtf8());
             tmp = "\r\n\r\n"+cnt;
             res.append(tmp.toUtf8()); //qDebug()<<res.data();
@@ -2317,14 +2397,14 @@ void RadioAndNetW::readQRZLog()
     QByteArray ba = socet_tcp_qrzlog->readAll();
     QString sba = QString(ba.data());
     int icb = sba.indexOf("\r\n\r\n");
-    if (icb>-1) sba = sba.mid(icb+4,sba.count()-(icb+4));
+    if (icb>-1) sba = sba.mid(icb+4,sba.size()-(icb+4));
     else sba = "";
     if (sba.contains("RESULT=OK")) qrz_err_flag = false;
     else if (sba.contains("REASON="))
     {
         if (sba.contains("duplicate")) qrz_err_flag = false;
         icb = sba.indexOf("REASON=");
-        qrz_error_str = sba.mid(icb,sba.count()-icb);
+        qrz_error_str = sba.mid(icb,sba.size()-icb);
         //int ice = sba.indexOf("\n",icb+7);
         //if (ice>icb) qrz_error_str = sba.mid(icb,ice-icb);
         //else qrz_error_str = "Unknown Error";
@@ -2381,7 +2461,7 @@ void RadioAndNetW::UplQRZLogAdif()
             cnt.append("&action=insert");
             //cnt.append("&action=status");
             cnt.append("&adif="+URLEncode("<PROGRAMID:4>MSHV<EOH>"+adiftrim));
-            tmp = "Content-Length: "+QString("%1").arg(cnt.count());
+            tmp = "Content-Length: "+QString("%1").arg(cnt.size());
             res.append(tmp.toUtf8());
             tmp = "\r\n\r\n"+cnt;
             res.append(tmp.toUtf8());
@@ -2463,7 +2543,7 @@ void RadioAndNetW::readClubLog()
     if (icb>-1 && ice>icb) sba = sba.mid((icb+2),ice-(icb+2));
     else sba = "";
     /*//other read method
-    QString sbb = sba.mid(ic+4,sba.count()-(ic+4));
+    QString sbb = sba.mid(ic+4,sba.size()-(ic+4));
     QStringList l = sbb.split("\r\n"); 
     l << "0" << "ERROR";
     QString s0 = l.at(0);
@@ -2497,7 +2577,7 @@ void RadioAndNetW::CheckClubLogError(int b,int e)
         QTextStream out(&file);
         QString verr  = (QString)VER_MS;
         QString headd = (QString)APP_NAME+" ADIF Export\n<ADIF_VER:5>3.1.0\n<PROGRAMID:4>MSHV\n"
-                        "<PROGRAMVERSION:"+QString("%1").arg(verr.count())+">"+verr+"\n<EOH>\n";
+                        "<PROGRAMVERSION:"+QString("%1").arg(verr.size())+">"+verr+"\n<EOH>\n";
         //if (file.size()>8192)
         if (file.size()>5333450) //2666725~10000-QSOs 5333450~20000-QSOs 10666900~40000-QSOs, 21333800~80000-QSOs
         {
@@ -2512,7 +2592,7 @@ void RadioAndNetW::CheckClubLogError(int b,int e)
             if (!filew.open(QIODevice::WriteOnly | QIODevice::Text)) return;
             QTextStream outw(&filew);
             outw << headd;// 5=count head
-            for (int z = 5+((lst0.count()-5)/4); z < lst0.count(); ++z) outw << lst0.at(z) << "\n";
+            for (int z = 5+((lst0.size()-5)/4); z < lst0.size(); ++z) outw << lst0.at(z) << "\n";
             for (int x=b;  x <= e; ++x) outw << clublog_adif_arr[x];
             //qDebug()<<"Save="<<b<<e<<"WriteOnly";
             filew.close();
@@ -2585,7 +2665,7 @@ void RadioAndNetW::UplClubLogAdif()
                 cnt.append("&callsign="+LClubLogCall->text());
                 cnt.append("&password="+LeClubLogPass->text());
                 cnt.append("&api="+_kkwe2_);
-                tmp = "Content-Length: "+QString("%1").arg(cnt.count());
+                tmp = "Content-Length: "+QString("%1").arg(cnt.size());
                 res.append(tmp.toUtf8());
                 tmp = "\r\n\r\n"+cnt;
                 res.append(tmp.toUtf8());
@@ -2625,7 +2705,7 @@ void RadioAndNetW::UplClubLogAdif()
                 cntf.append("Content-Type: application/octet-stream\r\n\r\n");
                 cntf.append("<PROGRAMID:4>MSHV<EOH>\r\n"+cl_upload_file_+"\r\n\r\n");
                 cntf.append("--"+bound+"--");
-                tmpf = "Content-Length: "+QString("%1").arg(cntf.count());
+                tmpf = "Content-Length: "+QString("%1").arg(cntf.size());
                 resf.append(tmpf.toUtf8()+"\r\n");
                 resf.append("Content-Type: multipart/form-data; boundary="+bound);
                 resf.append("\r\n\r\n"+cntf);
@@ -2935,12 +3015,12 @@ void RadioAndNetW::SetDefaultFreqsActType(int id)
                    "<strong> - "+s_cont_name[id]+" -</strong></p>";
     if (!ft4_s.isEmpty())
     {
-        ft4_s = ft4_s.mid(0,ft4_s.count()-2);//remove last ", "
+        ft4_s = ft4_s.mid(0,ft4_s.size()-2);//remove last ", "
         tsts.append("<div>FT4: ( "+ft4_s+" )</div>");
     }
     if (!ft8_s.isEmpty())
     {
-        ft8_s = ft8_s.mid(0,ft8_s.count()-2);//remove last ", "
+        ft8_s = ft8_s.mid(0,ft8_s.size()-2);//remove last ", "
         tsts.append("<div>FT8: ( "+ft8_s+" )</div>");
     }
     QMessageBox::information(this,"MSHV",tsts,QMessageBox::Close);
@@ -2992,8 +3072,8 @@ void RadioAndNetW::AddUserBandBut()
     QLineEdit *le_frq  = new QLineEdit();
     QLineEdit *le_min  = new QLineEdit();
     QLineEdit *le_max  = new QLineEdit();
-    QRegExp rxd("^[0-9]*$");
-    QValidator *vd = new QRegExpValidator(rxd,&d);
+    QRegularExpression rxd("^[0-9]*$");// Qt 6 has no QRegExp; QRegularExpressionValidator exists since Qt 5.1
+    QValidator *vd = new QRegularExpressionValidator(rxd,&d);
     le_frq->setValidator(vd);
     le_min->setValidator(vd);
     le_max->setValidator(vd);
@@ -3206,10 +3286,10 @@ void RadioAndNetW::ReadTelnetList(QString path)
 void RadioAndNetW::CbTelnetChanged(QString s)
 {
     QStringList list_t = s.split(",");
-    if (list_t.count()==2)
+    if (list_t.size()==2)
     {
         QStringList list_a = list_t[1].split(":");
-        if (list_a.count()==2)
+        if (list_a.size()==2)
         {
             TCPServer->setText(list_a[0]);
             TCPPort->setText(list_a[1]);
@@ -3237,10 +3317,8 @@ void RadioAndNetW::ConDiscon()
         tcp_conect_stat = true;
     }
 
-    if (tcp_conect_stat)
-        TCPServPortChanged("d");
-    else
-        TelnetClient->DisconectOnly();
+    if (tcp_conect_stat) TCPServPortChanged("d");
+    else TelnetClient->DisconectOnly();
 }
 void RadioAndNetW::TCPServPortChanged(QString)
 {
@@ -3274,6 +3352,13 @@ void RadioAndNetW::SetConectionTcpInfo(QString s)
         pb_tcp_conect->setText(tr("Press To Disconnect"));
         tcp_conect_stat = true;
     }
+}
+void RadioAndNetW::SetTelNetError(QString s0)
+{
+	static QString s = s0;
+	QPoint post = w_parent->mapToGlobal(QPoint(0,0));
+	post+=QPoint(w_parent->width()/2-160,(-w_parent->pos().y()+50));
+	QToolTip::showText(post,s,this,rect(),8000);
 }
 void RadioAndNetW::SetConectionInfo(QString s)
 {
@@ -3461,7 +3546,7 @@ void RadioAndNetW::SetModeForFreqFromMode(int i)
     s_mode_str_for_ferq = mode;
     if (s_mode=="FT8" || s_mode=="FT4" || s_mode=="FT2" || s_mode=="MSK144" || s_mode=="MSKMS") f_mods_accept_cmd = true;
     else f_mods_accept_cmd = false;
-    SendStatus(8);//qDebug()<<"Mode=8"<<s<<s_smode<<mode<<f_mods_accept_cmd;
+    SendStatus(8); //qDebug()<<"Mode=8"<<s<<s_smode<<mode<<f_mods_accept_cmd<<s_mode;
     if (cb_wr_status->isChecked()) write_status_timer->start(400);
 }
 void RadioAndNetW::SetFreqGlobal(QString s)
@@ -3493,8 +3578,8 @@ void RadioAndNetW::FindFreqRadList(int id,QString &sfrq)
             //long long int frq0 = sfrq.toLongLong();//2.31 remove first zero 0.455.000
             //sfrq = QString("%1").arg(frq0);
             //if (id==0)
-			//qDebug()<<"FindFreqRadList="<<sfrq;//sfrq=sfrq.mid(0,sfrq.count()-3);//+"000" to KHz
-            if (id==1 || id==10) sfrq=sfrq.mid(0,sfrq.count()-3);//+"000" to KHz//id 0->to psk reporter 1->to dx clusters spot 10->empty to dx clusters spot                
+			//qDebug()<<"FindFreqRadList="<<sfrq;//sfrq=sfrq.mid(0,sfrq.size()-3);//+"000" to KHz
+            if (id==1 || id==10) sfrq=sfrq.mid(0,sfrq.size()-3);//+"000" to KHz//id 0->to psk reporter 1->to dx clusters spot 10->empty to dx clusters spot                
             break;
         }
     }
@@ -3539,7 +3624,7 @@ void RadioAndNetW::AddRemoteStation(QString hisCall,QString hisLoc,int frq_offse
         //psk_Reporter->addRemoteStation(hisCall,hisLoc,sfrq,mode,QString("%1").arg(snr),
         //QString::number(QDateTime::currentDateTimeUtc().t_oTime_t()));
         psk_Reporter->addRemoteStation(hisCall,hisLoc,sfrq,mode,snr,hhmmsspt);
-        //qDebug()<<"PskReporter"<<hisCall<<hisLoc<<QString::number(QDateTime::currentDateTimeUtc().toTime_t())<<sfrq<<snr<<mode;
+        //qDebug()<<"PskReporter"<<hisCall<<hisLoc<<QString::number(QDateTime::currentDateTimeUtc().toSecsSinceEpoch())<<sfrq<<snr<<mode;
     }
     else if (id==1)//id 0->to psk reporter 1->to dx clusters spot 10->empty to dx clusters spot
     {
@@ -3573,19 +3658,19 @@ QString RadioAndNetW::RemBegEndWSpaces(QString str)
 {
     QString s;
     /*int msg_count = 0;//2.64 stop
-    for (msg_count = str.count()-1; msg_count>=0; msg_count--)
+    for (msg_count = str.size()-1; msg_count>=0; msg_count--)
     {
         if (str.at(msg_count)!=' ')
             break;
     }
     s = str.mid(0,msg_count+1);
     msg_count = 0;
-    for (msg_count = 0; msg_count<s.count(); msg_count++)
+    for (msg_count = 0; msg_count<s.size(); msg_count++)
     {
         if (s.at(msg_count)!=' ')
             break;
     }
-    s = s.mid(msg_count,(s.count()-msg_count));*/
+    s = s.mid(msg_count,(s.size()-msg_count));*/
     s = str.trimmed();
     return s;
 }
@@ -3729,7 +3814,7 @@ void RadioAndNetW::ReconnectUdp2Broad()
 #endif
 void RadioAndNetW::SendAdifRecord(QString s)
 {
-    QString srem_lf = s.mid(0,s.count()-1); //remove -> \n
+    QString srem_lf = s.mid(0,s.size()-1); //remove -> \n
     if (cb_tcp_broad_log_adif->isChecked())
     {
         if (socet_tcp_broad->state() != QAbstractSocket::ConnectedState)
@@ -3740,7 +3825,7 @@ void RadioAndNetW::SendAdifRecord(QString s)
         }
         if (socet_tcp_broad->state() == QAbstractSocket::ConnectedState)
         {
-            QString sendd_ = ("<command:3>log<parameters:"+QString("%1").arg(srem_lf.count())+">"+srem_lf);
+            QString sendd_ = ("<command:3>log<parameters:"+QString("%1").arg(srem_lf.size())+">"+srem_lf);
             QByteArray data = sendd_.toUtf8(); //qDebug()<<"SendAdifRecord="<<sendd_;
             socet_tcp_broad->write(data);
         }
@@ -3827,6 +3912,38 @@ void RadioAndNetW::set_reply_clr(QStringList l)
     //qDebug()<<"f_mods_accept_cmd"<<f_mods_accept_cmd<<l;
     if (f_mods_accept_cmd || l.at(0)=="CLR") emit EmitUdpCmdDl(l);
 }
+void RadioAndNetW::set_configure(QStringList l)//2.76.7
+{
+	int imode = -1;
+	QString s = "";
+	QString m = l.at(0);
+	QString sm = l.at(1); //qDebug()<<" IN="<<m<<sm;
+	if (m.isEmpty() && sm.isEmpty()) return;
+	m = m.toUpper(); sm = sm.toUpper();	
+	if (m.startsWith("ISCAT") && m.indexOf('-')!=5) m.insert(5,'-');
+	if ((m=="JT65" || m=="Q65" || m=="ISCAT-") && sm.isEmpty())
+	{
+		if (s_smode.isEmpty()) s = m+"B";//l.replace(0,m+"B"); 
+		else s = m+s_smode;//l.replace(0,m+s_smode);			
+	}
+	else if (!m.isEmpty() && !sm.isEmpty()) s = m+sm;//l.replace(0,m+sm);
+	else s = m;//l.replace(0,m);
+	if (m.isEmpty()) 
+	{
+		if (s_mode=="ISCAT") s = s_mode+"-"+sm;//l.replace(0,s_mode+"-"+sm); 
+		else s = s_mode+sm;//l.replace(0,s_mode+sm);   
+	}
+	for (int i = 0; i < COUNT_MODE; ++i)
+    {
+    	if (s==ModeStr(i))
+    	{
+    		imode=i;
+    		break;
+   		}
+    } 
+    if (imode<0) return;  //qDebug()<<" OUT="<<imode<<" - "<<m<<sm;	qDebug()<<"-----------------";
+	emit EmitUdpConfigure(imode);
+}
 void RadioAndNetW::set_halt_tx(bool f)
 {
     //if (f_mods_accept_cmd)
@@ -3899,7 +4016,7 @@ void RadioAndNetW::DecodUpdTimer()
         bool fdec = false;
         if (pos_dec > 0) fdec = true; //2.61
         //if (id_activ_upd != 1 && pos_dec > 0)  qDebug()<<"error";
-        //qDebug()<<"START Status----------------------->"<<id_activ_upd<<s_dx_call<<s_dx_grid;
+        //qDebug()<<"START Status----------------------->"<<id_activ_upd<<s_dx_call<<s_dx_grid<<s_mode;
         quint64 frq = FREQ_GLOBAL.toLongLong();
         m_messageClientBroad->statusUPD(frq,s_mode,s_dx_call,s_report,s_mode,s_myCall,s_myLoc,s_dx_grid,fdec,s_smode,
                                         s_auto,s_tx,s_tx_msg);
@@ -4006,12 +4123,12 @@ void RadioAndNetW::SaveSettings()
         QString str = THvRadList->model.item(j, 3)->text();
         QStringList lstr = str.split("\n");
         str.clear(); //qDebug()<<lstr;
-        for (int x = 0;  x < lstr.count(); x++)
+        for (int x = 0;  x < lstr.size(); x++)
         {
             str.append(lstr.at(pos_mod_sav_frq[x]));
             str.remove(".");
             str.remove(",");
-            if (x<lstr.count()-1) str.append(";");
+            if (x<lstr.size()-1) str.append(";");
         }
         sada.append(str);
         if (j<THvRadList->model.rowCount()-1) sada.append("#");
@@ -4062,11 +4179,12 @@ void RadioAndNetW::SaveSettings()
 bool RadioAndNetW::isFindId(QString id,QString line,QString &res)
 {
     bool fres = false;
-    QRegExp rx;
+    QRegularExpression rx;
     rx.setPattern(id+"=\"?([^\"]*)\"?");
-    if (rx.indexIn(line) != -1)
+    QRegularExpressionMatch match = rx.match(line);
+    if (match.hasMatch())//if (rx.indexIn(line) != -1)
     {
-        res = rx.cap(1);
+        res = match.captured(1);
         fres = true;
     }
     return fres;
@@ -4107,7 +4225,6 @@ void RadioAndNetW::ReadSettings()
     while (!in.atEnd())
     {
         QString line = in.readLine();
-        //QRegExp rx;
 
         for (int i = 0; i < c_st_id; ++i)
         {
@@ -4139,7 +4256,7 @@ void RadioAndNetW::ReadSettings()
         for (int i=0; i<COUNT_BANDS; i++)
         {
             QString tstr = lsm[i];
-            for (int j=0; j<ls.count(); j++)
+            for (int j=0; j<ls.size(); j++)
             {
                 if (ls[j].contains(tstr))
                 {
@@ -4150,7 +4267,7 @@ void RadioAndNetW::ReadSettings()
                     QStringList lfrq_mod = frq_mod.split(";");
                     QString frq;
 
-                    if (lfrq_mod.count()!=COUNT_FREQ_MODES)
+                    if (lfrq_mod.size()!=COUNT_FREQ_MODES)
                     {
                         lfrq_mod.clear();//2.18 missed frq reset to default
                         for (int z=0; z<COUNT_FREQ_MODES; z++) lfrq_mod << "";
@@ -4163,7 +4280,7 @@ void RadioAndNetW::ReadSettings()
                         else
                         {
                             frq0 = lfrq_mod.at(pos_mod_rea_frq[x]);
-                            int k = frq0.count();
+                            int k = frq0.size();
                             k -= 3;
                             if (k>0)
                                 frq0.insert(k,".");//Hz 1.44
@@ -4198,7 +4315,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[9].isEmpty())
     {
         QStringList lsqa = st_res[9].split("#");
-        if (lsqa.count()>2)
+        if (lsqa.size()>2)
         {
             if (lsqa.at(0)=="1")
                 cb_udp_broad_log_qso->setChecked(true);
@@ -4211,7 +4328,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[11].isEmpty())
     {
         QStringList ls=st_res[11].split("#");
-        if (ls.count()>2)
+        if (ls.size()>2)
         {
             TCPServerBroad->setText(ls.at(0));
             TCPPortBroad->setText(ls.at(1));
@@ -4221,7 +4338,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[12].isEmpty())
     {
         QStringList ls = st_res[12].split("#");
-        if (ls.count()>6)
+        if (ls.size()>6)
         {
             //LeClubLogServer->setText(ls.at(0));//2.76.1
             //LeClubLogPort->setText(ls.at(1));
@@ -4235,7 +4352,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[13].isEmpty())
     {
         QStringList ls=st_res[13].split("#");
-        if (ls.count()>2)
+        if (ls.size()>2)
         {
             udp2_Server->setText(ls.at(0));
             udp2_Port->setText(ls.at(1));
@@ -4245,7 +4362,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[14].isEmpty())
     {
         QStringList ls = st_res[14].split("#");
-        if (ls.count()>4)
+        if (ls.size()>4)
         {
             //LeQRZLogServer->setText(ls.at(0));//2.76.1
             //LeQRZLogPort->setText(ls.at(1));
@@ -4261,7 +4378,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[16].isEmpty())
     {
         QStringList ls = st_res[16].split("#");
-        if (ls.count()>7)
+        if (ls.size()>7)
         {
             //LeEQSLServer->setText(ls.at(0));//2.76.1
             //LeEQSLPort->setText(ls.at(1));
@@ -4276,7 +4393,7 @@ void RadioAndNetW::ReadSettings()
     if (!st_res[17].isEmpty())
     {
         QStringList ls = st_res[17].split("#");
-        if (ls.count()>4)
+        if (ls.size()>4)
         {
             LeOtpServer->setText(ls.at(0));
             LeOtpPort->setText(ls.at(1));

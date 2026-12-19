@@ -11,6 +11,1140 @@
  */
 #include "../../../config.h"
 #if defined _WIN32_
+
+#include <QtGlobal>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+
+
+#ifndef QAX_DUMPCPP_OMNIRIG_H
+#define QAX_DUMPCPP_OMNIRIG_H
+
+// Define this symbol to __declspec(dllexport) or __declspec(dllimport)
+#ifndef OMNIRIG_EXPORT
+#define OMNIRIG_EXPORT
+#endif
+
+#include <qaxobject.h>
+#include <qaxwidget.h>
+#include <qdatetime.h>
+#include <qpixmap.h>
+#include <qpoint.h>
+#include <qrect.h>
+#include <qsize.h>
+
+struct IDispatch;
+
+
+// Referenced namespace
+
+namespace OmniRig {
+
+    enum RigParamX {
+        PM_UNKNOWN              = 1,
+        PM_FREQ                 = 2,
+        PM_FREQA                = 4,
+        PM_FREQB                = 8,
+        PM_PITCH                = 16,
+        PM_RITOFFSET            = 32,
+        PM_RIT0                 = 64,
+        PM_VFOAA                = 128,
+        PM_VFOAB                = 256,
+        PM_VFOBA                = 512,
+        PM_VFOBB                = 1024,
+        PM_VFOA                 = 2048,
+        PM_VFOB                 = 4096,
+        PM_VFOEQUAL             = 8192,
+        PM_VFOSWAP              = 16384,
+        PM_SPLITON              = 32768,
+        PM_SPLITOFF             = 65536,
+        PM_RITON                = 131072,
+        PM_RITOFF               = 262144,
+        PM_XITON                = 524288,
+        PM_XITOFF               = 1048576,
+        PM_RX                   = 2097152,
+        PM_TX                   = 4194304,
+        PM_CW_U                 = 8388608,
+        PM_CW_L                 = 16777216,
+        PM_SSB_U                = 33554432,
+        PM_SSB_L                = 67108864,
+        PM_DIG_U                = 134217728,
+        PM_DIG_L                = 268435456,
+        PM_AM                   = 536870912,
+        PM_FM                   = 1073741824
+    };
+
+    enum RigStatusX {
+        ST_NOTCONFIGURED        = 0,
+        ST_DISABLED             = 1,
+        ST_PORTBUSY             = 2,
+        ST_NOTRESPONDING        = 3,
+        ST_ONLINE               = 4
+    };
+
+// forward declarations
+    enum RigParamX;
+    enum RigStatusX;
+    class IRigX;
+    class IPortBits;
+    enum RigParamX;
+    enum RigStatusX;
+
+class OMNIRIG_EXPORT IOmniRigX : public QAxObject
+{
+public:
+    explicit IOmniRigX(IDispatch *subobject = nullptr, QAxObject *parent = nullptr);
+    /*
+    Property DialogVisible
+    */
+    inline bool DialogVisible() const; //Returns the value of DialogVisible
+    inline void SetDialogVisible(bool value); //Sets the value of the DialogVisible property
+
+    /*
+    Property InterfaceVersion
+    */
+    inline int InterfaceVersion() const; //Returns the value of InterfaceVersion
+
+    /*
+    Property Rig1
+    */
+    inline OmniRig::IRigX* Rig1() const; //Returns the value of Rig1
+
+    /*
+    Property Rig2
+    */
+    inline OmniRig::IRigX* Rig2() const; //Returns the value of Rig2
+
+    /*
+    Property SoftwareVersion
+    */
+    inline int SoftwareVersion() const; //Returns the value of SoftwareVersion
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+class OMNIRIG_EXPORT IOmniRigXEvents : public QAxObject
+{
+public:
+    explicit IOmniRigXEvents(IDispatch *subobject = nullptr, QAxObject *parent = nullptr);
+    /*
+    Method CustomReply
+    */
+    inline void CustomReply(int RigNumber, const QVariant& Command, const QVariant& Reply);
+
+    /*
+    Method ParamsChange
+    */
+    inline void ParamsChange(int RigNumber, int Params);
+
+    /*
+    Method RigTypeChange
+    */
+    inline void RigTypeChange(int RigNumber);
+
+    /*
+    Method StatusChange
+    */
+    inline void StatusChange(int RigNumber);
+
+    /*
+    Method VisibleChange
+    */
+    inline void VisibleChange();
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+class OMNIRIG_EXPORT IRigX : public QAxObject
+{
+public:
+    explicit IRigX(IDispatch *subobject = nullptr, QAxObject *parent = nullptr);
+    /*
+    Property Freq
+    */
+    inline int Freq() const; //Returns the value of Freq
+    inline void SetFreq(int value); //Sets the value of the Freq property
+
+    /*
+    Property FreqA
+    */
+    inline int FreqA() const; //Returns the value of FreqA
+    inline void SetFreqA(int value); //Sets the value of the FreqA property
+
+    /*
+    Property FreqB
+    */
+    inline int FreqB() const; //Returns the value of FreqB
+    inline void SetFreqB(int value); //Sets the value of the FreqB property
+
+    /*
+    Property Mode
+    */
+    inline int Mode() const; //Returns the value of Mode
+    inline void SetMode(int value); //Sets the value of the Mode property
+
+    /*
+    Property Pitch
+    */
+    inline int Pitch() const; //Returns the value of Pitch
+    inline void SetPitch(int value); //Sets the value of the Pitch property
+
+    /*
+    Property PortBits
+    */
+    inline OmniRig::IPortBits* PortBits() const; //Returns the value of PortBits
+
+    /*
+    Property ReadableParams
+    */
+    inline int ReadableParams() const; //Returns the value of ReadableParams
+
+    /*
+    Property RigType
+    */
+    inline QString RigType() const; //Returns the value of RigType
+
+    /*
+    Property Rit
+    */
+    inline int Rit() const; //Returns the value of Rit
+    inline void SetRit(int value); //Sets the value of the Rit property
+
+    /*
+    Property RitOffset
+    */
+    inline int RitOffset() const; //Returns the value of RitOffset
+    inline void SetRitOffset(int value); //Sets the value of the RitOffset property
+
+    /*
+    Property Split
+    */
+    inline int Split() const; //Returns the value of Split
+    inline void SetSplit(int value); //Sets the value of the Split property
+
+    /*
+    Property Status
+    */
+    inline int Status() const; //Returns the value of Status
+
+    /*
+    Property StatusStr
+    */
+    inline QString StatusStr() const; //Returns the value of StatusStr
+
+    /*
+    Property Tx
+    */
+    inline int Tx() const; //Returns the value of Tx
+    inline void SetTx(int value); //Sets the value of the Tx property
+
+    /*
+    Property Vfo
+    */
+    inline int Vfo() const; //Returns the value of Vfo
+    inline void SetVfo(int value); //Sets the value of the Vfo property
+
+    /*
+    Property WriteableParams
+    */
+    inline int WriteableParams() const; //Returns the value of WriteableParams
+
+    /*
+    Property Xit
+    */
+    inline int Xit() const; //Returns the value of Xit
+    inline void SetXit(int value); //Sets the value of the Xit property
+
+    /*
+    Method ClearRit
+    */
+    inline void ClearRit();
+
+    /*
+    Method FrequencyOfTone
+    */
+    inline int FrequencyOfTone(int Tone);
+
+    /*
+    Method GetRxFrequency
+    */
+    inline int GetRxFrequency();
+
+    /*
+    Method GetTxFrequency
+    */
+    inline int GetTxFrequency();
+
+    /*
+    Method IsParamReadable
+    */
+    inline bool IsParamReadable(OmniRig::RigParamX Param);
+
+    /*
+    Method IsParamWriteable
+    */
+    inline bool IsParamWriteable(OmniRig::RigParamX Param);
+
+    /*
+    Method SendCustomCommand
+    */
+    inline void SendCustomCommand(const QVariant& Command, int ReplyLength, const QVariant& ReplyEnd);
+
+    /*
+    Method SetSimplexMode
+    */
+    inline void SetSimplexMode(int Freq);
+
+    /*
+    Method SetSplitMode
+    */
+    inline void SetSplitMode(int RxFreq, int TxFreq);
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+class OMNIRIG_EXPORT IPortBits : public QAxObject
+{
+public:
+    explicit IPortBits(IDispatch *subobject = nullptr, QAxObject *parent = nullptr);
+    /*
+    Property Cts
+    */
+    inline bool Cts() const; //Returns the value of Cts
+
+    /*
+    Property Dsr
+    */
+    inline bool Dsr() const; //Returns the value of Dsr
+
+    /*
+    Property Dtr
+    */
+    inline bool Dtr() const; //Returns the value of Dtr
+    inline void SetDtr(bool value); //Sets the value of the Dtr property
+
+    /*
+    Property Rts
+    */
+    inline bool Rts() const; //Returns the value of Rts
+    inline void SetRts(bool value); //Sets the value of the Rts property
+
+    /*
+    Method Lock
+    */
+    inline bool Lock();
+
+    /*
+    Method Unlock
+    */
+    inline void Unlock();
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+// Actual coclasses
+class OMNIRIG_EXPORT OmniRigX : public QAxObject
+{
+public:
+    explicit OmniRigX(QObject *parent = nullptr);
+    /*
+    Property DialogVisible
+    */
+    inline bool DialogVisible() const; //Returns the value of DialogVisible
+    inline void SetDialogVisible(bool value); //Sets the value of the DialogVisible property
+
+    /*
+    Property InterfaceVersion
+    */
+    inline int InterfaceVersion() const; //Returns the value of InterfaceVersion
+
+    /*
+    Property Rig1
+    */
+    inline OmniRig::IRigX* Rig1() const; //Returns the value of Rig1
+
+    /*
+    Property Rig2
+    */
+    inline OmniRig::IRigX* Rig2() const; //Returns the value of Rig2
+
+    /*
+    Property SoftwareVersion
+    */
+    inline int SoftwareVersion() const; //Returns the value of SoftwareVersion
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+class OMNIRIG_EXPORT RigX : public QAxObject
+{
+public:
+    explicit RigX(QObject *parent = nullptr);
+    /*
+    Property Freq
+    */
+    inline int Freq() const; //Returns the value of Freq
+    inline void SetFreq(int value); //Sets the value of the Freq property
+
+    /*
+    Property FreqA
+    */
+    inline int FreqA() const; //Returns the value of FreqA
+    inline void SetFreqA(int value); //Sets the value of the FreqA property
+
+    /*
+    Property FreqB
+    */
+    inline int FreqB() const; //Returns the value of FreqB
+    inline void SetFreqB(int value); //Sets the value of the FreqB property
+
+    /*
+    Property Mode
+    */
+    inline int Mode() const; //Returns the value of Mode
+    inline void SetMode(int value); //Sets the value of the Mode property
+
+    /*
+    Property Pitch
+    */
+    inline int Pitch() const; //Returns the value of Pitch
+    inline void SetPitch(int value); //Sets the value of the Pitch property
+
+    /*
+    Property PortBits
+    */
+    inline OmniRig::IPortBits* PortBits() const; //Returns the value of PortBits
+
+    /*
+    Property ReadableParams
+    */
+    inline int ReadableParams() const; //Returns the value of ReadableParams
+
+    /*
+    Property RigType
+    */
+    inline QString RigType() const; //Returns the value of RigType
+
+    /*
+    Property Rit
+    */
+    inline int Rit() const; //Returns the value of Rit
+    inline void SetRit(int value); //Sets the value of the Rit property
+
+    /*
+    Property RitOffset
+    */
+    inline int RitOffset() const; //Returns the value of RitOffset
+    inline void SetRitOffset(int value); //Sets the value of the RitOffset property
+
+    /*
+    Property Split
+    */
+    inline int Split() const; //Returns the value of Split
+    inline void SetSplit(int value); //Sets the value of the Split property
+
+    /*
+    Property Status
+    */
+    inline int Status() const; //Returns the value of Status
+
+    /*
+    Property StatusStr
+    */
+    inline QString StatusStr() const; //Returns the value of StatusStr
+
+    /*
+    Property Tx
+    */
+    inline int Tx() const; //Returns the value of Tx
+    inline void SetTx(int value); //Sets the value of the Tx property
+
+    /*
+    Property Vfo
+    */
+    inline int Vfo() const; //Returns the value of Vfo
+    inline void SetVfo(int value); //Sets the value of the Vfo property
+
+    /*
+    Property WriteableParams
+    */
+    inline int WriteableParams() const; //Returns the value of WriteableParams
+
+    /*
+    Property Xit
+    */
+    inline int Xit() const; //Returns the value of Xit
+    inline void SetXit(int value); //Sets the value of the Xit property
+
+    /*
+    Method ClearRit
+    */
+    inline void ClearRit();
+
+    /*
+    Method FrequencyOfTone
+    */
+    inline int FrequencyOfTone(int Tone);
+
+    /*
+    Method GetRxFrequency
+    */
+    inline int GetRxFrequency();
+
+    /*
+    Method GetTxFrequency
+    */
+    inline int GetTxFrequency();
+
+    /*
+    Method IsParamReadable
+    */
+    inline bool IsParamReadable(OmniRig::RigParamX Param);
+
+    /*
+    Method IsParamWriteable
+    */
+    inline bool IsParamWriteable(OmniRig::RigParamX Param);
+
+    /*
+    Method SendCustomCommand
+    */
+    inline void SendCustomCommand(const QVariant& Command, int ReplyLength, const QVariant& ReplyEnd);
+
+    /*
+    Method SetSimplexMode
+    */
+    inline void SetSimplexMode(int Freq);
+
+    /*
+    Method SetSplitMode
+    */
+    inline void SetSplitMode(int RxFreq, int TxFreq);
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+class OMNIRIG_EXPORT PortBits : public QAxObject
+{
+public:
+    explicit PortBits(QObject *parent = nullptr);
+    /*
+    Property Cts
+    */
+    inline bool Cts() const; //Returns the value of Cts
+
+    /*
+    Property Dsr
+    */
+    inline bool Dsr() const; //Returns the value of Dsr
+
+    /*
+    Property Dtr
+    */
+    inline bool Dtr() const; //Returns the value of Dtr
+    inline void SetDtr(bool value); //Sets the value of the Dtr property
+
+    /*
+    Property Rts
+    */
+    inline bool Rts() const; //Returns the value of Rts
+    inline void SetRts(bool value); //Sets the value of the Rts property
+
+    /*
+    Method Lock
+    */
+    inline bool Lock();
+
+    /*
+    Method Unlock
+    */
+    inline void Unlock();
+
+// meta object functions
+    Q_OBJECT_FAKE
+};
+
+// member function implementation
+#ifndef QAX_DUMPCPP_OMNIRIG_NOINLINES
+inline bool IOmniRigX::DialogVisible() const
+{
+    QVariant qax_result = property("DialogVisible");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void IOmniRigX::SetDialogVisible(bool value){ setProperty("DialogVisible", QVariant(value)); }
+
+inline int IOmniRigX::InterfaceVersion() const
+{
+    QVariant qax_result = property("InterfaceVersion");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline OmniRig::IRigX* IOmniRigX::Rig1() const
+{
+    qRegisterMetaType<OmniRig::IRigX*>("IRigX*");
+    qRegisterMetaType<OmniRig::IRigX>("IRigX");
+    QVariant qax_result = property("Rig1");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IRigX**>(qax_result.data());
+}
+
+inline OmniRig::IRigX* IOmniRigX::Rig2() const
+{
+    qRegisterMetaType<OmniRig::IRigX*>("IRigX*");
+    qRegisterMetaType<OmniRig::IRigX>("IRigX");
+    QVariant qax_result = property("Rig2");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IRigX**>(qax_result.data());
+}
+
+inline int IOmniRigX::SoftwareVersion() const
+{
+    QVariant qax_result = property("SoftwareVersion");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+
+inline void IOmniRigXEvents::CustomReply(int RigNumber, const QVariant& Command, const QVariant& Reply)
+{
+    void *_a[] = {0, (void*)&RigNumber, (void*)&Command, (void*)&Reply};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 7, _a);
+}
+
+inline void IOmniRigXEvents::ParamsChange(int RigNumber, int Params)
+{
+    void *_a[] = {0, (void*)&RigNumber, (void*)&Params};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 8, _a);
+}
+
+inline void IOmniRigXEvents::RigTypeChange(int RigNumber)
+{
+    void *_a[] = {0, (void*)&RigNumber};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 9, _a);
+}
+
+inline void IOmniRigXEvents::StatusChange(int RigNumber)
+{
+    void *_a[] = {0, (void*)&RigNumber};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 10, _a);
+}
+
+inline void IOmniRigXEvents::VisibleChange()
+{
+    void *_a[] = {0};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 11, _a);
+}
+
+
+inline bool OmniRigX::DialogVisible() const
+{
+    QVariant qax_result = property("DialogVisible");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void OmniRigX::SetDialogVisible(bool value){ setProperty("DialogVisible", QVariant(value)); }
+
+inline int OmniRigX::InterfaceVersion() const
+{
+    QVariant qax_result = property("InterfaceVersion");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline OmniRig::IRigX* OmniRigX::Rig1() const
+{
+    qRegisterMetaType<OmniRig::IRigX*>("IRigX*");
+    qRegisterMetaType<OmniRig::IRigX>("IRigX");
+    QVariant qax_result = property("Rig1");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IRigX**>(qax_result.data());
+}
+
+inline OmniRig::IRigX* OmniRigX::Rig2() const
+{
+    qRegisterMetaType<OmniRig::IRigX*>("IRigX*");
+    qRegisterMetaType<OmniRig::IRigX>("IRigX");
+    QVariant qax_result = property("Rig2");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IRigX**>(qax_result.data());
+}
+
+inline int OmniRigX::SoftwareVersion() const
+{
+    QVariant qax_result = property("SoftwareVersion");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+
+inline int IRigX::Freq() const
+{
+    QVariant qax_result = property("Freq");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetFreq(int value){ setProperty("Freq", QVariant(value)); }
+
+inline int IRigX::FreqA() const
+{
+    QVariant qax_result = property("FreqA");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetFreqA(int value){ setProperty("FreqA", QVariant(value)); }
+
+inline int IRigX::FreqB() const
+{
+    QVariant qax_result = property("FreqB");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetFreqB(int value){ setProperty("FreqB", QVariant(value)); }
+
+inline int IRigX::Mode() const
+{
+    QVariant qax_result = property("Mode");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetMode(int value){ setProperty("Mode", QVariant(value)); }
+
+inline int IRigX::Pitch() const
+{
+    QVariant qax_result = property("Pitch");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetPitch(int value){ setProperty("Pitch", QVariant(value)); }
+
+inline OmniRig::IPortBits* IRigX::PortBits() const
+{
+    qRegisterMetaType<OmniRig::IPortBits*>("IPortBits*");
+    qRegisterMetaType<OmniRig::IPortBits>("IPortBits");
+    QVariant qax_result = property("PortBits");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IPortBits**>(qax_result.data());
+}
+
+inline int IRigX::ReadableParams() const
+{
+    QVariant qax_result = property("ReadableParams");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline QString IRigX::RigType() const
+{
+    QVariant qax_result = property("RigType");
+    return *reinterpret_cast<QString*>(qax_result.data());
+}
+
+inline int IRigX::Rit() const
+{
+    QVariant qax_result = property("Rit");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetRit(int value){ setProperty("Rit", QVariant(value)); }
+
+inline int IRigX::RitOffset() const
+{
+    QVariant qax_result = property("RitOffset");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetRitOffset(int value){ setProperty("RitOffset", QVariant(value)); }
+
+inline int IRigX::Split() const
+{
+    QVariant qax_result = property("Split");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetSplit(int value){ setProperty("Split", QVariant(value)); }
+
+inline int IRigX::Status() const
+{
+    QVariant qax_result = property("Status");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline QString IRigX::StatusStr() const
+{
+    QVariant qax_result = property("StatusStr");
+    return *reinterpret_cast<QString*>(qax_result.data());
+}
+
+inline int IRigX::Tx() const
+{
+    QVariant qax_result = property("Tx");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetTx(int value){ setProperty("Tx", QVariant(value)); }
+
+inline int IRigX::Vfo() const
+{
+    QVariant qax_result = property("Vfo");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetVfo(int value){ setProperty("Vfo", QVariant(value)); }
+
+inline int IRigX::WriteableParams() const
+{
+    QVariant qax_result = property("WriteableParams");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline int IRigX::Xit() const
+{
+    QVariant qax_result = property("Xit");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void IRigX::SetXit(int value){ setProperty("Xit", QVariant(value)); }
+
+inline void IRigX::ClearRit()
+{
+    void *_a[] = {0};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 7, _a);
+}
+
+inline int IRigX::FrequencyOfTone(int Tone)
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Tone};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 8, _a);
+    return qax_result;
+}
+
+inline int IRigX::GetRxFrequency()
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 9, _a);
+    return qax_result;
+}
+
+inline int IRigX::GetTxFrequency()
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 10, _a);
+    return qax_result;
+}
+
+inline bool IRigX::IsParamReadable(OmniRig::RigParamX Param)
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Param};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 11, _a);
+    return qax_result;
+}
+
+inline bool IRigX::IsParamWriteable(OmniRig::RigParamX Param)
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Param};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 12, _a);
+    return qax_result;
+}
+
+inline void IRigX::SendCustomCommand(const QVariant& Command, int ReplyLength, const QVariant& ReplyEnd)
+{
+    void *_a[] = {0, (void*)&Command, (void*)&ReplyLength, (void*)&ReplyEnd};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 13, _a);
+}
+
+inline void IRigX::SetSimplexMode(int Freq)
+{
+    void *_a[] = {0, (void*)&Freq};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 21, _a);
+}
+
+inline void IRigX::SetSplitMode(int RxFreq, int TxFreq)
+{
+    void *_a[] = {0, (void*)&RxFreq, (void*)&TxFreq};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 23, _a);
+}
+
+
+inline int RigX::Freq() const
+{
+    QVariant qax_result = property("Freq");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetFreq(int value){ setProperty("Freq", QVariant(value)); }
+
+inline int RigX::FreqA() const
+{
+    QVariant qax_result = property("FreqA");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetFreqA(int value){ setProperty("FreqA", QVariant(value)); }
+
+inline int RigX::FreqB() const
+{
+    QVariant qax_result = property("FreqB");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetFreqB(int value){ setProperty("FreqB", QVariant(value)); }
+
+inline int RigX::Mode() const
+{
+    QVariant qax_result = property("Mode");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetMode(int value){ setProperty("Mode", QVariant(value)); }
+
+inline int RigX::Pitch() const
+{
+    QVariant qax_result = property("Pitch");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetPitch(int value){ setProperty("Pitch", QVariant(value)); }
+
+inline OmniRig::IPortBits* RigX::PortBits() const
+{
+    qRegisterMetaType<OmniRig::IPortBits*>("IPortBits*");
+    qRegisterMetaType<OmniRig::IPortBits>("IPortBits");
+    QVariant qax_result = property("PortBits");
+    if (qax_result.constData() == nullptr)
+        return nullptr;
+    Q_ASSERT(qax_result.isValid());
+    return *reinterpret_cast<OmniRig::IPortBits**>(qax_result.data());
+}
+
+inline int RigX::ReadableParams() const
+{
+    QVariant qax_result = property("ReadableParams");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline QString RigX::RigType() const
+{
+    QVariant qax_result = property("RigType");
+    return *reinterpret_cast<QString*>(qax_result.data());
+}
+
+inline int RigX::Rit() const
+{
+    QVariant qax_result = property("Rit");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetRit(int value){ setProperty("Rit", QVariant(value)); }
+
+inline int RigX::RitOffset() const
+{
+    QVariant qax_result = property("RitOffset");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetRitOffset(int value){ setProperty("RitOffset", QVariant(value)); }
+
+inline int RigX::Split() const
+{
+    QVariant qax_result = property("Split");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetSplit(int value){ setProperty("Split", QVariant(value)); }
+
+inline int RigX::Status() const
+{
+    QVariant qax_result = property("Status");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline QString RigX::StatusStr() const
+{
+    QVariant qax_result = property("StatusStr");
+    return *reinterpret_cast<QString*>(qax_result.data());
+}
+
+inline int RigX::Tx() const
+{
+    QVariant qax_result = property("Tx");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetTx(int value){ setProperty("Tx", QVariant(value)); }
+
+inline int RigX::Vfo() const
+{
+    QVariant qax_result = property("Vfo");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetVfo(int value){ setProperty("Vfo", QVariant(value)); }
+
+inline int RigX::WriteableParams() const
+{
+    QVariant qax_result = property("WriteableParams");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+
+inline int RigX::Xit() const
+{
+    QVariant qax_result = property("Xit");
+    return *reinterpret_cast<int*>(qax_result.data());
+}
+inline void RigX::SetXit(int value){ setProperty("Xit", QVariant(value)); }
+
+inline void RigX::ClearRit()
+{
+    void *_a[] = {0};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 7, _a);
+}
+
+inline int RigX::FrequencyOfTone(int Tone)
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Tone};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 8, _a);
+    return qax_result;
+}
+
+inline int RigX::GetRxFrequency()
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 9, _a);
+    return qax_result;
+}
+
+inline int RigX::GetTxFrequency()
+{
+    int qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 10, _a);
+    return qax_result;
+}
+
+inline bool RigX::IsParamReadable(OmniRig::RigParamX Param)
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Param};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 11, _a);
+    return qax_result;
+}
+
+inline bool RigX::IsParamWriteable(OmniRig::RigParamX Param)
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result, (void*)&Param};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 12, _a);
+    return qax_result;
+}
+
+inline void RigX::SendCustomCommand(const QVariant& Command, int ReplyLength, const QVariant& ReplyEnd)
+{
+    void *_a[] = {0, (void*)&Command, (void*)&ReplyLength, (void*)&ReplyEnd};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 13, _a);
+}
+
+inline void RigX::SetSimplexMode(int Freq)
+{
+    void *_a[] = {0, (void*)&Freq};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 21, _a);
+}
+
+inline void RigX::SetSplitMode(int RxFreq, int TxFreq)
+{
+    void *_a[] = {0, (void*)&RxFreq, (void*)&TxFreq};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 23, _a);
+}
+
+
+inline bool IPortBits::Cts() const
+{
+    QVariant qax_result = property("Cts");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+
+inline bool IPortBits::Dsr() const
+{
+    QVariant qax_result = property("Dsr");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+
+inline bool IPortBits::Dtr() const
+{
+    QVariant qax_result = property("Dtr");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void IPortBits::SetDtr(bool value){ setProperty("Dtr", QVariant(value)); }
+
+inline bool IPortBits::Rts() const
+{
+    QVariant qax_result = property("Rts");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void IPortBits::SetRts(bool value){ setProperty("Rts", QVariant(value)); }
+
+inline bool IPortBits::Lock()
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 7, _a);
+    return qax_result;
+}
+
+inline void IPortBits::Unlock()
+{
+    void *_a[] = {0};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 10, _a);
+}
+
+
+inline bool PortBits::Cts() const
+{
+    QVariant qax_result = property("Cts");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+
+inline bool PortBits::Dsr() const
+{
+    QVariant qax_result = property("Dsr");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+
+inline bool PortBits::Dtr() const
+{
+    QVariant qax_result = property("Dtr");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void PortBits::SetDtr(bool value){ setProperty("Dtr", QVariant(value)); }
+
+inline bool PortBits::Rts() const
+{
+    QVariant qax_result = property("Rts");
+    return *reinterpret_cast<bool*>(qax_result.data());
+}
+inline void PortBits::SetRts(bool value){ setProperty("Rts", QVariant(value)); }
+
+inline bool PortBits::Lock()
+{
+    bool qax_result;
+    void *_a[] = {(void*)&qax_result};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 7, _a);
+    return qax_result;
+}
+
+inline void PortBits::Unlock()
+{
+    void *_a[] = {0};
+    qt_metacall(QMetaObject::InvokeMetaMethod, 10, _a);
+}
+
+
+
+#endif
+
+}
+
+#endif
+
+
+#else
+//------------------------------------------------------------------------------------------------------------
+
 #ifndef QAX_DUMPCPP_OMNIRIG_H
 #define QAX_DUMPCPP_OMNIRIG_H
 
@@ -1298,5 +2432,6 @@ struct QMetaTypeFunctionHelper<OmniRig::PortBits, /* Accepted */ true> {
 } // namespace QtMetaTypePrivate
 QT_END_NAMESPACE
 
+#endif
 #endif
 #endif

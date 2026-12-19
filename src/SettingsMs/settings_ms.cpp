@@ -19,7 +19,7 @@ QString ConvertToStr_t(LPCTSTR name)
 static QStringList lst_f_win;//LPCTSTR=lpszDesc LPCTSTR=lpszDrvName=*.dll LPVOID=pContext
 BOOL CALLBACK DSEnumProc_x(LPGUID,LPCTSTR lpszDesc,LPCTSTR,LPVOID)
 {
-    if (lst_f_win.count() < MAXCARDS-3) //2.48 =0-199 in out cards
+    if (lst_f_win.size() < MAXCARDS-3) //2.48 =0-199 in out cards
     {
         lst_f_win<<ConvertToStr_t(lpszDesc); //qDebug()<<ConvertToStr_t(lpszDesc)<<ConvertToStr_t(s);
     }
@@ -268,17 +268,17 @@ SettingsMs::SettingsMs( QWidget * parent )
 
     //DevBoxIn->setDisabled(true);
     //DevBoxOut->setDisabled(true);
-    //connect(SampleRate, SIGNAL(currentIndexChanged(QString)), this, SLOT(DeviceChanged(QString)));
-    connect(DevBoxIn, SIGNAL(currentIndexChanged(QString)), this, SLOT(InDeviceChanged(QString)));
-    connect(CardLatency, SIGNAL(currentIndexChanged(QString)), this, SLOT(InDeviceChanged(QString)));
-    connect(CardBufferPolls, SIGNAL(currentIndexChanged(QString)), this, SLOT(InDeviceChanged(QString)));
-    connect(SB_Refresh, SIGNAL(valueChanged(QString)), this, SLOT(InDeviceChanged(QString)));
-    connect(SB_Refresh_lm, SIGNAL(valueChanged(QString)), this, SLOT(InDeviceChanged(QString)));
-    connect(cb_in_bitpersample, SIGNAL(currentIndexChanged(QString)), this, SLOT(InDeviceChanged(QString)));
+    //connect(SampleRate, SIGNAL(currentTextChanged(QString)), this, SLOT(DeviceChanged(QString)));
+    connect(DevBoxIn, SIGNAL(currentTextChanged(QString)), this, SLOT(InDeviceChanged(QString)));
+    connect(CardLatency, SIGNAL(currentTextChanged(QString)), this, SLOT(InDeviceChanged(QString)));
+    connect(CardBufferPolls, SIGNAL(currentTextChanged(QString)), this, SLOT(InDeviceChanged(QString)));
+    connect(SB_Refresh, SIGNAL(valueChanged(int)), this, SLOT(intInDeviceChanged(int)));
+    connect(SB_Refresh_lm, SIGNAL(valueChanged(int)), this, SLOT(intInDeviceChanged(int)));
+    connect(cb_in_bitpersample, SIGNAL(currentTextChanged(QString)), this, SLOT(InDeviceChanged(QString)));
 
-    connect(DevBoxOut, SIGNAL(currentIndexChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
-    connect(OutBuf, SIGNAL(currentIndexChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
-    connect(cb_out_bitpersample, SIGNAL(currentIndexChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
+    connect(DevBoxOut, SIGNAL(currentTextChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
+    connect(OutBuf, SIGNAL(currentTextChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
+    connect(cb_out_bitpersample, SIGNAL(currentTextChanged(QString)), this, SLOT(OutDeviceChanged(QString)));
 
     no_emit = true;
     SearchSoundDev();
@@ -561,8 +561,8 @@ void SettingsMs::SearchSoundDev()
         if (ctr == 0) lst_f_in_pa << "pulse: default";
         lst_f_in_pa << "pulse: " + (QString)pa_input_devicelist[ctr].name;
     }
-    if (lst_f_in_pa.count()>0) DevBoxIn->addItems(lst_f_in_pa);
-    if (lst_f_out_pa.count()>0) DevBoxOut->addItems(lst_f_out_pa);
+    if (lst_f_in_pa.size()>0) DevBoxIn->addItems(lst_f_in_pa);
+    if (lst_f_out_pa.size()>0) DevBoxOut->addItems(lst_f_out_pa);
     ///////////////////end pulse dev //////////////////////////////////////////////
 
     QStringList lst_f;
@@ -750,8 +750,8 @@ void SettingsMs::SetDevices_Drv(QString dev_in,QString bpsampl,QString card_late
     /*index = SampleRate->findText(sample_rate, Qt::MatchCaseSensitive);
     if (index >= 0) SampleRate->setCurrentIndex(index);
     SampleRate->setCurrentIndex(0);*/
-    QStringList lbps = bpsampl.split("#"); //qDebug()<<bpsampl;//<<lbps.count()<<lbps.at(0)<<lbps.at(1);
-    if (lbps.count()>1)
+    QStringList lbps = bpsampl.split("#"); //qDebug()<<bpsampl;//<<lbps.size()<<lbps.at(0)<<lbps.at(1);
+    if (lbps.size()>1)
     {
         index = cb_out_bitpersample->findText(lbps.at(0), Qt::MatchCaseSensitive);
         if (index >= 0) cb_out_bitpersample->setCurrentIndex(index);
@@ -816,7 +816,7 @@ void SettingsMs::TciDevSelectAndRestr()//tci
     {    	
     	vita_rx = 1;
    	}
-   	else if (name.startsWith("Flex Native Input DAX ") && name.count()>22)
+   	else if (name.startsWith("Flex Native Input DAX ") && name.size()>22)
     {
     	bool ok = false;
 		vita_rx = name.mid(22).trimmed().toInt(&ok);
@@ -896,24 +896,20 @@ void SettingsMs::OutDeviceChanged(QString)
 #endif
 #if defined _LINUX_
         QString dev_name = DevBoxOut->currentText();
-
         //if (DevBoxOut->currentText()!="pulse")// "pulse: "
         QString dn0 = dev_name+"xxxxxxx";//2.70
         if (dn0.mid(0,7)!="pulse: " && dev_name!="TCI Client Output" && dev_name!="Flex Native Output")
         {
-            QRegExp rx;
+            QRegularExpression rx;
             QString card_out, device_out;
             rx.setPattern("card (\\d*)");
-            if (rx.indexIn(DevBoxOut->currentText()) != -1)
-                card_out = rx.cap(1);
-
+            QRegularExpressionMatch match = rx.match(DevBoxOut->currentText());
+            if (match.hasMatch()) card_out = match.captured(1);//if (rx.indexIn(DevBoxOut->currentText()) != -1) card_out = rx.cap(1);
             rx.setPattern("device (\\d*)");
-            if (rx.indexIn(DevBoxOut->currentText()) != -1)
-                device_out = rx.cap(1);
-
+            match = rx.match(DevBoxOut->currentText());
+            if (match.hasMatch()) device_out = match.captured(1);//if (rx.indexIn(DevBoxOut->currentText()) != -1) device_out = rx.cap(1);
             dev_name = "hw:"+card_out+","+device_out;
         }
-
         emit OutDevChanged(dev_name,b0.toInt(),OutBuf->currentText().toInt());
         //qDebug()<<"OutDeviceChanged="<<card_out;
         //dev_out mast bi in numbers
@@ -932,6 +928,10 @@ void SettingsMs::OutDeviceChanged(QString)
 void SettingsMs::InChannelChanget(bool)
 {
     InDeviceChanged("a"); //SendDevDrv();
+}
+void SettingsMs::intInDeviceChanged(int)
+{
+	InDeviceChanged("a");
 }
 void SettingsMs::InDeviceChanged(QString)
 {
@@ -956,24 +956,20 @@ void SettingsMs::InDeviceChanged(QString)
         b0.remove(" bit");
 #if defined _LINUX_
         QString dev_name = DevBoxIn->currentText();
-
         //if (DevBoxIn->currentText()!="pulse")
         QString dn0 = dev_name+"xxxxxxx";//2.70
         if (dn0.mid(0,7)!="pulse: " && dev_name!="TCI Client Input" && !dev_name.startsWith("Flex Native Input"))
         {
-            QRegExp rx;
+            QRegularExpression rx;
             QString card, device;
             rx.setPattern("card (\\d*)");
-            if (rx.indexIn(DevBoxIn->currentText()) != -1)
-                card = rx.cap(1);
-
+            QRegularExpressionMatch match = rx.match(DevBoxIn->currentText());
+            if (match.hasMatch()) card = match.captured(1);//if (rx.indexIn(DevBoxIn->currentText()) != -1) card = rx.cap(1);
             rx.setPattern("device (\\d*)");
-            if (rx.indexIn(DevBoxIn->currentText()) != -1)
-                device = rx.cap(1);
-
+            match = rx.match(DevBoxIn->currentText());
+            if (match.hasMatch()) device = match.captured(1);////if (rx.indexIn(DevBoxIn->currentText()) != -1) device = rx.cap(1);
             dev_name = "hw:"+card+","+device;
         }
-
         emit InDevChanged(dev_name,b0.toInt(),/*SampleRate->currentText(),*/
                           CardLatency->currentText().toInt(),
                           CardBufferPolls->currentText().toInt(),(int)rb_right_ch->isChecked(),SB_Refresh->value(),
@@ -1001,5 +997,6 @@ void SettingsMs::InDeviceChanged(QString)
         //}
     }
 }
+
 
 

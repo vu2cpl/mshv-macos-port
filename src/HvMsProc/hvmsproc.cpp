@@ -11,7 +11,6 @@
 #include <QIcon>
 //#include <QPixmap>
 //#include <QApplication>
-//#include <QDesktopWidget>
 
 HvMsProc::HvMsProc(QString title,QString app_name,QString path,int lid,int x,int y,QWidget * parent)
         : QWidget(parent)

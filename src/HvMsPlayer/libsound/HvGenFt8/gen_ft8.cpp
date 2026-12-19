@@ -207,11 +207,11 @@ int GenFt8::genft8(QString str_mam,int *t_iwave,double samp_rate,double f_tx,QSt
 
     //QString str_mam = format_msg(message_in,cmsg);
     
-    QStringList SlMsgs; //qDebug()<<str_mam<<str_mam.count(); qDebug()<<"----------------";   
+    QStringList SlMsgs; //qDebug()<<str_mam<<str_mam.size(); qDebug()<<"----------------";   
     if (str_mam.contains("#")) SlMsgs = str_mam.split("#");
     else SlMsgs << str_mam;
     
-    int nslots = SlMsgs.count();
+    int nslots = SlMsgs.size();
 
     QStringList l0 = s0.split("#"); //qDebug()<<"L0="<<l0;
     QStringList lotpk = sotp.split("#"); //qDebug()<<nslots<<l0.at(6).toInt();

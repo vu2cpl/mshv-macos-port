@@ -9,12 +9,13 @@
 #include <stdexcept>
 #include <string>
 */
- 
+
 #include <QApplication>
 #include <QSplashScreen>
 #include "main_ms.h"
 #include "config.h"
 #include "mshv_userbands.h"
+//#include <windows.h> //for ::ShowWindow(::GetConsoleWindow(),SW_HIDE);
 #if defined _MACOS_
 #include "mshv_mac_appearance.h"// keep LAST: the Objective-C runtime headers define YES, NO, nil
 #endif
@@ -58,7 +59,8 @@ public:
 QSplashScreen *splash = 0;
 int main(int argc, char ** argv)
 {
-    //QApplication::setDesktopSettingsAware(false); remove desktop settings
+    //QApplication::setDesktopSettingsAware(false); remove desktop settings   
+    qputenv("QT_ENABLE_REGEXP_JIT","0");//2.76.8 -> for QRegularExpression crash        
     QApplication app(argc,argv);
     /* no used just test
     ExceptionCatchingApplication app(argc, argv);
@@ -84,7 +86,7 @@ int main(int argc, char ** argv)
         {
             QString tst = argv[i]; //qDebug()<<tst;
             if (!tst.startsWith("-")) continue;
-            if (tst.startsWith("--inst-name=")) inst0 = tst.mid(12,tst.count()-12);//else if (tst.startsWith("--rig-name=" )) inst0 = tst.mid(11,tst.count()-11);//N1MM Eception           	
+            if (tst.startsWith("--inst-name=")) inst0 = tst.mid(12,tst.size()-12);//else if (tst.startsWith("--rig-name=" )) inst0 = tst.mid(11,tst.size()-11);//N1MM Eception           	
             else
             {
                 err.append(tst);
@@ -173,14 +175,20 @@ int main(int argc, char ** argv)
     win.show();
 
     if (win.is_active_astro_w) win.Start_astro_m->setChecked(true);
- 
+
     splash->finish(&win);
     delete splash;
     splash = 0;
-  
+
     app.connect( &app, SIGNAL( lastWindowClosed() ), &app, SLOT( quit() ) );
     //qDebug()<<"ffff"<<argc<<argv[0]<<argv[1];
-    //FreeConsole();//for windows detached from console
+/*    
+#if defined(_WIN32_) || defined(_WIN64_)
+#if !defined(MSHV_WIN_HAVE_CONSOLE)    
+    FreeConsole();//for windows detached from console
+#endif  
+#endif  
+*/
     return app.exec();
     /* no used just test
     }

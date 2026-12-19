@@ -21,12 +21,22 @@ public:
 
     void SetFont(QFont);
     void SetHidden(bool f);
-    void SetMode(int);         
+    void SetMode(int);
+    void SetDtBox(QString); 
+    QString def_dt_box()
+    {
+    	QString s = "0";
+    	if (f_1bb) s = "1bb";
+    	return QString("%1").arg(sb_dt->value(),0,'f',1)+"#"+s;    	
+   	}
+        
 signals:
     void EmitValueChanged(int);
 public slots:
 	
 private: 
+	bool f_1bb;
+	bool noemit;
 	bool s_indsty;
 	int s_val;
 	double val0;

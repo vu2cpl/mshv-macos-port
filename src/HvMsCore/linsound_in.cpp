@@ -267,7 +267,7 @@ int MsCore::read_alsa()
     }
     return nSamples;
 }
-void MsCore::rad_open_sound()
+bool MsCore::rad_open_sound()
 {
     rad_close_sound();
 
@@ -295,10 +295,8 @@ void MsCore::rad_open_sound()
         open_alsa_capture();
 
         //qDebug()<<"------------"<<hCapture<<(bool)rad_sound_state.err_msg[0];
-        if (rad_sound_state.err_msg[0])
-            return;		// error return
-        if (hCapture)
-            snd_pcm_start(hCapture);
+        if (rad_sound_state.err_msg[0]) return false;		// error return
+        if (hCapture) snd_pcm_start(hCapture);
     }
     else
     {
@@ -319,26 +317,16 @@ void MsCore::rad_open_sound()
         ss.format = Format_LE_BE;
         ss.rate = (uint32_t)in_sample_rate;
         ss.channels = 2;
-
-        int latency = 200000;//in useconds  1000000;
-        pa_buffer_attr bufattr;
-        //memset(&bufattr, 0, sizeof(bufattr));
-        bufattr.fragsize = (uint8_t)-1;//=255
-        bufattr.maxlength = pa_usec_to_bytes(latency,&ss);
-        bufattr.minreq = pa_usec_to_bytes(0,&ss);
-        bufattr.prebuf = (uint8_t)-1;//=255
-        bufattr.tlength = pa_usec_to_bytes(latency,&ss);
-        //qDebug()<<"-----------------"<<(uint8_t)-1;
-        /*bufattr.maxlength = (uint32_t)-1;
-        bufattr.tlength   = (uint32_t)-1;
-        bufattr.prebuf    = (uint32_t)-1;
-        bufattr.minreq    = (uint32_t)-1;
-        bufattr.fragsize  = (uint32_t)pa_usec_to_bytes(1 * 10, &ss);*/
-        /*bufattr.tlength = (uint32_t) latency;
-        bufattr.minreq = (uint32_t) 1000;
-        bufattr.maxlength = (uint32_t) -1;
-        bufattr.prebuf = (uint32_t) -1;
-        bufattr.fragsize = (uint32_t) latency;*/
+        
+        pa_buffer_attr bufattr;		
+        size_t ichunk = pa_usec_to_bytes(25000,&ss);
+        size_t latmax = pa_usec_to_bytes(5000000,&ss);
+        //size_t tlengt = pa_usec_to_bytes(100000,&ss);
+		bufattr.fragsize  = (uint32_t)ichunk;//25ms recording chunks
+		bufattr.maxlength = (uint32_t)latmax;//Ensure latency >= 100000=100ms
+		bufattr.minreq    = (uint32_t)-1;
+		bufattr.prebuf    = (uint32_t)-1;
+		bufattr.tlength   = (uint32_t)-1;//tlengt;				
 
         int error;
         QString str_device_name = (QString)rad_sound_state.dev_capt_name;
@@ -349,7 +337,7 @@ void MsCore::rad_open_sound()
             if (!(s_pulse_rx = pa_simple_new(NULL, "MSHV", PA_STREAM_RECORD, NULL, "Receive", &ss, NULL, &bufattr, &error)))
             {
                 //fprintf(stderr, __FILE__": pa_simple_new() failed: %s\n", pa_strerror(error));
-                return;
+                return false;
             }
         }
         else
@@ -361,11 +349,11 @@ void MsCore::rad_open_sound()
             if (!(s_pulse_rx = pa_simple_new(NULL, "MSHV", PA_STREAM_RECORD, ddevv, "Receive", &ss, NULL, &bufattr, &error)))
             {
                 //fprintf(stderr, __FILE__": pa_simple_new() failed: %s\n", pa_strerror(error));
-                return;
+                return false;
             }
         }
     }
-
+    return true;
 }
 void MsCore::rad_close_sound()
 {

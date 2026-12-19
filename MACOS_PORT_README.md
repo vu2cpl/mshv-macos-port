@@ -34,6 +34,14 @@ Build:
 make -j8
 ```
 
+Qt 6 (optional, 6.10.1 tested): use that Qt's own `qmake` instead. The official
+qt.io Qt for macOS is universal, so name the architecture:
+
+```
+<Qt 6 dir>/macos/bin/qmake CONFIG+=sdk_no_version_check QMAKE_APPLE_DEVICE_ARCHS=arm64 MSHV_macOS.pro
+make -j8
+```
+
 Output: `bin/MSHV.app`. Self-contained — bundle is movable anywhere
 including `/Applications/`. User state lives in
 `~/Library/Application Support/MSHV/` (settings, log, QSO history,
@@ -88,6 +96,7 @@ open --stderr /tmp/mshv.stderr bin/MSHV.app
 | *(2026-10-14, next release)* | **A new install starts with *Use Selected Constant TX Audio Frequency* OFF.** The settings seed came from LZ2HV's rc013 package with this Interface Control option ticked (`static_tx_parms=1#1500`), so on a fresh install with CAT the radio's dial moved on every FT8 / FT4 / FT2 / Q65 transmission: MSHV sends the tone at 1500 Hz and moves the dial by the difference. The signal still landed on the TX marker, but an operator sees the dial jump (reported as 28.074.0 on RX, 28.074.9 on TX with the marker high in the passband). LZ2HV's own seed ships it off (2.76.7: `0#1500`); ours now matches. Only a fresh install is affected; an existing `ms_settings` keeps its own choice, and the box is under *Options → Interface Control*. The same seed hid the decode lists' **Time column in FT8 and FT4** (`def_show_lcols`); it is shown again, as in LZ2HV's seed (*Options → Decode Lists Options → Show/Hide Time Column FT*, saved per mode). |
 | *(2026-10-19, next release)* | **A build given out between releases says which candidate it is.** The window title of a test build now names the release it leads up to and its candidate number — e.g. `MSHV macOS 2.76.7 mac14 rc1` — and the release itself is plain `mac14`. Before, every build after mac13 still called itself mac13. *Check for Updates* counts a candidate as older than its release, so someone running mac14 rc1 is told when mac14 is out, and is not offered mac13. |
 | *(2026-11-17, next release)* | **MSHV's normal style is readable on a Mac in Dark mode.** MSHV has two looks: the normal (light) style and *Palette ▸ MSHV Dark Style*. In the normal style on a Mac whose system appearance is Dark, the decode-list text could not be read, the Speed / Start / BW boxes looked empty and several labels were dark on dark: the style drew its light backgrounds under the system's dark-mode text colours. A new install starts in the normal style, so a Dark-mode Mac showed this at first launch. MSHV now takes the light appearance for itself whenever the normal style is selected (title bar, menus and file dialogs included); the system setting is not changed. *MSHV Dark Style* is unchanged and looks the same in both system appearances. For a dark window, tick *Palette ▸ MSHV Dark Style* and restart MSHV. |
+| *(2026-12-19, next release)* | **LZ2HV's final MSHV 2.76.8.** From 2.76.8: a filter that drops likely false FT8 decodes, builds on Qt 5 and Qt 6, the About and Help pages credit the macOS binaries, a new default DX cluster. **Also the part of 2.76.7 that the Mac releases mac11 to mac13 did not have:** the FT2 / FT4 / FT8 a-priori (AP) state is reset on a band change, a UDP *Configure* message from a logging program sets MSHV's mode, IC-7110 in the Icom list, LZ2HV's FT2 / FT4 / FT8 decoder rework and the FT2 display limit; and a new install no longer starts with LZ2HV's callsign and grid as My Call. On 42 recordings the 2.76.8 build decodes the same 465 messages as the mac14 rc2 build before it. The port now also builds on Qt 6 (6.10.1 tested, same decodes); releases stay on Qt 5.15 for now, and a Qt 6 build will say Qt6 in its file name (LZ2HV's rule). |
 
 Plus a number of small fixes during the same sessions: the
 band-switcher list (just edit `def_band_bt_sw` in `ms_settings`),
@@ -294,7 +303,7 @@ That captures everything mutable.
 
 | Question | Answer |
 |---|---|
-| Which Qt? | qt@5 (5.15.x) — Qt 6 untested |
+| Which Qt? | qt@5 (5.15.x) for releases; also builds on Qt 6 (6.10.1 tested). A Qt 6 build says Qt6 in its file name |
 | Which audio API? | PortAudio over CoreAudio |
 | Which complex.h? | clang built-ins (`__builtin_complex` etc.) — see `mac_complex_shim.h` |
 | Which CPU API? | `host_processor_info(PROCESSOR_CPU_LOAD_INFO)` |

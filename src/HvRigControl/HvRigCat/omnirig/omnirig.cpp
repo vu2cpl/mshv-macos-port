@@ -11,6 +11,1662 @@
  */ 
 #include "omnirig.h"
 #if defined _WIN32_
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+
+#define QAX_DUMPCPP_OMNIRIG_NOINLINES
+//#include "omnirig.h"
+#include <OAIdl.h>
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig9IOmniRigXE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::IOmniRigX::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::IOmniRigX",
+        "SetDialogVisible",
+        "",
+        "DialogVisible",
+        "InterfaceVersion",
+        "Rig1",
+        "OmniRig::IRigX*",
+        "Rig2",
+        "SoftwareVersion",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'SetDialogVisible'
+        QtMocHelpers::SlotData<void(bool)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 2 },
+        }}),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'DialogVisible'
+        QtMocHelpers::PropertyData<bool>(3, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'InterfaceVersion'
+        QtMocHelpers::PropertyData<int>(4, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Rig1'
+        QtMocHelpers::PropertyData<OmniRig::IRigX*>(5, 0x80000000 | 6, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'Rig2'
+        QtMocHelpers::PropertyData<OmniRig::IRigX*>(7, 0x80000000 | 6, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'SoftwareVersion'
+        QtMocHelpers::PropertyData<int>(8, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(9, 9, QMC::EnumFlags{}).add({
+            {   10, RigParamX::PM_UNKNOWN },
+            {   11, RigParamX::PM_FREQ },
+            {   12, RigParamX::PM_FREQA },
+            {   13, RigParamX::PM_FREQB },
+            {   14, RigParamX::PM_PITCH },
+            {   15, RigParamX::PM_RITOFFSET },
+            {   16, RigParamX::PM_RIT0 },
+            {   17, RigParamX::PM_VFOAA },
+            {   18, RigParamX::PM_VFOAB },
+            {   19, RigParamX::PM_VFOBA },
+            {   20, RigParamX::PM_VFOBB },
+            {   21, RigParamX::PM_VFOA },
+            {   22, RigParamX::PM_VFOB },
+            {   23, RigParamX::PM_VFOEQUAL },
+            {   24, RigParamX::PM_VFOSWAP },
+            {   25, RigParamX::PM_SPLITON },
+            {   26, RigParamX::PM_SPLITOFF },
+            {   27, RigParamX::PM_RITON },
+            {   28, RigParamX::PM_RITOFF },
+            {   29, RigParamX::PM_XITON },
+            {   30, RigParamX::PM_XITOFF },
+            {   31, RigParamX::PM_RX },
+            {   32, RigParamX::PM_TX },
+            {   33, RigParamX::PM_CW_U },
+            {   34, RigParamX::PM_CW_L },
+            {   35, RigParamX::PM_SSB_U },
+            {   36, RigParamX::PM_SSB_L },
+            {   37, RigParamX::PM_DIG_U },
+            {   38, RigParamX::PM_DIG_L },
+            {   39, RigParamX::PM_AM },
+            {   40, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(41, 41, QMC::EnumFlags{}).add({
+            {   42, RigStatusX::ST_NOTCONFIGURED },
+            {   43, RigStatusX::ST_DISABLED },
+            {   44, RigStatusX::ST_PORTBUSY },
+            {   45, RigStatusX::ST_NOTRESPONDING },
+            {   46, RigStatusX::ST_ONLINE },
+        }),
+    };
+    return QtMocHelpers::metaObjectData<IOmniRigX, qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject OmniRig::IOmniRigX::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::IOmniRigX::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::IOmniRigX::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IOmniRigXE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::IOmniRigX::IOmniRigX(IDispatch *subobject, QAxObject *parent) :
+    QAxObject(subobject, parent)
+{
+    internalRelease();
+}
+
+int OmniRig::IOmniRigX::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::IOmniRigXEvents::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::IOmniRigXEvents",
+        "CustomReply",
+        "",
+        "QVariant",
+        "ParamsChange",
+        "RigTypeChange",
+        "StatusChange",
+        "VisibleChange",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'CustomReply'
+        QtMocHelpers::SlotData<void(int, QVariant, QVariant)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 }, { 0x80000000 | 3, 2 }, { 0x80000000 | 3, 2 },
+        }}),
+        // Slot 'ParamsChange'
+        QtMocHelpers::SlotData<void(int, int)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 }, { QMetaType::Int, 2 },
+        }}),
+        // Slot 'RigTypeChange'
+        QtMocHelpers::SlotData<void(int)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'StatusChange'
+        QtMocHelpers::SlotData<void(int)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'VisibleChange'
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
+    };
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(8, 8, QMC::EnumFlags{}).add({
+            {    9, RigParamX::PM_UNKNOWN },
+            {   10, RigParamX::PM_FREQ },
+            {   11, RigParamX::PM_FREQA },
+            {   12, RigParamX::PM_FREQB },
+            {   13, RigParamX::PM_PITCH },
+            {   14, RigParamX::PM_RITOFFSET },
+            {   15, RigParamX::PM_RIT0 },
+            {   16, RigParamX::PM_VFOAA },
+            {   17, RigParamX::PM_VFOAB },
+            {   18, RigParamX::PM_VFOBA },
+            {   19, RigParamX::PM_VFOBB },
+            {   20, RigParamX::PM_VFOA },
+            {   21, RigParamX::PM_VFOB },
+            {   22, RigParamX::PM_VFOEQUAL },
+            {   23, RigParamX::PM_VFOSWAP },
+            {   24, RigParamX::PM_SPLITON },
+            {   25, RigParamX::PM_SPLITOFF },
+            {   26, RigParamX::PM_RITON },
+            {   27, RigParamX::PM_RITOFF },
+            {   28, RigParamX::PM_XITON },
+            {   29, RigParamX::PM_XITOFF },
+            {   30, RigParamX::PM_RX },
+            {   31, RigParamX::PM_TX },
+            {   32, RigParamX::PM_CW_U },
+            {   33, RigParamX::PM_CW_L },
+            {   34, RigParamX::PM_SSB_U },
+            {   35, RigParamX::PM_SSB_L },
+            {   36, RigParamX::PM_DIG_U },
+            {   37, RigParamX::PM_DIG_L },
+            {   38, RigParamX::PM_AM },
+            {   39, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(40, 40, QMC::EnumFlags{}).add({
+            {   41, RigStatusX::ST_NOTCONFIGURED },
+            {   42, RigStatusX::ST_DISABLED },
+            {   43, RigStatusX::ST_PORTBUSY },
+            {   44, RigStatusX::ST_NOTRESPONDING },
+            {   45, RigStatusX::ST_ONLINE },
+        }),
+    };
+    return QtMocHelpers::metaObjectData<IOmniRigXEvents, qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject OmniRig::IOmniRigXEvents::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::IOmniRigXEvents::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::IOmniRigXEvents::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig15IOmniRigXEventsE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::IOmniRigXEvents::IOmniRigXEvents(IDispatch *subobject, QAxObject *parent) :
+    QAxObject(subobject, parent)
+{
+    internalRelease();
+}
+
+int OmniRig::IOmniRigXEvents::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig8OmniRigXE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::OmniRigX::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig8OmniRigXE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::OmniRigX",
+        "Event Interface 1",
+        "IOmniRigXEvents",
+        "Interface 0",
+        "IOmniRigX",
+        "CustomReply",
+        "",
+        "QVariant",
+        "ParamsChange",
+        "RigTypeChange",
+        "StatusChange",
+        "VisibleChange",
+        "SetDialogVisible",
+        "DialogVisible",
+        "InterfaceVersion",
+        "Rig1",
+        "OmniRig::IRigX*",
+        "Rig2",
+        "SoftwareVersion",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Signal 'CustomReply'
+        QtMocHelpers::SignalData<void(int, QVariant, QVariant)>(5, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 6 }, { 0x80000000 | 7, 6 }, { 0x80000000 | 7, 6 },
+        }}),
+        // Signal 'ParamsChange'
+        QtMocHelpers::SignalData<void(int, int)>(8, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 6 }, { QMetaType::Int, 6 },
+        }}),
+        // Signal 'RigTypeChange'
+        QtMocHelpers::SignalData<void(int)>(9, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 6 },
+        }}),
+        // Signal 'StatusChange'
+        QtMocHelpers::SignalData<void(int)>(10, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 6 },
+        }}),
+        // Signal 'VisibleChange'
+        QtMocHelpers::SignalData<void()>(11, 6, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'SetDialogVisible'
+        QtMocHelpers::SlotData<void(bool)>(12, 6, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 6 },
+        }}),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'DialogVisible'
+        QtMocHelpers::PropertyData<bool>(13, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'InterfaceVersion'
+        QtMocHelpers::PropertyData<int>(14, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Rig1'
+        QtMocHelpers::PropertyData<OmniRig::IRigX*>(15, 0x80000000 | 16, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'Rig2'
+        QtMocHelpers::PropertyData<OmniRig::IRigX*>(17, 0x80000000 | 16, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'SoftwareVersion'
+        QtMocHelpers::PropertyData<int>(18, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(19, 19, QMC::EnumFlags{}).add({
+            {   20, RigParamX::PM_UNKNOWN },
+            {   21, RigParamX::PM_FREQ },
+            {   22, RigParamX::PM_FREQA },
+            {   23, RigParamX::PM_FREQB },
+            {   24, RigParamX::PM_PITCH },
+            {   25, RigParamX::PM_RITOFFSET },
+            {   26, RigParamX::PM_RIT0 },
+            {   27, RigParamX::PM_VFOAA },
+            {   28, RigParamX::PM_VFOAB },
+            {   29, RigParamX::PM_VFOBA },
+            {   30, RigParamX::PM_VFOBB },
+            {   31, RigParamX::PM_VFOA },
+            {   32, RigParamX::PM_VFOB },
+            {   33, RigParamX::PM_VFOEQUAL },
+            {   34, RigParamX::PM_VFOSWAP },
+            {   35, RigParamX::PM_SPLITON },
+            {   36, RigParamX::PM_SPLITOFF },
+            {   37, RigParamX::PM_RITON },
+            {   38, RigParamX::PM_RITOFF },
+            {   39, RigParamX::PM_XITON },
+            {   40, RigParamX::PM_XITOFF },
+            {   41, RigParamX::PM_RX },
+            {   42, RigParamX::PM_TX },
+            {   43, RigParamX::PM_CW_U },
+            {   44, RigParamX::PM_CW_L },
+            {   45, RigParamX::PM_SSB_U },
+            {   46, RigParamX::PM_SSB_L },
+            {   47, RigParamX::PM_DIG_U },
+            {   48, RigParamX::PM_DIG_L },
+            {   49, RigParamX::PM_AM },
+            {   50, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(51, 51, QMC::EnumFlags{}).add({
+            {   52, RigStatusX::ST_NOTCONFIGURED },
+            {   53, RigStatusX::ST_DISABLED },
+            {   54, RigStatusX::ST_PORTBUSY },
+            {   55, RigStatusX::ST_NOTRESPONDING },
+            {   56, RigStatusX::ST_ONLINE },
+        }),
+    };
+    QtMocHelpers::UintData qt_constructors {};
+    QtMocHelpers::ClassInfos qt_classinfo({
+            {    1,    2 },
+            {    3,    4 },
+    });
+    return QtMocHelpers::metaObjectData<OmniRigX, qt_meta_tag_ZN7OmniRig8OmniRigXE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums, qt_constructors, qt_classinfo);
+}
+Q_CONSTINIT const QMetaObject OmniRig::OmniRigX::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8OmniRigXE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8OmniRigXE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig8OmniRigXE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::OmniRigX::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::OmniRigX::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8OmniRigXE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::OmniRigX::OmniRigX(QObject *parent) :
+    QAxObject(parent)
+{
+    setControl(QStringLiteral("{0839e8c6-ed30-4950-8087-966f970f0cae}"));
+}
+
+int OmniRig::OmniRigX::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig5IRigXE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::IRigX::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig5IRigXE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::IRigX",
+        "ClearRit",
+        "",
+        "FrequencyOfTone",
+        "GetRxFrequency",
+        "GetTxFrequency",
+        "IsParamReadable",
+        "OmniRig::RigParamX",
+        "IsParamWriteable",
+        "SendCustomCommand",
+        "QVariant",
+        "SetFreq",
+        "SetFreqA",
+        "SetFreqB",
+        "SetMode",
+        "SetPitch",
+        "SetRit",
+        "SetRitOffset",
+        "SetSimplexMode",
+        "SetSplit",
+        "SetSplitMode",
+        "SetTx",
+        "SetVfo",
+        "SetXit",
+        "Freq",
+        "FreqA",
+        "FreqB",
+        "Mode",
+        "Pitch",
+        "PortBits",
+        "OmniRig::IPortBits*",
+        "ReadableParams",
+        "RigType",
+        "Rit",
+        "RitOffset",
+        "Split",
+        "Status",
+        "StatusStr",
+        "Tx",
+        "Vfo",
+        "WriteableParams",
+        "Xit",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'ClearRit'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'FrequencyOfTone'
+        QtMocHelpers::SlotData<int(int)>(3, 2, QMC::AccessPublic, QMetaType::Int, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'GetRxFrequency'
+        QtMocHelpers::SlotData<int()>(4, 2, QMC::AccessPublic, QMetaType::Int),
+        // Slot 'GetTxFrequency'
+        QtMocHelpers::SlotData<int()>(5, 2, QMC::AccessPublic, QMetaType::Int),
+        // Slot 'IsParamReadable'
+        QtMocHelpers::SlotData<bool(OmniRig::RigParamX)>(6, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'IsParamWriteable'
+        QtMocHelpers::SlotData<bool(OmniRig::RigParamX)>(8, 2, QMC::AccessPublic, QMetaType::Bool, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SendCustomCommand'
+        QtMocHelpers::SlotData<void(QVariant, int, QVariant)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 10, 2 }, { QMetaType::Int, 2 }, { 0x80000000 | 10, 2 },
+        }}),
+        // Slot 'SetFreq'
+        QtMocHelpers::SlotData<void(int)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetFreqA'
+        QtMocHelpers::SlotData<void(int)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetFreqB'
+        QtMocHelpers::SlotData<void(int)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetMode'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SetPitch'
+        QtMocHelpers::SlotData<void(int)>(15, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetRit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SetRitOffset'
+        QtMocHelpers::SlotData<void(int)>(17, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetSimplexMode'
+        QtMocHelpers::SlotData<void(int)>(18, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetSplit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(19, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SetSplitMode'
+        QtMocHelpers::SlotData<void(int, int)>(20, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 2 }, { QMetaType::Int, 2 },
+        }}),
+        // Slot 'SetTx'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SetVfo'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(22, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+        // Slot 'SetXit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(23, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 7, 2 },
+        }}),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'Freq'
+        QtMocHelpers::PropertyData<int>(24, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'FreqA'
+        QtMocHelpers::PropertyData<int>(25, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'FreqB'
+        QtMocHelpers::PropertyData<int>(26, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Mode'
+        QtMocHelpers::PropertyData<int>(27, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Pitch'
+        QtMocHelpers::PropertyData<int>(28, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'PortBits'
+        QtMocHelpers::PropertyData<OmniRig::IPortBits*>(29, 0x80000000 | 30, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'ReadableParams'
+        QtMocHelpers::PropertyData<int>(31, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'RigType'
+        QtMocHelpers::PropertyData<QString>(32, QMetaType::QString, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Rit'
+        QtMocHelpers::PropertyData<int>(33, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'RitOffset'
+        QtMocHelpers::PropertyData<int>(34, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Split'
+        QtMocHelpers::PropertyData<int>(35, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Status'
+        QtMocHelpers::PropertyData<int>(36, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'StatusStr'
+        QtMocHelpers::PropertyData<QString>(37, QMetaType::QString, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Tx'
+        QtMocHelpers::PropertyData<int>(38, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Vfo'
+        QtMocHelpers::PropertyData<int>(39, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'WriteableParams'
+        QtMocHelpers::PropertyData<int>(40, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Xit'
+        QtMocHelpers::PropertyData<int>(41, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(42, 42, QMC::EnumFlags{}).add({
+            {   43, RigParamX::PM_UNKNOWN },
+            {   44, RigParamX::PM_FREQ },
+            {   45, RigParamX::PM_FREQA },
+            {   46, RigParamX::PM_FREQB },
+            {   47, RigParamX::PM_PITCH },
+            {   48, RigParamX::PM_RITOFFSET },
+            {   49, RigParamX::PM_RIT0 },
+            {   50, RigParamX::PM_VFOAA },
+            {   51, RigParamX::PM_VFOAB },
+            {   52, RigParamX::PM_VFOBA },
+            {   53, RigParamX::PM_VFOBB },
+            {   54, RigParamX::PM_VFOA },
+            {   55, RigParamX::PM_VFOB },
+            {   56, RigParamX::PM_VFOEQUAL },
+            {   57, RigParamX::PM_VFOSWAP },
+            {   58, RigParamX::PM_SPLITON },
+            {   59, RigParamX::PM_SPLITOFF },
+            {   60, RigParamX::PM_RITON },
+            {   61, RigParamX::PM_RITOFF },
+            {   62, RigParamX::PM_XITON },
+            {   63, RigParamX::PM_XITOFF },
+            {   64, RigParamX::PM_RX },
+            {   65, RigParamX::PM_TX },
+            {   66, RigParamX::PM_CW_U },
+            {   67, RigParamX::PM_CW_L },
+            {   68, RigParamX::PM_SSB_U },
+            {   69, RigParamX::PM_SSB_L },
+            {   70, RigParamX::PM_DIG_U },
+            {   71, RigParamX::PM_DIG_L },
+            {   72, RigParamX::PM_AM },
+            {   73, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(74, 74, QMC::EnumFlags{}).add({
+            {   75, RigStatusX::ST_NOTCONFIGURED },
+            {   76, RigStatusX::ST_DISABLED },
+            {   77, RigStatusX::ST_PORTBUSY },
+            {   78, RigStatusX::ST_NOTRESPONDING },
+            {   79, RigStatusX::ST_ONLINE },
+        }),
+    };
+    return QtMocHelpers::metaObjectData<IRigX, qt_meta_tag_ZN7OmniRig5IRigXE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject OmniRig::IRigX::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig5IRigXE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig5IRigXE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig5IRigXE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::IRigX::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::IRigX::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig5IRigXE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::IRigX::IRigX(IDispatch *subobject, QAxObject *parent) :
+    QAxObject(subobject, parent)
+{
+    internalRelease();
+}
+
+int OmniRig::IRigX::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig4RigXE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::RigX::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig4RigXE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::RigX",
+        "Interface 0",
+        "IRigX",
+        "ClearRit",
+        "",
+        "FrequencyOfTone",
+        "GetRxFrequency",
+        "GetTxFrequency",
+        "IsParamReadable",
+        "OmniRig::RigParamX",
+        "IsParamWriteable",
+        "SendCustomCommand",
+        "QVariant",
+        "SetFreq",
+        "SetFreqA",
+        "SetFreqB",
+        "SetMode",
+        "SetPitch",
+        "SetRit",
+        "SetRitOffset",
+        "SetSimplexMode",
+        "SetSplit",
+        "SetSplitMode",
+        "SetTx",
+        "SetVfo",
+        "SetXit",
+        "Freq",
+        "FreqA",
+        "FreqB",
+        "Mode",
+        "Pitch",
+        "PortBits",
+        "OmniRig::IPortBits*",
+        "ReadableParams",
+        "RigType",
+        "Rit",
+        "RitOffset",
+        "Split",
+        "Status",
+        "StatusStr",
+        "Tx",
+        "Vfo",
+        "WriteableParams",
+        "Xit",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'ClearRit'
+        QtMocHelpers::SlotData<void()>(3, 4, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'FrequencyOfTone'
+        QtMocHelpers::SlotData<int(int)>(5, 4, QMC::AccessPublic, QMetaType::Int, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'GetRxFrequency'
+        QtMocHelpers::SlotData<int()>(6, 4, QMC::AccessPublic, QMetaType::Int),
+        // Slot 'GetTxFrequency'
+        QtMocHelpers::SlotData<int()>(7, 4, QMC::AccessPublic, QMetaType::Int),
+        // Slot 'IsParamReadable'
+        QtMocHelpers::SlotData<bool(OmniRig::RigParamX)>(8, 4, QMC::AccessPublic, QMetaType::Bool, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'IsParamWriteable'
+        QtMocHelpers::SlotData<bool(OmniRig::RigParamX)>(10, 4, QMC::AccessPublic, QMetaType::Bool, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SendCustomCommand'
+        QtMocHelpers::SlotData<void(QVariant, int, QVariant)>(11, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 12, 4 }, { QMetaType::Int, 4 }, { 0x80000000 | 12, 4 },
+        }}),
+        // Slot 'SetFreq'
+        QtMocHelpers::SlotData<void(int)>(13, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetFreqA'
+        QtMocHelpers::SlotData<void(int)>(14, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetFreqB'
+        QtMocHelpers::SlotData<void(int)>(15, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetMode'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(16, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SetPitch'
+        QtMocHelpers::SlotData<void(int)>(17, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetRit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(18, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SetRitOffset'
+        QtMocHelpers::SlotData<void(int)>(19, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetSimplexMode'
+        QtMocHelpers::SlotData<void(int)>(20, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetSplit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(21, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SetSplitMode'
+        QtMocHelpers::SlotData<void(int, int)>(22, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 4 }, { QMetaType::Int, 4 },
+        }}),
+        // Slot 'SetTx'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(23, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SetVfo'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(24, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+        // Slot 'SetXit'
+        QtMocHelpers::SlotData<void(OmniRig::RigParamX)>(25, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 4 },
+        }}),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'Freq'
+        QtMocHelpers::PropertyData<int>(26, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'FreqA'
+        QtMocHelpers::PropertyData<int>(27, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'FreqB'
+        QtMocHelpers::PropertyData<int>(28, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Mode'
+        QtMocHelpers::PropertyData<int>(29, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Pitch'
+        QtMocHelpers::PropertyData<int>(30, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'PortBits'
+        QtMocHelpers::PropertyData<OmniRig::IPortBits*>(31, 0x80000000 | 32, QMC::Readable | QMC::Designable | QMC::Scriptable | QMC::EnumOrFlag),
+        // property 'ReadableParams'
+        QtMocHelpers::PropertyData<int>(33, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'RigType'
+        QtMocHelpers::PropertyData<QString>(34, QMetaType::QString, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Rit'
+        QtMocHelpers::PropertyData<int>(35, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'RitOffset'
+        QtMocHelpers::PropertyData<int>(36, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Split'
+        QtMocHelpers::PropertyData<int>(37, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Status'
+        QtMocHelpers::PropertyData<int>(38, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'StatusStr'
+        QtMocHelpers::PropertyData<QString>(39, QMetaType::QString, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Tx'
+        QtMocHelpers::PropertyData<int>(40, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Vfo'
+        QtMocHelpers::PropertyData<int>(41, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'WriteableParams'
+        QtMocHelpers::PropertyData<int>(42, QMetaType::Int, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Xit'
+        QtMocHelpers::PropertyData<int>(43, QMetaType::Int, QMC::DefaultPropertyFlags | QMC::Writable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(44, 44, QMC::EnumFlags{}).add({
+            {   45, RigParamX::PM_UNKNOWN },
+            {   46, RigParamX::PM_FREQ },
+            {   47, RigParamX::PM_FREQA },
+            {   48, RigParamX::PM_FREQB },
+            {   49, RigParamX::PM_PITCH },
+            {   50, RigParamX::PM_RITOFFSET },
+            {   51, RigParamX::PM_RIT0 },
+            {   52, RigParamX::PM_VFOAA },
+            {   53, RigParamX::PM_VFOAB },
+            {   54, RigParamX::PM_VFOBA },
+            {   55, RigParamX::PM_VFOBB },
+            {   56, RigParamX::PM_VFOA },
+            {   57, RigParamX::PM_VFOB },
+            {   58, RigParamX::PM_VFOEQUAL },
+            {   59, RigParamX::PM_VFOSWAP },
+            {   60, RigParamX::PM_SPLITON },
+            {   61, RigParamX::PM_SPLITOFF },
+            {   62, RigParamX::PM_RITON },
+            {   63, RigParamX::PM_RITOFF },
+            {   64, RigParamX::PM_XITON },
+            {   65, RigParamX::PM_XITOFF },
+            {   66, RigParamX::PM_RX },
+            {   67, RigParamX::PM_TX },
+            {   68, RigParamX::PM_CW_U },
+            {   69, RigParamX::PM_CW_L },
+            {   70, RigParamX::PM_SSB_U },
+            {   71, RigParamX::PM_SSB_L },
+            {   72, RigParamX::PM_DIG_U },
+            {   73, RigParamX::PM_DIG_L },
+            {   74, RigParamX::PM_AM },
+            {   75, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(76, 76, QMC::EnumFlags{}).add({
+            {   77, RigStatusX::ST_NOTCONFIGURED },
+            {   78, RigStatusX::ST_DISABLED },
+            {   79, RigStatusX::ST_PORTBUSY },
+            {   80, RigStatusX::ST_NOTRESPONDING },
+            {   81, RigStatusX::ST_ONLINE },
+        }),
+    };
+    QtMocHelpers::UintData qt_constructors {};
+    QtMocHelpers::ClassInfos qt_classinfo({
+            {    1,    2 },
+    });
+    return QtMocHelpers::metaObjectData<RigX, qt_meta_tag_ZN7OmniRig4RigXE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums, qt_constructors, qt_classinfo);
+}
+Q_CONSTINIT const QMetaObject OmniRig::RigX::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig4RigXE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig4RigXE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig4RigXE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::RigX::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::RigX::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig4RigXE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::RigX::RigX(QObject *parent) :
+    QAxObject(parent)
+{
+    setControl(QStringLiteral("{78aecfa2-3f52-4e39-98d3-1646c00a6234}"));
+}
+
+int OmniRig::RigX::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig9IPortBitsE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::IPortBits::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig9IPortBitsE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::IPortBits",
+        "Lock",
+        "",
+        "SetDtr",
+        "SetRts",
+        "Unlock",
+        "Cts",
+        "Dsr",
+        "Dtr",
+        "Rts",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'Lock'
+        QtMocHelpers::SlotData<bool()>(1, 2, QMC::AccessPublic, QMetaType::Bool),
+        // Slot 'SetDtr'
+        QtMocHelpers::SlotData<void(bool)>(3, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 2 },
+        }}),
+        // Slot 'SetRts'
+        QtMocHelpers::SlotData<void(bool)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 2 },
+        }}),
+        // Slot 'Unlock'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'Cts'
+        QtMocHelpers::PropertyData<bool>(6, QMetaType::Bool, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Dsr'
+        QtMocHelpers::PropertyData<bool>(7, QMetaType::Bool, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Dtr'
+        QtMocHelpers::PropertyData<bool>(8, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Rts'
+        QtMocHelpers::PropertyData<bool>(9, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(10, 10, QMC::EnumFlags{}).add({
+            {   11, RigParamX::PM_UNKNOWN },
+            {   12, RigParamX::PM_FREQ },
+            {   13, RigParamX::PM_FREQA },
+            {   14, RigParamX::PM_FREQB },
+            {   15, RigParamX::PM_PITCH },
+            {   16, RigParamX::PM_RITOFFSET },
+            {   17, RigParamX::PM_RIT0 },
+            {   18, RigParamX::PM_VFOAA },
+            {   19, RigParamX::PM_VFOAB },
+            {   20, RigParamX::PM_VFOBA },
+            {   21, RigParamX::PM_VFOBB },
+            {   22, RigParamX::PM_VFOA },
+            {   23, RigParamX::PM_VFOB },
+            {   24, RigParamX::PM_VFOEQUAL },
+            {   25, RigParamX::PM_VFOSWAP },
+            {   26, RigParamX::PM_SPLITON },
+            {   27, RigParamX::PM_SPLITOFF },
+            {   28, RigParamX::PM_RITON },
+            {   29, RigParamX::PM_RITOFF },
+            {   30, RigParamX::PM_XITON },
+            {   31, RigParamX::PM_XITOFF },
+            {   32, RigParamX::PM_RX },
+            {   33, RigParamX::PM_TX },
+            {   34, RigParamX::PM_CW_U },
+            {   35, RigParamX::PM_CW_L },
+            {   36, RigParamX::PM_SSB_U },
+            {   37, RigParamX::PM_SSB_L },
+            {   38, RigParamX::PM_DIG_U },
+            {   39, RigParamX::PM_DIG_L },
+            {   40, RigParamX::PM_AM },
+            {   41, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(42, 42, QMC::EnumFlags{}).add({
+            {   43, RigStatusX::ST_NOTCONFIGURED },
+            {   44, RigStatusX::ST_DISABLED },
+            {   45, RigStatusX::ST_PORTBUSY },
+            {   46, RigStatusX::ST_NOTRESPONDING },
+            {   47, RigStatusX::ST_ONLINE },
+        }),
+    };
+    return QtMocHelpers::metaObjectData<IPortBits, qt_meta_tag_ZN7OmniRig9IPortBitsE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums);
+}
+Q_CONSTINIT const QMetaObject OmniRig::IPortBits::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IPortBitsE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IPortBitsE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig9IPortBitsE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::IPortBits::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::IPortBits::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig9IPortBitsE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::IPortBits::IPortBits(IDispatch *subobject, QAxObject *parent) :
+    QAxObject(subobject, parent)
+{
+    internalRelease();
+}
+
+int OmniRig::IPortBits::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+/****************************************************************************
+** Meta object code from reading C++ file '(null)'
+**
+** Created by: The Qt Meta Object Compiler version 69 (Qt 6.10.1)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <QtCore/qmetatype.h>
+
+#include <QtCore/qtmochelpers.h>
+
+#include <memory>
+
+
+#include <QtCore/qxptype_traits.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file '(null)' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 69
+#error "This file was generated using the moc from 6.10.1. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+QT_WARNING_DISABLE_GCC("-Wuseless-cast")
+namespace {
+struct qt_meta_tag_ZN7OmniRig8PortBitsE_t {};
+} // unnamed namespace
+
+template <> constexpr inline auto OmniRig::PortBits::qt_create_metaobjectdata<qt_meta_tag_ZN7OmniRig8PortBitsE_t>()
+{
+    namespace QMC = QtMocConstants;
+    QtMocHelpers::StringRefStorage qt_stringData {
+        "OmniRig::PortBits",
+        "Interface 0",
+        "IPortBits",
+        "Lock",
+        "",
+        "SetDtr",
+        "SetRts",
+        "Unlock",
+        "Cts",
+        "Dsr",
+        "Dtr",
+        "Rts",
+        "RigParamX",
+        "PM_UNKNOWN",
+        "PM_FREQ",
+        "PM_FREQA",
+        "PM_FREQB",
+        "PM_PITCH",
+        "PM_RITOFFSET",
+        "PM_RIT0",
+        "PM_VFOAA",
+        "PM_VFOAB",
+        "PM_VFOBA",
+        "PM_VFOBB",
+        "PM_VFOA",
+        "PM_VFOB",
+        "PM_VFOEQUAL",
+        "PM_VFOSWAP",
+        "PM_SPLITON",
+        "PM_SPLITOFF",
+        "PM_RITON",
+        "PM_RITOFF",
+        "PM_XITON",
+        "PM_XITOFF",
+        "PM_RX",
+        "PM_TX",
+        "PM_CW_U",
+        "PM_CW_L",
+        "PM_SSB_U",
+        "PM_SSB_L",
+        "PM_DIG_U",
+        "PM_DIG_L",
+        "PM_AM",
+        "PM_FM",
+        "RigStatusX",
+        "ST_NOTCONFIGURED",
+        "ST_DISABLED",
+        "ST_PORTBUSY",
+        "ST_NOTRESPONDING",
+        "ST_ONLINE"
+    };
+
+    QtMocHelpers::UintData qt_methods {
+        // Slot 'Lock'
+        QtMocHelpers::SlotData<bool()>(3, 4, QMC::AccessPublic, QMetaType::Bool),
+        // Slot 'SetDtr'
+        QtMocHelpers::SlotData<void(bool)>(5, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 4 },
+        }}),
+        // Slot 'SetRts'
+        QtMocHelpers::SlotData<void(bool)>(6, 4, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 4 },
+        }}),
+        // Slot 'Unlock'
+        QtMocHelpers::SlotData<void()>(7, 4, QMC::AccessPublic, QMetaType::Void),
+    };
+    QtMocHelpers::UintData qt_properties {
+        // property 'Cts'
+        QtMocHelpers::PropertyData<bool>(8, QMetaType::Bool, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Dsr'
+        QtMocHelpers::PropertyData<bool>(9, QMetaType::Bool, QMC::Readable | QMC::Designable | QMC::Scriptable),
+        // property 'Dtr'
+        QtMocHelpers::PropertyData<bool>(10, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+        // property 'Rts'
+        QtMocHelpers::PropertyData<bool>(11, QMetaType::Bool, QMC::DefaultPropertyFlags | QMC::Writable),
+    };
+    QtMocHelpers::UintData qt_enums {
+        // enum 'RigParamX'
+        QtMocHelpers::EnumData<enum RigParamX>(12, 12, QMC::EnumFlags{}).add({
+            {   13, RigParamX::PM_UNKNOWN },
+            {   14, RigParamX::PM_FREQ },
+            {   15, RigParamX::PM_FREQA },
+            {   16, RigParamX::PM_FREQB },
+            {   17, RigParamX::PM_PITCH },
+            {   18, RigParamX::PM_RITOFFSET },
+            {   19, RigParamX::PM_RIT0 },
+            {   20, RigParamX::PM_VFOAA },
+            {   21, RigParamX::PM_VFOAB },
+            {   22, RigParamX::PM_VFOBA },
+            {   23, RigParamX::PM_VFOBB },
+            {   24, RigParamX::PM_VFOA },
+            {   25, RigParamX::PM_VFOB },
+            {   26, RigParamX::PM_VFOEQUAL },
+            {   27, RigParamX::PM_VFOSWAP },
+            {   28, RigParamX::PM_SPLITON },
+            {   29, RigParamX::PM_SPLITOFF },
+            {   30, RigParamX::PM_RITON },
+            {   31, RigParamX::PM_RITOFF },
+            {   32, RigParamX::PM_XITON },
+            {   33, RigParamX::PM_XITOFF },
+            {   34, RigParamX::PM_RX },
+            {   35, RigParamX::PM_TX },
+            {   36, RigParamX::PM_CW_U },
+            {   37, RigParamX::PM_CW_L },
+            {   38, RigParamX::PM_SSB_U },
+            {   39, RigParamX::PM_SSB_L },
+            {   40, RigParamX::PM_DIG_U },
+            {   41, RigParamX::PM_DIG_L },
+            {   42, RigParamX::PM_AM },
+            {   43, RigParamX::PM_FM },
+        }),
+        // enum 'RigStatusX'
+        QtMocHelpers::EnumData<enum RigStatusX>(44, 44, QMC::EnumFlags{}).add({
+            {   45, RigStatusX::ST_NOTCONFIGURED },
+            {   46, RigStatusX::ST_DISABLED },
+            {   47, RigStatusX::ST_PORTBUSY },
+            {   48, RigStatusX::ST_NOTRESPONDING },
+            {   49, RigStatusX::ST_ONLINE },
+        }),
+    };
+    QtMocHelpers::UintData qt_constructors {};
+    QtMocHelpers::ClassInfos qt_classinfo({
+            {    1,    2 },
+    });
+    return QtMocHelpers::metaObjectData<PortBits, qt_meta_tag_ZN7OmniRig8PortBitsE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+            qt_methods, qt_properties, qt_enums, qt_constructors, qt_classinfo);
+}
+Q_CONSTINIT const QMetaObject OmniRig::PortBits::staticMetaObject = { {
+    QMetaObject::SuperData::link<QAxBaseObject::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8PortBitsE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8PortBitsE_t>.data,
+    nullptr,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN7OmniRig8PortBitsE_t>.metaTypes,
+    nullptr
+} };
+
+
+const QMetaObject *OmniRig::PortBits::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *OmniRig::PortBits::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN7OmniRig8PortBitsE_t>.strings))
+        return static_cast<void*>(this);
+    return QAxBaseObject::qt_metacast(_clname);
+}
+QT_WARNING_POP
+
+
+OmniRig::PortBits::PortBits(QObject *parent) :
+    QAxObject(parent)
+{
+    setControl(QStringLiteral("{b786de29-3b3d-4c66-b7c4-547f9a77a21d}"));
+}
+
+int OmniRig::PortBits::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    return QAxObject::qt_metacall(_c, _id, _a);
+}
+
+
+#else
+//---------------------------------------------------------------------------------------------------------------
 #define QAX_DUMPCPP_OMNIRIG_NOINLINES
 
 using namespace OmniRig;
@@ -868,4 +2524,5 @@ void *PortBits::qt_metacast(const char *_clname)
         return static_cast<void*>(const_cast<PortBits*>(this));
     return QAxObject::qt_metacast(_clname);
 }
+#endif
 #endif

@@ -135,9 +135,9 @@ void Elecraft::set_freq(unsigned long long freq)
     frq.append(QString("%1").arg(freq,11,10,QChar('0')));
     frq.append(";");
 
-    for (int i = 0; i < frq.count(); i++)
+    for (int i = 0; i < frq.size(); i++)
         cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count()); /* get native sequence */
+    emit EmitWriteCmd(cmdnc,frq.size()); /* get native sequence */
 
     //qDebug()<<"freqbuf="<<freq<<frq;
 }
@@ -159,8 +159,8 @@ void Elecraft::set_mode(QString str)
     //else if (str=="DIGL") md.append("9;");//DIGL 9    	
     else return;
 
-    for (int i = 0; i < md.count(); i++) cmdnc[i]=md.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,md.count()); /* get native sequence */
+    for (int i = 0; i < md.size(); i++) cmdnc[i]=md.at(i).toLatin1();
+    emit EmitWriteCmd(cmdnc,md.size()); /* get native sequence */
 }
 void Elecraft::get_freq()
 {

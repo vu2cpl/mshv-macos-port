@@ -34,8 +34,12 @@
 #include <QtCore/QThread>
 #include <QtCore/QReadWriteLock>
 #include <QtCore/QMutexLocker>
+
+#ifdef USE_QESP_WARNING
 #include <QtCore/QDebug>
-#include <QtCore/QRegExp>
+#endif
+
+#include <QtCore/QRegularExpression>
 #include <QtCore/QMetaType>
 #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 #  include <QtCore/QWinEventNotifier>
@@ -65,7 +69,7 @@ void QextSerialPortPrivate::platformSpecificDestruct() {
 */
 static QString fullPortNameWin(const QString &name)
 {
-    QRegExp rx(QLatin1String("^COM(\\d+)"));
+    QRegularExpression rx(QLatin1String("^COM(\\d+)"));
     QString fullName(name);
     if (fullName.contains(rx))
         fullName.prepend(QLatin1String("\\\\.\\"));
@@ -105,7 +109,9 @@ bool QextSerialPortPrivate::open_sys(QIODevice::OpenMode mode)
         //init event driven approach
         if (queryMode == QextSerialPort::EventDriven) {
             if (!SetCommMask(handle, EV_TXEMPTY | EV_RXCHAR | EV_DSR)) {
+#ifdef USE_QESP_WARNING            	
                 QESP_WARNING()<<"failed to set Comm Mask. Error code:"<<GetLastError();
+#endif                
                 return false;
             }
             winEventNotifier = new QWinEventNotifier(overlap.hEvent, q);
@@ -242,12 +248,22 @@ qint64 QextSerialPortPrivate::writeData_sys(const char *data, qint64 maxSize)
             pendingWrites.append(newOverlapWrite);
         }
         else {
+#ifdef USE_QESP_WARNING        	
             QESP_WARNING()<<"QextSerialPort write error:"<<GetLastError();
-            failed = true;
-            if (!CancelIo(newOverlapWrite->hEvent))
-                QESP_WARNING("QextSerialPort: couldn't cancel IO");
+#endif            
+            failed = true;           
+            if (!CancelIo(newOverlapWrite->hEvent)) 
+            {
+#ifdef USE_QESP_WARNING             	
+            	QESP_WARNING("QextSerialPort: couldn't cancel IO");
+#endif            	           	
+           	}
             if (!CloseHandle(newOverlapWrite->hEvent))
-                QESP_WARNING("QextSerialPort: couldn't close OVERLAPPED handle");
+            {
+#ifdef USE_QESP_WARNING             	
+            	QESP_WARNING("QextSerialPort: couldn't close OVERLAPPED handle"); 
+#endif            	           	
+           	}            
             delete newOverlapWrite;
         }
     } else if (!WriteFile(handle, (void *)data, (DWORD)maxSize, &bytesWritten, NULL)) {
@@ -305,7 +321,9 @@ void QextSerialPortPrivate::_q_onWinEvent(HANDLE h)
                     totalBytesWritten += numBytes;
                 } else if (GetLastError() != ERROR_IO_INCOMPLETE) {
                     overlapsToDelete.append(o);
+#ifdef USE_QESP_WARNING                    
                     QESP_WARNING()<<"CommEvent overlapped write error:" << GetLastError();
+#endif                    
                 }
             }
 

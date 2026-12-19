@@ -94,21 +94,31 @@ bool Rawplayer::lin_initialize(char *device_name,int bpsmpl)
         ss.format = Format_LE_BE;
         ss.rate = (uint32_t)Rawplayer::pa_sa_rate;
         ss.channels = 2;
-
-        /*int latency = 200000;//in useconds  1000000;
-        pa_buffer_attr bufattr;
-        //memset(&bufattr, 0, sizeof(bufattr));
-        bufattr.fragsize = (uint32_t)-1;//=255
-        bufattr.maxlength = pa_usec_to_bytes(latency,&ss);
-        bufattr.minreq = pa_usec_to_bytes(0,&ss);
-        bufattr.prebuf = (uint32_t)-1;//=255
-        bufattr.tlength = pa_usec_to_bytes(latency,&ss);*/
+        
+        /*size_t min_chunk = pa_usec_to_bytes(25000, &ss);   // 25ms minimum write request
+        size_t target    = pa_usec_to_bytes(100000, &ss);  // 100ms target playback buffer
+        size_t max_buf   = pa_usec_to_bytes(200000, &ss);  // 200ms maximum buffer capacity
+        // --- PLAYBACK PARAMETERS ---
+        // Target length: The ideal buffer fill level PulseAudio/PipeWire tries to maintain (100ms).
+		// This is the primary setting controlling overall playback latency.
+        bufattr.tlength   = (uint32_t)target;
+		// Minimum request: Server asks your app for more data when free space reaches this size (25ms).
+		// Smaller values = more frequent callbacks, less chance of buffer underrun.
+		// (Setting to (uint32_t)-1 lets the server pick a safe fraction of tlength automatically).
+        bufattr.minreq    = (uint32_t)min_chunk;
+		// Pre-buffering: Playback stays paused until this many bytes are buffered (100ms).
+		// Prevents immediate stuttering on startup. Usually set equal to tlength or (uint32_t)-1.
+        bufattr.prebuf    = (uint32_t)target;
+		// Max length: Hard ceiling on server buffer memory (200ms). Use (uint32_t)-1 for default.
+        bufattr.maxlength = (uint32_t)max_buf;
+		// --- RECORDING-ONLY PARAMETER (Ignored for playback) ---
+        bufattr.fragsize  = (uint32_t)-1;*/
 
         int error = 0;
         str_device_name.remove("pulse: ");
         if (str_device_name == "default")
         {
-        	//qDebug()<<"-----------------------"<<"default";
+            //qDebug()<<"-----------------------"<<"default";
             if (!(s_pulse_tx = pa_simple_new(NULL, "MSHV", PA_STREAM_PLAYBACK, NULL, "Transmit", &ss, NULL, NULL, &error)))
             {
                 //fprintf(stderr, __FILE__": pa_simple_new() failed: %s\n", pa_strerror(error));
@@ -118,8 +128,8 @@ bool Rawplayer::lin_initialize(char *device_name,int bpsmpl)
         else
         {
             //char *ddevv = q-strdup(qPrintable(str_device_name));
-			static char ddevv[128];//2.50 
-			strncpy(ddevv,str_device_name.toUtf8(),127);
+            static char ddevv[128];//2.50
+            strncpy(ddevv,str_device_name.toUtf8(),127);
             //qDebug()<<"-----------------------"<<ddevv;
             if (!(s_pulse_tx = pa_simple_new(NULL, "MSHV", PA_STREAM_PLAYBACK, ddevv, "Transmit", &ss, NULL, NULL, &error)))
             {
@@ -128,7 +138,7 @@ bool Rawplayer::lin_initialize(char *device_name,int bpsmpl)
             }
         } //qDebug()<<"---------------"<<"initialize PULSE"<<(uint32_t)Rawplayer::pa_sa_rate;
     }
-	//printf("sample_bytes=%d\n",rawsamplesize);
+    //printf("sample_bytes=%d\n",rawsamplesize);
     audiobuffersize = 8192;//2.70 kratno na 3*2bit  old=4096;//vazno ina4e garmi wav
 
     return true;
@@ -276,7 +286,7 @@ bool Rawplayer::lin_putblock(void *buffer,int size)
     }
     else
     {
-        int error = 0;  
+        int error = 0;
         if (pa_simple_write(s_pulse_tx, buffer, size, &error) < 0)
         {
             //fprintf(stderr, __FILE__": pa_simple_write() failed: %s\n", pa_strerror(error));

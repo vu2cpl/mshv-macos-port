@@ -19,7 +19,7 @@ void PackUnpackMsg::copy_qstr(QString &to,QString from,int b_from,int e_from)
 {
     for (int i = 0; i < e_from-b_from; i++)
         to[i]=from[i+b_from];
-    for (int i = e_from-b_from; i < to.count(); i++)
+    for (int i = e_from-b_from; i < to.size(); i++)
         to[i]=' ';
 }
 int PackUnpackMsg::max_2int(int a,int b)
@@ -40,7 +40,7 @@ int PackUnpackMsg::index(QString in,char search)
 {
     int res = -1; // if not search return -1
 
-    for (int i = 0; i < in.count(); i++)
+    for (int i = 0; i < in.size(); i++)
     {
         if (in[i]==search)
         {
@@ -57,14 +57,10 @@ int PackUnpackMsg::nchar(char c)
     int n=0;
     // n=0                                    //!Silence compiler warning
     //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-    if (c>='0' && c<='9')
-        n=(int)c-(int)'0';
-    else if ((int)c>=(int)'A' && (int)c<=(int)'Z')
-        n=(int)c-(int)'A' + 10;
-    else if ((int)c>=(int)'a' && (int)c<=(int)'z')
-        n=(int)c-(int)'a' + 10;
-    else if ((int)c>=(int)' ')
-        n=36;
+    if (c>='0' && c<='9') n=(int)c-(int)'0';
+    else if ((int)c>=(int)'A' && (int)c<=(int)'Z') n=(int)c-(int)'A' + 10;
+    else if ((int)c>=(int)'a' && (int)c<=(int)'z') n=(int)c-(int)'a' + 10;
+    else if ((int)c>=(int)' ') n=36;
     else
     {
         //printf ("%s \n", "Invalid character in callsign");
@@ -99,8 +95,8 @@ void PackUnpackMsg::packcall(QString callsign,int &ncall,bool &text)
     {
         // qDebug()<<"CQ"<<callsign;
         ncall=NBASE + 1;
-        if (callsign[3]>=(int)'0' && callsign[3]<=(int)'9' && callsign[4]>=(int)'0' && callsign[4]<=(int)'9' &&
-                callsign[5]>=(int)'0' && callsign[5]<=(int)'9')
+        if ((int)callsign[3].toLatin1()>=(int)'0' && (int)callsign[3].toLatin1()<=(int)'9' && (int)callsign[4].toLatin1()>=(int)'0' && (int)callsign[4].toLatin1()<=(int)'9' &&
+                (int)callsign[5].toLatin1()>=(int)'0' && (int)callsign[5].toLatin1()<=(int)'9')
         {
             int nfreq = qstr_beg_end(callsign,3,6).toInt();//read(callsign(4:6),*) nfreq;
             ncall=NBASE + 3 + nfreq;
@@ -119,9 +115,9 @@ void PackUnpackMsg::packcall(QString callsign,int &ncall,bool &text)
     }
 
     //tmp="      ";
-    if (callsign[2]>=(int)'0' && callsign[2]<=(int)'9')
-        copy_qstr(tmp,callsign,0,callsign.count());//tmp=callsign;
-    else if (callsign[1]>=(int)'0' && callsign[1]<=(int)'9')
+    if ((int)callsign[2].toLatin1()>=(int)'0' && (int)callsign[2].toLatin1()<=(int)'9')
+        copy_qstr(tmp,callsign,0,callsign.size());//tmp=callsign;
+    else if ((int)callsign[1].toLatin1()>=(int)'0' && (int)callsign[1].toLatin1()<=(int)'9')
     {
         if (callsign[5]!=' ')
         {
@@ -136,26 +132,27 @@ void PackUnpackMsg::packcall(QString callsign,int &ncall,bool &text)
         text=true;
         return;
     }
-
+	int itmp[6];
     for (int i = 0; i < 6; i++)
     {//do i=1,6
         char c=tmp[i].toLatin1();
         if ((int)c>=(int)'a' && (int)c<=(int)'z') tmp[i]=char((int)c-(int)'a'+(int)'A');
+        itmp[i]=(int)tmp[i].toLatin1();
     }
     int n1=0;
-    if ((tmp[0]>=(int)'A' && tmp[0]<=(int)'Z') || tmp[0]==' ') n1=1;
-    if (tmp[0]>=(int)'0' && tmp[0]<=(int)'9') n1=1;
+    if ((itmp[0]>=(int)'A' && itmp[0]<=(int)'Z') || tmp[0]==' ') n1=1;
+    if (itmp[0]>=(int)'0' && itmp[0]<=(int)'9') n1=1;
     int n2=0;
-    if (tmp[1]>='A' && tmp[1]<=(int)'Z') n2=1;
-    if (tmp[1]>=(int)'0' && tmp[1]<=(int)'9') n2=1;
+    if (itmp[1]>='A' && itmp[1]<=(int)'Z') n2=1;
+    if (itmp[1]>=(int)'0' && itmp[1]<=(int)'9') n2=1;
     int n3=0;
-    if (tmp[2]>=(int)'0' && tmp[2]<=(int)'9') n3=1;
+    if (itmp[2]>=(int)'0' && itmp[2]<=(int)'9') n3=1;
     int n4=0;
-    if ((tmp[3]>=(int)'A' && tmp[3]<=(int)'Z') || tmp[3]==' ') n4=1;
+    if ((itmp[3]>=(int)'A' && itmp[3]<=(int)'Z') || tmp[3]==' ') n4=1;
     int n5=0;
-    if ((tmp[4]>=(int)'A' && tmp[4]<=(int)'Z') || tmp[4]==' ') n5=1;
+    if ((itmp[4]>=(int)'A' && itmp[4]<=(int)'Z') || tmp[4]==' ') n5=1;
     int n6=0;
-    if ((tmp[5]>=(int)'A' && tmp[5]<=(int)'Z') || tmp[5]==' ') n6=1;
+    if ((itmp[5]>=(int)'A' && itmp[5]<=(int)'Z') || tmp[5]==' ') n6=1;
 
     if (n1+n2+n3+n4+n5+n6 != 6)
     {
@@ -182,7 +179,7 @@ void PackUnpackMsg::getpfx1(QString &callsign,int &k,int &nv2)
     bool issfx=false;
     bool invalid = true;
 
-    //callsign0=qstr_beg_end(callsign,0,callsign.count());
+    //callsign0=qstr_beg_end(callsign,0,callsign.size());
     nv2=1;
     int iz=index(callsign,' ') - 1;//iz=index(callsign,' ') - 1
     callsign0=qstr_beg_end(callsign,0,iz+1);
@@ -240,19 +237,19 @@ c10:
         //! plain text.  In JT65v2, we will encode the prefix or suffix into nc1.
         //! The task here is to compute the proper value of k.
         lof=qstr_beg_end(callsign0,0,islash-0);//lof=callsign0(:islash-1)
-        rof=qstr_beg_end(callsign0,islash+1,callsign0.count());//rof=callsign0(islash+1:)
+        rof=qstr_beg_end(callsign0,islash+1,callsign0.size());//rof=callsign0(islash+1:)
         //qDebug()<<"LOV ROT="<<lof<<rof;
         //llof=len_trim(lof)//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
         //lrof=len_trim(rof)
         //qDebug()<<"IS PFX SFX="<<ispfx<<issfx;
-        if (lof.count()>0 && lof.count()<=4) ispfx=true;//ispfx=(llof.gt.0 .and. llof.le.4)
-        if (rof.count()>0 && rof.count()<=3) issfx=true;////issfx=(lrof.gt.0 .and. lrof.le.3)
+        if (lof.size()>0 && lof.size()<=4) ispfx=true;//ispfx=(llof.gt.0 .and. llof.le.4)
+        if (rof.size()>0 && rof.size()<=3) issfx=true;////issfx=(lrof.gt.0 .and. lrof.le.3)
         //qDebug()<<"IS PFX SFX="<<ispfx<<issfx;
         if (!ispfx || !issfx) invalid = false;//invalid=.not.(ispfx.or.issfx)
         if (ispfx && issfx) //if(ispfx.and.issfx)
         {
-            if (lof.count()<3) issfx=false;//if(llof.lt.3) issfx=.false.
-            if (rof.count()<3) ispfx=false;//if(lrof.lt.3) ispfx=.false.
+            if (lof.size()<3) issfx=false;//if(llof.lt.3) issfx=.false.
+            if (rof.size()<3) ispfx=false;//if(lrof.lt.3) ispfx=.false.
             if (ispfx && issfx) //if(ispfx.and.issfx) then
             {
                 int i=(int)callsign0[islash-1].toLatin1();//i=ichar(callsign0(islash-1:islash-1))
@@ -278,7 +275,7 @@ c10:
                 nv2=4;
                 int i=index(callsign0,'/');
                 copy_qstr(callsign,callsign0,0,i-0);//callsign=callsign0(:i-1);
-                copy_qstr(callsign,callsign0,i+1,callsign0.count());//callsign=callsign0(i+1:);
+                copy_qstr(callsign,callsign0,i+1,callsign0.size());//callsign=callsign0(i+1:);
                 //qDebug()<<"TPFX="<<tpfx;
             }
             if (issfx)
@@ -409,10 +406,10 @@ void PackUnpackMsg::grid2deg(QString grid0,double &dlong,double &dlat)
     if ((int)grid[1].toLatin1()>=(int)'a' && grid[1]<=(int)'z') grid[1]=char((int)((int)grid[1].toLatin1())+(int)('A')-(int)('a'));
     if ((int)grid[4].toLatin1()>=(int)'A' && grid[4]<=(int)'Z') grid[4]=char((int)((int)grid[4].toLatin1())-(int)('A')+(int)('a'));
     if ((int)grid[5].toLatin1()>=(int)'A' && grid[5]<=(int)'Z') grid[5]=char((int)((int)grid[5].toLatin1())-(int)('A')+(int)('a'));*/
-    if (grid[0]>=(int)'a' && grid[0]<=(int)'z') grid[0]=char((int)grid[0].toLatin1()+(int)'A'-(int)'a');
-    if (grid[1]>=(int)'a' && grid[1]<=(int)'z') grid[1]=char((int)grid[1].toLatin1()+(int)'A'-(int)'a');
-    if (grid[4]>=(int)'A' && grid[4]<=(int)'Z') grid[4]=char((int)grid[4].toLatin1()-(int)'A'+(int)'a');
-    if (grid[5]>=(int)'A' && grid[5]<=(int)'Z') grid[5]=char((int)grid[5].toLatin1()-(int)'A'+(int)'a');
+    if ((int)grid[0].toLatin1()>=(int)'a' && (int)grid[0].toLatin1()<=(int)'z') grid[0]=char((int)grid[0].toLatin1()+(int)'A'-(int)'a');
+    if ((int)grid[1].toLatin1()>=(int)'a' && (int)grid[1].toLatin1()<=(int)'z') grid[1]=char((int)grid[1].toLatin1()+(int)'A'-(int)'a');
+    if ((int)grid[4].toLatin1()>=(int)'A' && (int)grid[4].toLatin1()<=(int)'Z') grid[4]=char((int)grid[4].toLatin1()-(int)'A'+(int)'a');
+    if ((int)grid[5].toLatin1()>=(int)'A' && (int)grid[5].toLatin1()<=(int)'Z') grid[5]=char((int)grid[5].toLatin1()-(int)'A'+(int)'a');
 
     g1=grid[0].toLatin1();
     g2=grid[1].toLatin1();
@@ -557,10 +554,10 @@ c30:
     }
 
     //! Maybe it's free text ?//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-    if (grid[0]<(int)'A' || grid[0]>(int)'R') text=true;
-    if (grid[1]<(int)'A' || grid[1]>(int)'R') text=true;
-    if (grid[2]<(int)'0' || grid[2]>(int)'9') text=true;
-    if (grid[3]<(int)'0' || grid[3]>(int)'9') text=true;
+    if ((int)grid[0].toLatin1()<(int)'A' || (int)grid[0].toLatin1()>(int)'R') text=true;
+    if ((int)grid[1].toLatin1()<(int)'A' || (int)grid[1].toLatin1()>(int)'R') text=true;
+    if ((int)grid[2].toLatin1()<(int)'0' || (int)grid[2].toLatin1()>(int)'9') text=true;
+    if ((int)grid[3].toLatin1()<(int)'0' || (int)grid[3].toLatin1()>(int)'9') text=true;
     if (text) goto c900;
 
     //! OK, we have a properly formatted grid locator
@@ -634,7 +631,7 @@ void PackUnpackMsg::packmsg(char *msg0,int *dat,int &itype,bool msk144ms)
     //if(msg(1:3).eq.'CQ ' .and. msg(4:4).ge.'0' .and. msg(4:4).le.'9'   &
         //.and. msg(5:5).eq.' ') msg='CQ 00'//msg(4:)
     //and CQ 0..9 HV 
-    if(qstr_beg_end(msg,0,3) =="CQ " && msg[3]>='0' && msg[3]<='9' && msg[4]==' ') msg="CQ 00"+qstr_beg_end(msg,3,msg.count());
+    if(qstr_beg_end(msg,0,3) =="CQ " && msg[3]>='0' && msg[3]<='9' && msg[4]==' ') msg="CQ 00"+qstr_beg_end(msg,3,msg.size());
 
     if (qstr_beg_end(msg,0,6) == "CQ DX ") msg[2]='9';//if(msg(1:6).eq.'CQ DX ') msg(3:3)='9'
     //qDebug()<<"new="<<msg;
@@ -647,7 +644,7 @@ void PackUnpackMsg::packmsg(char *msg0,int *dat,int &itype,bool msk144ms)
     if (qstr_beg_end(msg,0,3)=="CQ " &&
             msg[3]>='A' && msg[3]<='Z' &&
             msg[4]>='A' && msg[4]<='Z' &&
-            msg[5]==' ') msg="E9"+qstr_beg_end(msg,3,msg.count());
+            msg[5]==' ') msg="E9"+qstr_beg_end(msg,3,msg.size());
 
     //qDebug()<<"new="<<msg<<msg[3]<<(int)'W';
 

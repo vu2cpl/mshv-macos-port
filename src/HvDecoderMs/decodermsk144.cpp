@@ -34,6 +34,7 @@ void DecoderMs::SetMyGridMsk144ContM(QString s,bool c_msg) //for " R " in msg 1.
     msk144_ft8_cont_msg = c_msg;
 }
 */
+#define I _Complex_I //2.76.8 QT6 problem
 void DecoderMs::first_msk144()
 {
     if (f_first_msk144)
@@ -582,7 +583,7 @@ void DecoderMs::SetDecodetTextMsk2DL(QStringList list)//2.46
     tstr.remove("<");
     tstr.remove(">");
     QStringList tlist = tstr.split(" ");
-    for (int x = 0; x<tlist.count(); ++x)
+    for (int x = 0; x<tlist.size(); ++x)
     {
         if (tlist.at(x)==s_MyBaseCall || tlist.at(x)==s_MyCall)
         {
@@ -663,9 +664,8 @@ void DecoderMs::detectmsk144(double complex *cbig,int n,double s_istart,int &nme
     int istp_real = 0;
     int nstepsize = 216;
     int nstep=(n-NPTS)/nstepsize; //nstep=(n-NPTS)/216  ! 72ms/4=18ms steps//qDebug()<<"nstep="<<nstep;
-    for (int i = 0; i<MAXSTEPS; i++)
-        detfer[i]=-999.99;
-
+    for (int i = 0; i<MAXSTEPS; i++) detfer[i]=-999.99;
+	indices[0]=0;
     for (int istp = 0; istp<nstep; ++istp)//1.68 ++istp ima efect 100ms
     {//do istp=1,nstep
         double ferr = 0.0;

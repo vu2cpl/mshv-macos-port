@@ -75,9 +75,9 @@ void Alinco::set_freq(unsigned long long freq)
     frq.append(QString("%1").arg(freq,6,10,QChar('0')));
     frq.append(EOM);
 
-    for (int i = 0; i < frq.count(); i++)
+    for (int i = 0; i < frq.size(); i++)
         cmdnc[i]=frq.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,frq.count());
+    emit EmitWriteCmd(cmdnc,frq.size());
 }
 void Alinco::set_mode(QString str)
 {
@@ -88,9 +88,9 @@ void Alinco::set_mode(QString str)
     else
         mod.append("1");
     mod.append(EOM);
-    for (int i = 0; i < mod.count(); i++)
+    for (int i = 0; i < mod.size(); i++)
         cmdnc[i]=mod.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,mod.count());
+    emit EmitWriteCmd(cmdnc,mod.size());
 }
 void Alinco::get_freq()
 {
@@ -98,10 +98,10 @@ void Alinco::get_freq()
     QString frq = "AL3H";
     frq.append(EOM);
 
-    for (int i = 0; i < frq.count(); i++)
+    for (int i = 0; i < frq.size(); i++)
         cmdnc[i]=frq.at(i).toLatin1();
     s_read_array.clear(); //for error corection no word end
-    emit EmitWriteCmd(cmdnc,frq.count());
+    emit EmitWriteCmd(cmdnc,frq.size());
 }
 void Alinco::get_mode()
 {
@@ -109,17 +109,17 @@ void Alinco::get_mode()
     QString mod = "AL3H";
     mod.append(EOM); 
 
-    for (int i = 0; i < mod.count(); i++)
+    for (int i = 0; i < mod.size(); i++)
         cmdnc[i]=mod.at(i).toLatin1();
     s_read_array.clear(); //for error corection no word end
-    emit EmitWriteCmd(cmdnc,mod.count());
+    emit EmitWriteCmd(cmdnc,mod.size());
 
 
     /*char cmdnc1[100];
     QString mod1 = "05010300142394400007197040";
-    for (int i = 0; i < mod1.count(); i++)
+    for (int i = 0; i < mod1.size(); i++)
         cmdnc1[i]=mod1.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc1,mod1.count());*/
+    emit EmitWriteCmd(cmdnc1,mod1.size());*/
 }
 void Alinco::SetReadyRead(QByteArray ar,int size)
 {

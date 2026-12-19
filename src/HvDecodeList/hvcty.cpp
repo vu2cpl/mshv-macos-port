@@ -24,21 +24,21 @@ static QList<recordd>db_cty_c;
 static QStringList _lcountries_;
 bool hv_sort_disorder_(const recordd &d1,const recordd &d2)
 {
-    if (d1.pfx.count() == d2.pfx.count()) return d1.country.count() < d2.country.count(); //2.69 new equal calls, not /
-    else return d1.pfx.count() > d2.pfx.count(); //2.69 old
+    if (d1.pfx.size() == d2.pfx.size()) return d1.country.size() < d2.country.size(); //2.69 new equal calls, not /
+    else return d1.pfx.size() > d2.pfx.size(); //2.69 old
 }
 /*bool hv_sort_00_(const recordd &d1,const recordd &d2)
 {
-    if (d1.pfx == d2.pfx) return d1.country.count() < d2.country.count();
+    if (d1.pfx == d2.pfx) return d1.country.size() < d2.country.size();
     else return d1.pfx < d2.pfx; //by names
 }*/
 //// end statis for 2 lists /////
 /*
 void debuglst()
 {
-    //for (int i = 0; i < db_cty.count(); ++i)
+    //for (int i = 0; i < db_cty.size(); ++i)
         //qDebug()<<"e="<<db_cty.at(i).pfx<<db_cty.at(i).name;
-    qDebug()<<"count_lines"<<db_cty.count();
+    qDebug()<<"count_lines"<<db_cty.size();
 }
 */
 HvCty::HvCty(int id_n)//QObject *parent
@@ -79,10 +79,10 @@ void HvCty::ReadCtyDat()
     {
         line.append(in.readLine());
         if (!line.endsWith(';')) continue;
-        line = line.mid(0,line.count()-1);//remove ;
+        line = line.mid(0,line.size()-1);//remove ;
         QStringList lst = line.split(":");
         line.clear();
-        int iclst = lst.count();
+        int iclst = lst.size();
         if (iclst<8) continue; //{c_lines++; continue;}
         recordd trec;
         //QList<recordd>tall_c;//2.69
@@ -104,7 +104,7 @@ void HvCty::ReadCtyDat()
         //c_lines = 1;
         QString stt = lst.at(8);
         QStringList ltt = stt.split(",");
-        for (int j = 0; j < ltt.count(); ++j)
+        for (int j = 0; j < ltt.size(); ++j)
         {
             QString sttj = ltt.at(j).trimmed().toUpper();
             int ib1 = sttj.indexOf('(');
@@ -133,7 +133,7 @@ void HvCty::ReadCtyDat()
                 //if (sttj.contains('/')) continue; //2.69 stop individual cals with '/'
                 sttj.remove('=');
                 /*bool found = false;
-                for (int x = 0; x < tall_c.count(); ++x)
+                for (int x = 0; x < tall_c.size(); ++x)
                 {   //if (sttj=="RL1O") qDebug()<<tall_c.at(x).pfx<<sttj<<tall_c.at(x).country<<scoun;
                     if (tall_c.at(x).pfx==sttj)
                     {
@@ -153,7 +153,7 @@ void HvCty::ReadCtyDat()
                 continue;
             }
             /*bool found = false;
-            for (int x = 0; x < tallpfx.count(); ++x)
+            for (int x = 0; x < tallpfx.size(); ++x)
             {   //if (sttj=="RL1O") qDebug()<<tallpfx.at(x).pfx<<sttj<<tallpfx.at(x).country<<scoun;
                 if (tallpfx.at(x).pfx==sttj)
                 {
@@ -180,7 +180,7 @@ void HvCty::ReadCtyDat()
     std::sort(_lcountries_.begin(),_lcountries_.end());
 
     /*QStringList l;
-       for (int i = 0; i < db_cty_c.count(); ++i)
+       for (int i = 0; i < db_cty_c.size(); ++i)
        {
            QString res = db_cty_c.at(i).country;
            res.replace ("Islands", "Is.");
@@ -203,12 +203,12 @@ void HvCty::ReadCtyDat()
            res.replace ("European", "EU");
            res.replace ("African", "AF");
            res.replace ("Rep. of ", "Rep. ");//2.73
-           if (res.count()>11) l.append(res);
+           if (res.size()>11) l.append(res);
            //if (i<10) qDebug()<<i<<db_cty_c.at(i).pfx<<db_cty_c.at(i).country<<db_cty_c.at(i).continent;
        }
        l.removeDuplicates();
-       for (int i = 0; i < l.count(); ++i) qDebug()<<l.at(i);*/
-    /*for (int i = 0; i < db_cty_p.count(); ++i)
+       for (int i = 0; i < l.size(); ++i) qDebug()<<l.at(i);*/
+    /*for (int i = 0; i < db_cty_p.size(); ++i)
     {
         if (i<50 || i>7690 ) qDebug()<<i<<db_cty_p.at(i).pfx<<db_cty_p.at(i).country<<db_cty_p.at(i).continent;
         //if (db_cty_p.at(i).pfx.isEmpty() || db_cty_p.at(i).country.isEmpty() || db_cty_p.at(i).continent.isEmpty())
@@ -218,13 +218,13 @@ void HvCty::ReadCtyDat()
         //if (db_cty_p.at(i).pfx.startsWith("4U1A")) qDebug()<<i<<db_cty_p.at(i).pfx<<db_cty_p.at(i).country<<db_cty_p.at(i).continent;
     }*/
     /*QList<recordd>db_00;
-    for (int i = 0; i < db_cty_p.count(); ++i)
+    for (int i = 0; i < db_cty_p.size(); ++i)
     {
         QString c = db_cty_p.at(i).pfx;
-        for (int j = 0; j < db_cty_p.count(); ++j)
+        for (int j = 0; j < db_cty_p.size(); ++j)
         {
             if (j==i) j++;
-            if (j>=db_cty_p.count()) break;
+            if (j>=db_cty_p.size()) break;
             QString d = db_cty_p.at(j).pfx;
             if (c==d)
             {
@@ -235,7 +235,7 @@ void HvCty::ReadCtyDat()
     std::sort(db_00.begin(),db_00.end(),hv_sort_00_);
     QString ddd=db_00.at(0).pfx;
     int ccc = 1;
-    for (int i = 0; i < db_00.count(); ++i)
+    for (int i = 0; i < db_00.size(); ++i)
     {
         if (ddd!=db_00.at(i).pfx)
         {
@@ -247,13 +247,13 @@ void HvCty::ReadCtyDat()
     }
     qDebug()<<"---PFX---";
     db_00.clear();
-    for (int i = 0; i < db_cty_c.count(); ++i)
+    for (int i = 0; i < db_cty_c.size(); ++i)
     {
         QString c = db_cty_c.at(i).pfx;
-        for (int j = 0; j < db_cty_c.count(); ++j)
+        for (int j = 0; j < db_cty_c.size(); ++j)
         {
             if (j==i) j++;
-            if (j>=db_cty_c.count()) break;
+            if (j>=db_cty_c.size()) break;
             QString d = db_cty_c.at(j).pfx;
             if (c==d)
             {
@@ -264,7 +264,7 @@ void HvCty::ReadCtyDat()
     std::sort(db_00.begin(),db_00.end(),hv_sort_00_);
     ddd=db_00.at(0).pfx;
     ccc = 1;
-    for (int i = 0; i < db_00.count(); ++i)
+    for (int i = 0; i < db_00.size(); ++i)
     {
         if (ddd!=db_00.at(i).pfx)
         {
@@ -275,7 +275,7 @@ void HvCty::ReadCtyDat()
         ddd=db_00.at(i).pfx;
     }
     qDebug()<<"--CALL--";*/
-    //printf("DbCall= %d DbPfx= %d DbCountries= %d\n",db_cty_c.count(),db_cty_p.count(),_lcountries_.count());
+    //printf("DbCall= %d DbPfx= %d DbCountries= %d\n",db_cty_c.size(),db_cty_p.size(),_lcountries_.size());
     //2.69-2.74 calls=  15867, pfx=  7708,   countries=346, equal calls=55  //1.9.2022
     //2.76.1    DbCall= 21362 DbPfx= 7552 DbCountries= 346  //28.12.2024
     //2.76.2    DbCall= 21679 DbPfx= 7552 DbCountries= 346  //27.03.2025
@@ -302,11 +302,11 @@ bool HvCty::FilndDbPfx(QString call0, QString &pfx, QString &coy, QString &cot)
             if (call.contains(non_prefix_suffix) || call=="B") call = call0.left(slash_pos);
         }
     }//end 2.76.3   	
-    for (int i = 0; i < db_cty_c.count(); ++i)
+    for (int i = 0; i < db_cty_c.size(); ++i)
     {
         QString pfxxdb = db_cty_c.at(i).pfx;
-        if (call.count()<pfxxdb.count()) continue;
-        if (call.count()>pfxxdb.count()) break; //{qDebug()<<"break"; break;}
+        if (call.size()<pfxxdb.size()) continue;
+        if (call.size()>pfxxdb.size()) break; //{qDebug()<<"break"; break;}
         if (call==pfxxdb)
         {
             pfx=pfxxdb;
@@ -317,12 +317,12 @@ bool HvCty::FilndDbPfx(QString call0, QString &pfx, QString &coy, QString &cot)
         }
     }
     if (res) return true;
-    for (int i = 0; i < db_cty_p.count(); ++i)
+    for (int i = 0; i < db_cty_p.size(); ++i)
     {
         QString pfxxdb = db_cty_p.at(i).pfx;
-        if (call.count()<pfxxdb.count()) continue;//exception call small then prefix {qDebug()<<pfxcall<<pfxxdb<<call.count()<<pfxxdb.count();
-        QString pfxcall = call.mid(0,pfxxdb.count());
-        if (pfxcall==pfxxdb)// && pfxxdb.count()>cpfx
+        if (call.size()<pfxxdb.size()) continue;//exception call small then prefix {qDebug()<<pfxcall<<pfxxdb<<call.size()<<pfxxdb.size();
+        QString pfxcall = call.mid(0,pfxxdb.size());
+        if (pfxcall==pfxxdb)// && pfxxdb.size()>cpfx
         {
             pfx=pfxxdb;
             coy=db_cty_p.at(i).country;
@@ -393,7 +393,7 @@ bool HvCty::HideCountry(QString call,QStringList ls,QString coy) //2.66 bool isp
     bool res = true;
     //if (ispfx)
     //{
-    for (int i = 0; i<ls.count(); ++i)
+    for (int i = 0; i<ls.size(); ++i)
     {
         if (coy==ls.at(i))
         {
@@ -410,7 +410,7 @@ bool HvCty::ShowCNYDecode(QString call,QStringList ls,bool ispfx, QString coy)
     bool res = false;
     if (ispfx)
     {
-        for (int i = 0; i<ls.count(); ++i)
+        for (int i = 0; i<ls.size(); ++i)
         {
             if (coy==ls.at(i))
             {
@@ -427,7 +427,7 @@ bool HvCty::ShowPFXDecode(QString call,QStringList ls,bool ispfx, QString pfx)
     bool res = false;
     if (ispfx)
     {
-        for (int i = 0; i<ls.count(); ++i)
+        for (int i = 0; i<ls.size(); ++i)
         {
             if (pfx==ls.at(i))
             {

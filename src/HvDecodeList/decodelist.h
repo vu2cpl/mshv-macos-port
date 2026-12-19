@@ -94,7 +94,7 @@ public slots:
     void SetDListMarkText(QStringList,int,int,int,int,int);
     void SetFontList(QFont);
     void SetFontHeader(QFont f);
-    void SetTextMarkColors(QColor*,int,bool,bool);
+    void SetTextMarkColors(QColor*,int,bool,bool,bool);
     void SetStaticGBlockListExp(bool);
     void SetNewDecClrMsgListFlag(bool);
     void SetUdpCmdDl(QStringList l); 
@@ -114,6 +114,7 @@ private slots:
     void SetHeaderDoubleClicked();//2.44
 
 private:
+	QStringList list_spot;
     bool f_otp_show_msg;
 	bool dsty;
 	bool is_filters_active;	
@@ -183,6 +184,7 @@ private:
     bool s_flag_two;
     bool f_mark_tx;
     bool f_mark_qsy;
+    bool f_mark_loc;
     bool f_mark_txqsy;//2.46
     uint8_t id_mark_otp_verif;//2.76
     QColor c_mark_txt[11];
@@ -201,6 +203,7 @@ private:
 	bool isFromHiscals(QString);
 	void CorrListSize();
 	//uint8_t isVerfOrOtpmsg(QString,bool);
+	bool IsValidLoc0(const QString&,int) const;
  
 protected:
     void mousePressEvent (QMouseEvent*);

@@ -225,7 +225,7 @@ QString FlexPanel::BandAnt(int band, bool tx) const
 {
     if (band < 0) return "";
     const QStringList l = flex_band_ant.value(band).split(":");
-    if (l.count() != 2) return "";
+    if (l.size() != 2) return "";
     return tx ? l.at(1) : l.at(0);
 }
 void FlexPanel::FlexTrackFreq(QString hz)
@@ -303,13 +303,13 @@ void FlexPanel::SetFlexLastAll(QString s)
 {
     QStringList l = s.split("#");
     flex_native_last_freq = l.at(0).trimmed();
-    if (l.count()>1) flex_native_last_rxant = l.at(1).trimmed();
-    if (l.count()>2) flex_native_last_txant = l.at(2).trimmed();
+    if (l.size()>1) flex_native_last_rxant = l.at(1).trimmed();
+    if (l.size()>2) flex_native_last_txant = l.at(2).trimmed();
     flex_band_ant.clear();
-    for (int i = 3; i < l.count(); ++i)
+    for (int i = 3; i < l.size(); ++i)
     {
         const QStringList e = l.at(i).trimmed().split(":");
-        if (e.count()!=3) continue;
+        if (e.size()!=3) continue;
         // "14 MHz:ANT2:ANT2".  The first per-band build (2026-09-18) put the band
         // INDEX there; such a line is read once and saved back under the name.
         int band = BandFromName(e.at(0));
@@ -337,7 +337,7 @@ void FlexPanel::FillCombo(QComboBox *box, QStringList items, QString current)
 {
     if (items.isEmpty()) return;
     // Leave a combo the operator is currently using alone.
-    if (box->count() == items.count() && box->currentText() == current) return;
+    if (box->count() == items.size() && box->currentText() == current) return;
 
     filling = true;
     box->clear();

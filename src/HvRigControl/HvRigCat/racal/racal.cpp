@@ -117,23 +117,24 @@ void Racal::make_cmd(QString cmd)
 {
     char cmdnc[300];
     QString all = s_SOM;
-    if (s_ModelID==0)
-        all.append(QString("%1").arg(s_receiver_id));
+    if (s_ModelID==0) all.append(QString("%1").arg(s_receiver_id));
     if (s_ModelID==1)
     {
-        if (s_receiver_id != -1)
-            all.append(QString("%1").arg(s_receiver_id));
+        if (s_receiver_id != -1) all.append(QString("%1").arg(s_receiver_id));
     }
     all.append(cmd);
-    all.append(EOM);
+    all.append("EOM");//qt6 fictive //all.append((const char*)EOM);//qt6 //all.append(EOM);
     
     /*all="";
     all = "F1423";
     all.append(EOM);*/
 
-    for (int i = 0; i < all.count(); i++)
-        cmdnc[i]=all.at(i).toLatin1();
-    emit EmitWriteCmd(cmdnc,all.count());
+    for (int i = 0; i < all.size(); i++) 
+    {    	
+    	if (i==all.size()-1) cmdnc[i]= EOM; 
+    	else cmdnc[i]=all.at(i).toLatin1();   	
+   	}
+    emit EmitWriteCmd(cmdnc,all.size());
 }
 void Racal::set_freq(unsigned long long freq)
 {

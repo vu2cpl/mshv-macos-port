@@ -1,4 +1,5 @@
 #include "hvmixermain.h"
+#include <QScreen>
 #if defined _LINUX_
 HvMixerMain::HvMixerMain( QWidget * parent )
         : QWidget(parent)
@@ -21,13 +22,13 @@ void HvMixerMain::Start()
     if (!isVisible())
     {
         AddTabs();
-        QDesktopWidget *desktop = QApplication::desktop();
+        QScreen *deskscreen = QGuiApplication::primaryScreen();//QDesktopWidget *desktop = QApplication::desktop();
         int screenWidth, width;
         int screenHeight, height;
         int x, y;
         QSize windowSize;
-        screenWidth = desktop->screenGeometry(this).width();//2.63 correction for two monitors
-    	screenHeight = desktop->screenGeometry(this).height();//2.63 correction for two monitors
+        screenWidth  = deskscreen->geometry().width();//screenWidth = desktop->screenGeometry(this).width();//2.63 correction for two monitors
+    	screenHeight = deskscreen->geometry().height();//screenHeight = desktop->screenGeometry(this).height();//2.63 correction for two monitors
         windowSize = size();
         width = windowSize.width();
         height = windowSize.height();

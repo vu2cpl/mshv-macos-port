@@ -90,7 +90,7 @@ public:
     };
     int getCount()
     {
-        return le_in->text().count();
+        return le_in->text().size();
     };
     void setMaxLength(int l);
     void setFixedWidthLine(int w);
@@ -154,7 +154,7 @@ public:
     };
     int getCount()
     {
-        return le_in->text().count();
+        return le_in->text().size();
     };
     void setMaxLength(int l);
     void setFixedWidthLine(int w);

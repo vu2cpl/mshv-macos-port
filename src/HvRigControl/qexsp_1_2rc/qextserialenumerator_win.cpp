@@ -31,9 +31,13 @@
  
 #include "qextserialenumerator.h"
 #include "qextserialenumerator_p.h"
+
+#ifdef USE_QESP_WARNING 
 #include <QtCore/QDebug>
+#endif
+
 #include <QtCore/QMetaType>
-#include <QtCore/QRegExp>
+#include <QtCore/QRegularExpression>
 #include <objbase.h>
 #include <initguid.h>
 #include <setupapi.h>
@@ -55,21 +59,22 @@ public:
     }
     ~QextSerialRegistrationWidget() {}
 
-protected:
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    bool winEvent(MSG *message, long *result) {
+protected:    
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)//bool nativeEvent(const QByteArray & /*eventType*/, void *msg, long *result) 
+	bool nativeEvent(const QByteArray & /*eventType*/, void *msg, qintptr *result)
 #else
-    bool nativeEvent(const QByteArray & /*eventType*/, void *msg, long *result) {
-        MSG *message = static_cast<MSG *>(msg);
-#endif
-        if (message->message == WM_DEVICECHANGE) {
+	bool nativeEvent(const QByteArray & /*eventType*/, void *msg, long *result)
+#endif    
+    {
+        MSG *message = static_cast<MSG *>(msg);        
+        if (message->message == WM_DEVICECHANGE)         
+        {
             qese->onDeviceChanged(message->wParam, message->lParam);
             *result = 1;
             return true;
         }
         return false;
-    }
+    }          
 private:
     QextSerialEnumeratorPrivate *qese;
 };
@@ -178,11 +183,12 @@ static bool getDeviceDetailsWin(QextPortInfo *portInfo, HDEVINFO devInfo, PSP_DE
     QString hardwareIDs = getDeviceProperty(devInfo, devData, SPDRP_HARDWAREID);
     HKEY devKey = ::SetupDiOpenDevRegKey(devInfo, devData, DICS_FLAG_GLOBAL, 0, DIREG_DEV, KEY_QUERY_VALUE);
     portInfo->portName = getRegKeyValue(devKey, TEXT("PortName"));
-    QRegExp idRx(QLatin1String("VID_(\\w+)&PID_(\\w+)"));
-    if (hardwareIDs.toUpper().contains(idRx)) {
+    QRegularExpression idRx(QLatin1String("VID_(\\w+)&PID_(\\w+)"));
+    QRegularExpressionMatch match = idRx.match(hardwareIDs.toUpper());
+    if (match.hasMatch()) {
         bool dummy;
-        portInfo->vendorID = idRx.cap(1).toInt(&dummy, 16);
-        portInfo->productID = idRx.cap(2).toInt(&dummy, 16);
+        portInfo->vendorID = match.captured(1).toInt(&dummy, 16);
+        portInfo->productID = match.captured(2).toInt(&dummy, 16);
         //qDebug() << "got vid:" << vid << "pid:" << pid;
     }
     return true;
@@ -201,7 +207,11 @@ static void enumerateDevicesWin(const GUID &guid, QList<QextPortInfo> *infoList)
             QextPortInfo info;
             info.productID = info.vendorID = 0;
             getDeviceDetailsWin(&info, devInfo, &devInfoData);
-            if (!info.portName.startsWith(QLatin1String("LPT"), Qt::CaseInsensitive))
+/*        	
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)             
+            //if (!info.portName.startsWith(QLatin1String("LPT"),Qt::CaseSensitivity::CaseInsensitiv))  
+*/                       
+            if (!info.portName.startsWith(QLatin1String("LPT"),Qt::CaseInsensitive))
                 infoList->append(info);
         }
         ::SetupDiDestroyDeviceInfoList(devInfo);
@@ -212,7 +222,7 @@ static bool lessThan(const QextPortInfo &s1, const QextPortInfo &s2)
 {
     if (s1.portName.startsWith(QLatin1String("COM"))
             && s2.portName.startsWith(QLatin1String("COM"))) {
-        return s1.portName.midRef(3).toInt()<s2.portName.midRef(3).toInt();
+        return s1.portName.mid(3).toInt()<s2.portName.mid(3).toInt();
     }
     return s1.portName < s2.portName;
 }
@@ -242,7 +252,9 @@ bool QextSerialEnumeratorPrivate::setUpNotifications_sys(bool setup)
 {
 #ifndef QT_GUI_LIB
     Q_UNUSED(setup)
+#ifdef USE_QESP_WARNING   
     QESP_WARNING("QextSerialEnumerator: GUI not enabled - can't register for device notifications.");
+#endif    
     return false;
 #else
     Q_Q(QextSerialEnumerator);
@@ -257,7 +269,9 @@ bool QextSerialEnumeratorPrivate::setUpNotifications_sys(bool setup)
     // dbh.dbcc_classguid = GUID_DEVCLASS_PORTS; //Ignored in such case
     DWORD flags = DEVICE_NOTIFY_WINDOW_HANDLE|DEVICE_NOTIFY_ALL_INTERFACE_CLASSES;
     if (::RegisterDeviceNotification((HWND)notificationWidget->winId(), &dbh, flags) == NULL) {
+#ifdef USE_QESP_WARNING    	
         QESP_WARNING() << "RegisterDeviceNotification failed:" << GetLastError();
+#endif        
         return false;
     }
     // setting up notifications doesn't tell us about devices already connected

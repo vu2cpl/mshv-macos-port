@@ -15,8 +15,8 @@ AllTxt::AllTxt(QString path, QObject * parent )
     alltxt_save_timer = new QTimer();
     connect(alltxt_save_timer, SIGNAL(timeout()), this, SLOT(RefreshSaveTimer()));
     //q_Sort(db_data.begin().at(0), db_data.end().at(0));
-    //qDebug()<<db_data.count();
-    //qDebug()<<db_data.at(db_data.count()-1).at(0);
+    //qDebug()<<db_data.size();
+    //qDebug()<<db_data.at(db_data.size()-1).at(0);
 }
 AllTxt::~AllTxt()
 {
@@ -41,7 +41,7 @@ void AllTxt::ReadAllTxt(QString yyyy_mm)
     {
         alltxt_data.append(in.readLine());
     }
-    beg_append = alltxt_data.count();
+    beg_append = alltxt_data.size();
     file.close();
 }
 void AllTxt::SetTxt(QString yyyy_mm_dd,QString str)
@@ -70,7 +70,7 @@ void AllTxt::RefreshSaveTimer()
 }
 void AllTxt::SetTxt_p(QString yyyy_mm_dd)
 {
-    if (!yyyy_mm_dd.isEmpty() && alltxt_data_buf.count()>0)
+    if (!yyyy_mm_dd.isEmpty() && alltxt_data_buf.size()>0)
     {
         QString yyyy_mm = yyyy_mm_dd.mid(0,7);
 
@@ -82,7 +82,7 @@ void AllTxt::SetTxt_p(QString yyyy_mm_dd)
         }
         yyyy_mm_dd.replace("_"," ");
         bool f_ymd = false;
-        for (int i = 0; i<alltxt_data.count(); i++)
+        for (int i = 0; i<alltxt_data.size(); i++)
         {
             if (alltxt_data.at(i)=="UTC Date: "+yyyy_mm_dd)
             {
@@ -91,17 +91,17 @@ void AllTxt::SetTxt_p(QString yyyy_mm_dd)
             }
         }
         
-        beg_append = alltxt_data.count();
+        beg_append = alltxt_data.size();
         if (!f_ymd)
         {
             alltxt_data.append("--------------------");
             alltxt_data.append("UTC Date: "+yyyy_mm_dd);
             alltxt_data.append("--------------------");
         }
-        for (int j = 0; j<alltxt_data_buf.count(); ++j)
+        for (int j = 0; j<alltxt_data_buf.size(); ++j)
             alltxt_data.append(alltxt_data_buf.at(j));
 
-        //qDebug()<<"1save"<<alltxt_data_buf.count()<<alltxt_data.count()-beg_append;
+        //qDebug()<<"1save"<<alltxt_data_buf.size()<<alltxt_data.size()-beg_append;
         alltxt_data_buf.clear();
         //qDebug()<<"2save"<<s_yyyy_mm;
         SaveAllTxt(s_yyyy_mm);
@@ -109,7 +109,7 @@ void AllTxt::SetTxt_p(QString yyyy_mm_dd)
 }
 void AllTxt::SaveAllTxt(QString yyyy_mm)
 {
-    if (alltxt_data.count()>0)//no save empty file
+    if (alltxt_data.size()>0)//no save empty file
     {
         QString t_yyyy_mm = yyyy_mm;
 
@@ -123,13 +123,13 @@ void AllTxt::SaveAllTxt(QString yyyy_mm)
 
         QTextStream out(&file);
 
-        for (int j=beg_append;  j < alltxt_data.count(); j++)
+        for (int j=beg_append;  j < alltxt_data.size(); j++)
         {
             out << alltxt_data.at(j);
-            //if (j<alltxt_data.count()-1)//1.71 no need if append no emoty last row
+            //if (j<alltxt_data.size()-1)//1.71 no need if append no emoty last row
             out<<"\n";
         }
         file.close();
-        //beg_append = alltxt_data.count();
+        //beg_append = alltxt_data.size();
     }
 }

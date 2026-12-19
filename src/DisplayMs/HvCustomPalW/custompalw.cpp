@@ -5,7 +5,6 @@
 
 #include "custompalw.h"
 
-//#include <QDesktopWidget>
 //#include <QApplication>
 #include <QVBoxLayout>
 #include <QPainter>
@@ -442,8 +441,8 @@ void CustomPalW::RefreshAll()
 void CustomPalW::SetPalSettings(QString s)
 {
     QStringList ls=s.split("#");
-    //qDebug()<<ls.count()<<ls;
-    if (ls.count()==41)//???
+    //qDebug()<<ls.size()<<ls;
+    if (ls.size()==41)//???
     {
         for (int i =0; i<7; i++)
             z_all[i] = ls[i].toInt();

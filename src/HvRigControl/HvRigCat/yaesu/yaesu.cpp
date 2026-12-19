@@ -684,8 +684,8 @@ void Yaesu::set_freq(unsigned long long freq)
         if (s_bcd_size==8) frq.append(QString("%1").arg(freq,8,10,QChar('0'))); //FT2000,5000,9000,950,450,450d /10 //FA;<-read ansver->FA14250000;
         else frq.append(QString("%1").arg(freq,9,10,QChar('0'))); //FA;<-read ansver->FA014250000;
         frq.append(";");
-        for (int i = 0; i < frq.count(); i++) cmdnc[i]=frq.at(i).toLatin1();
-        emit EmitWriteCmd(cmdnc,frq.count()); /* get native sequence */
+        for (int i = 0; i < frq.size(); i++) cmdnc[i]=frq.at(i).toLatin1();
+        emit EmitWriteCmd(cmdnc,frq.size()); /* get native sequence */
         //qDebug()<<"FREQ==========="<<frq;
     }
     else if (s_ncomp == PMR0)
@@ -746,8 +746,8 @@ void Yaesu::set_mode(QString str)
         else if (str=="DIGU") mod.append("C");//DIGU
         else return;//mod.append("2");//usb
         mod.append(";");
-        for (int i = 0; i < mod.count(); i++) cmdnc[i]=mod.at(i).toLatin1();
-        emit EmitWriteCmd((char *)cmdnc,mod.count());//qDebug()<<"MOD==========="<<mod;
+        for (int i = 0; i < mod.size(); i++) cmdnc[i]=mod.at(i).toLatin1();
+        emit EmitWriteCmd((char *)cmdnc,mod.size());//qDebug()<<"MOD==========="<<mod;
     }
     else if (s_ncomp == PMR0)
     {

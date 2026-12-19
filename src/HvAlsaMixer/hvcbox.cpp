@@ -8,7 +8,7 @@ HvCBox::HvCBox( int index_ident, QComboBox *parent )
   /*  QFont font_t(font());
     font_t.setPixelSize(10);
     setFont(font_t);*/
-    connect(this, SIGNAL(currentIndexChanged(QString)), this, SLOT(DeviceChanged(QString)));
+    connect(this, SIGNAL(currentTextChanged(QString)), this, SLOT(DeviceChanged(QString)));
 }
 
 HvCBox::~HvCBox()

@@ -75,7 +75,7 @@ void HvLabAutoSeq::SetAutoSeqAll(QString s)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -271,6 +271,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     TRadioAndNetW = new RadioAndNetW(inst,AppPath,dsty,x,y,this);
     connect(TRadioAndNetW,SIGNAL(FindLocFromDB(QString)),this,SLOT(ExternalFindLocFromDB(QString)));
     connect(TRadioAndNetW,SIGNAL(EmitUdpCmdDl(QStringList)),this,SIGNAL(EmitUdpCmdDl(QStringList)));
+    connect(TRadioAndNetW,SIGNAL(EmitUdpConfigure(int)),this,SIGNAL(EmitUdpConfigure(int)));
     connect(TRadioAndNetW,SIGNAL(EmitUdpCmdStop(bool)),this,SIGNAL(EmitUdpCmdStop(bool)));
     connect(TRadioAndNetW,SIGNAL(EmitOpenRadNetWToRecon()),this,SLOT(NetW_exec()));
 #if MSHV_USER_BANDS > 0
@@ -333,7 +334,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     count_73_auto_seq = 0;
     one_addtolog_auto_seq = false;
     f_add_to_log_started = false;
-    is_locked_tx_rst_msk_aseq = false;//2.59
+    is_locked_tx_rst_aseq = false;//2.59
 
     THvAstroDataW = new HvAstroDataW(x,y);
     connect(THvAstroDataW, SIGNAL(EmitAstroWIsClosed()), this, SIGNAL(EmitAstroWIsClosed()));
@@ -368,8 +369,7 @@ HvTxW::HvTxW(QString inst,QString path,int lid,bool f,int x,int y,QWidget * pare
     f_cntest_only_sdtc = false;
     f_two_no_sdtc = false;
 
-    for (int i = 0; i < TEX_MARK_C; i++)
-        s_txt_mark[i]=true;// inportet default all is marked HV 1.26 here and in hvtxtcolor.cpp
+    for (int i = 0; i < TEX_MARK_C; i++) s_txt_mark[i]=true;// inportet default all is marked HV 1.26 here and in hvtxtcolor.cpp
 
     block_mon_call1 = true;
     block_mon_call2 = true;
@@ -1412,7 +1412,7 @@ void HvTxW::SetOpAllB(QString s,int ident)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -1483,25 +1483,25 @@ void HvTxW::SetMarkTextAll()
 {
     /*QStringList ls;
     ls = s_list_mark_txt;
-    int pos_qso_b4 = ls.count();
+    int pos_qso_b4 = ls.size();
     ls.append(s_list_log_mark_txt);
     int pos_loc = pos_qso_b4 + s_list_log_mark_txt_p1;
     emit EmitDListMarkText(ls,s_mark_r12_pos,s_mark_myc_pos,s_mark_hisc_pos,pos_qso_b4,pos_loc);*/
     QStringList ls;
     ls = s_list_mark_txt;
-    int pos_qso_b4 = ls.count();
+    int pos_qso_b4 = ls.size();
     ls.append(s_list_log_mark_txt);
     int pos_loc = pos_qso_b4 + s_list_log_mark_txt_p1;
-    int mark_myc_pos = ls.count();
+    int mark_myc_pos = ls.size();
     ls.append(s_list_mark_myc);
     emit EmitDListMarkText(ls,s_mark_r12_pos,s_mark_hisc_pos,pos_qso_b4,pos_loc,mark_myc_pos);
-    //qDebug()<<"LS="<<ls<<s_mark_myc_pos<<pos_qso_b4<<pos_loc<<ls.count();
+    //qDebug()<<"LS="<<ls<<s_mark_myc_pos<<pos_qso_b4<<pos_loc<<ls.size();
 }
 void HvTxW::SetMarkTextLogAll(QStringList l,int p1)
 {
     s_list_log_mark_txt = l;
     s_list_log_mark_txt_p1 = p1;
-    SetMarkTextAll(); //qDebug()<<"QsoB4======"<<l.count();
+    SetMarkTextAll(); //qDebug()<<"QsoB4======"<<l.size();
 }
 void HvTxW::SetTextMark(bool *f,QString scm)
 {
@@ -1524,9 +1524,9 @@ void HvTxW::SetHisCalls(QStringList l)//2.71
     l_mam_hiscals_ = l; //qDebug()<<" LIST="<<l_mam_hiscals_<<"MAM="<<f_multi_answer_mod<<"Mode="<<s_mode;
     MarkTextChanged(false);
     /*char c[20] = "CLR";
-    if (l_mam_hiscals_.count()>0)
+    if (l_mam_hiscals_.size()>0)
     {
-    	int cc = l_mam_hiscals_.at(0).count();
+    	int cc = l_mam_hiscals_.at(0).size();
     	if (cc>19) cc=19;
     	for (int i = 0; i < cc; i++) c[i] = l_mam_hiscals_.at(0)[i].toLatin1();    
     }
@@ -1549,9 +1549,9 @@ void HvTxW::MarkTextChanged(bool f_b4qso)//bool false  norefresh b4 qso
     if (s_txt_mark[5]) ls<<"RRR";
     if (s_txt_mark[6]) ls<<"RR73"<<"RR73;";//2.63   "RR73;"
     if (s_txt_mark[3] && !block_loc) ls<<LeHisLoc->getText().mid(0,4);//loc4
-    if (s_txt_mark[4] && !block_loc) ls<<LeHisLoc->getText();//loc6
+    if (s_txt_mark[4] && !block_loc && LeHisLoc->getText().size()>5) ls<<LeHisLoc->getText().mid(0,6);//loc6 2.76.8
 
-    s_mark_r12_pos = ls.count();
+    s_mark_r12_pos = ls.size();
     if (!block_mon_call1)
     {
         if (s_txt_mark[15]) ls<<DetectSufix(le_mon_call1->getText(),false);
@@ -1569,15 +1569,15 @@ void HvTxW::MarkTextChanged(bool f_b4qso)//bool false  norefresh b4 qso
     if (s_txt_mark[28] && !s_calls_mark.isEmpty())//2.66
     {
         QStringList ssl = s_calls_mark.split(",");
-        for (int i = 0; i < ssl.count(); ++i) ls<<ssl.at(i);
+        for (int i = 0; i < ssl.size(); ++i) ls<<ssl.at(i);
     }
 
-    s_mark_hisc_pos = ls.count();//2.63
+    s_mark_hisc_pos = ls.size();//2.63
     QStringList l_hiscals_;
     if (f_multi_answer_mod && (s_mode==11 || s_mode==13 || s_mode==18 || allq65))//2.71
     {
-        if (s_txt_mark[2] && l_mam_hiscals_.count()>0) ls.append(l_mam_hiscals_);
-        for (int i = 0; i<l_mam_hiscals_.count(); ++i)
+        if (s_txt_mark[2] && l_mam_hiscals_.size()>0) ls.append(l_mam_hiscals_);
+        for (int i = 0; i<l_mam_hiscals_.size(); ++i)
         {
             l_hiscals_.append(l_mam_hiscals_.at(i));
             QString c0 = MultiAnswerMod->FindBaseFullCallRemAllSlash(l_mam_hiscals_.at(i));
@@ -1596,7 +1596,7 @@ void HvTxW::MarkTextChanged(bool f_b4qso)//bool false  norefresh b4 qso
         if (s_txt_mark[13])
         {
             QString sf = DetectSufix(le_his_call->getText(),false);
-            if (sf.count()>1) ls<<sf;//2.52 minimum 2 letters
+            if (sf.size()>1) ls<<sf;//2.52 minimum 2 letters
         }
         if (s_txt_mark[14]) ls<<DetectSufix(le_his_call->getText(),true);
         if (s_txt_mark[2] ) ls<<le_his_call->getText();
@@ -1613,7 +1613,7 @@ void HvTxW::MarkTextChanged(bool f_b4qso)//bool false  norefresh b4 qso
         if (s_txt_mark[11])
         {
             QString sf = DetectSufix(smycall,false);
-            if (sf.count()>1) ls<<sf; //2.52 minimum 2 letters
+            if (sf.size()>1) ls<<sf; //2.52 minimum 2 letters
         }
         if (s_txt_mark[12]) ls<<DetectSufix(smycall,true);
         if (s_txt_mark[1] ) ls<<smycall;
@@ -1631,7 +1631,7 @@ void HvTxW::MarkTextChanged(bool f_b4qso)//bool false  norefresh b4 qso
     }
     else
     {
-        SetMarkTextAll(); //qDebug()<<"MarkText======"<<ls.count();
+        SetMarkTextAll(); //qDebug()<<"MarkText======"<<ls.size();
     }
 }
 void HvTxW::SetPiriodTimeAllModes(QString s)
@@ -1646,7 +1646,7 @@ void HvTxW::StndOutLevel_s(int val,int)
 void HvTxW::SetOutLevel(QString out_level_cor)
 {
     QStringList ltxl = out_level_cor.split("#");
-    for (int i = 0; i<ltxl.count(); ++i)
+    for (int i = 0; i<ltxl.size(); ++i)
     {
         if (i<COUNT_BANDS) s_tx_level[i] = ltxl.at(i).toInt();
     }
@@ -1733,12 +1733,12 @@ void HvTxW::SetNewDb()
 {
     QString dir_in = AppPath;
     int i;
-    for (i = dir_in.count()-1; i>=0; i--)
+    for (i = dir_in.size()-1; i>=0; i--)
     {
         if (dir_in.at(i)=='/')
             break;
     }
-    dir_in.remove(i,(dir_in.count()-i));
+    dir_in.remove(i,(dir_in.size()-i));
     //qDebug()<<dir_in;
 
     QFileDialog dialog;
@@ -1965,13 +1965,13 @@ void HvTxW::AddToLogMultiAnswerQSO(QStringList l)
 {
     //log_data_start & log_time_start, his_call, his_loc, rst_tx,  rst_rx
     //l.at(0),                         l.at(1),  l.at(2), l.at(3), l.at(4)
-    if (l.count()<9) return;//2.47 for any case
+    if (l.size()<9) return;//2.47 for any case
     if (l.at(1).isEmpty()) return;//2.50 protection call 100% need
 
     QStringList ldt = l.at(0).split(" ");
     QString data_start = "";
     QString time_start = "";
-    if (ldt.count()>1)
+    if (ldt.size()>1)
     {
         data_start = ldt.at(0);
         time_start = ldt.at(1);
@@ -2068,8 +2068,8 @@ bool HvTxW::SetTimePeriod_p(QString time_1,int msg_pos)//1.56=,QString str
 {
     bool f_fs_se;//for MSK144,JT65,FT8  msg_pos if 0<-v obratnia period 1,2...100<-normal logic
     int period_time_msec = (int)(SB_PeriodTime->get_period_time()*100.0);
-    int time_ss =  time_1.midRef(4,2).toInt();//get seconds 120023
-    int time_mm =  time_1.midRef(2,2).toInt();//get min 120023
+    int time_ss =  time_1.mid(4,2).toInt();//get seconds 120023
+    int time_mm =  time_1.mid(2,2).toInt();//get min 120023
     int time_ms = 0;
     if (s_mode==13)//ft4
     {
@@ -2120,7 +2120,7 @@ int HvTxW::FindSelPosForTP(QString str,QString all_txt)//1.56=
     //1.56= find msg_pos 0,1,2 call
     QStringList list_all_txt = all_txt.split(" ");
     int msg_pos = 0;
-    for (msg_pos = 0; msg_pos < list_all_txt.count(); msg_pos++)
+    for (msg_pos = 0; msg_pos < list_all_txt.size(); msg_pos++)
     {
         QString tmp_s = list_all_txt.at(msg_pos);
         if (tmp_s.contains(str)) break;
@@ -2185,7 +2185,7 @@ void HvTxW::SetDoQRG(QString s,QString all_txt)//2.71
 {
     QString newqrg = FREQ_GLOBAL;
     QString qrg = QString("%1").arg(s.toInt(),3,10,QChar('0'));
-    int beg = newqrg.count() - 6;
+    int beg = newqrg.size() - 6;
     newqrg.replace(beg,3,qrg); //14.285.000 to Hz
     QStringList lt;
     lt<<newqrg<<all_txt;
@@ -2302,11 +2302,11 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
         if (alljt65)//2.51 MSGs -> RO, RRR, 73, LZ2HV SP9HWY JO90 OOO
         {
             QStringList ljt65 = str.split(" ");
-            if (ljt65.count()==1)
+            if (ljt65.size()==1)
             {
                 if (ljt65.at(0)=="RO" || ljt65.at(0)=="RRR" || ljt65.at(0)=="73") no0_find1_ooo2 = 0;
             }
-            else if (ljt65.count()==4)
+            else if (ljt65.size()==4)
             {
                 if (ljt65.at(3)=="OOO") no0_find1_ooo2 = 2;
             }
@@ -2391,13 +2391,13 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
             if (s_cont_type==0 && (s_mode==0 || s_mode==12 || s_mode==11 || s_mode==13 || s_mode==18))// || allq65=?
             {
                 QStringList lstr = str.split(" ");
-                if (lstr.count() > 2) //CQ 236 LZ2HV
+                if (lstr.size() > 2) //CQ 236 LZ2HV
                 {
                     QString s = lstr.at(1);
-                    if (s.count()<4 && lstr.at(0)=="CQ")//only kHz 236
+                    if (s.size()<4 && lstr.at(0)=="CQ")//only kHz 236
                     {
                         bool alldig = true;
-                        for (int j = 0; j < s.count(); ++j)
+                        for (int j = 0; j < s.size(); ++j)
                         {
                             if (s.at(j).isLetter())
                             {
@@ -2443,32 +2443,25 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                             SetTxRaportToRB(3,true);
                         else
                         {
-                            if (s_cont_type==2 || s_cont_type==4) //msk144 ft8 contest mode
-                                SetTxRaportToRB(2,true);
-                            else
-                                SetTxRaportToRB(1,true);
+                            if (s_cont_type==2 || s_cont_type==4) SetTxRaportToRB(2,true);//msk144 ft8 contest mode                                
+                            else SetTxRaportToRB(1,true);
                         }
-                        if (!arrl_exch_imsg.isEmpty())
-                            s_his_contest_exch = arrl_exch_imsg;
+                        if (!arrl_exch_imsg.isEmpty()) s_his_contest_exch = arrl_exch_imsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() && rpt_inmsg!="73")
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() && rpt_inmsg!="73")
                     {//msg=1 +00      contest 2 and 4 have teport
                         le_rst_rx->SetText(le_rst_rx->format_rpt(rpt_inmsg),true);
-                        if (!cont_r_inmsg.isEmpty())
-                            SetTxRaportToRB(3,true);
-                        else
-                            SetTxRaportToRB(2,true);
+                        if (!cont_r_inmsg.isEmpty()) SetTxRaportToRB(3,true);
+                        else SetTxRaportToRB(2,true);
 
                         //qDebug()<<"msg=1 +00"<<s_id_contest_mode;
                         //SetTxRaportToRB(2);
                         //no need down update if (!hisLoc_inmsg.isEmpty())        //2.01 update EU C LOC
                         //LeHisLoc->SetText(hisLoc_inmsg);
-                        if (!sn_inmsg.isEmpty())
-                            s_his_contest_sn = sn_inmsg;
-                        if (!arrl_exch_imsg.isEmpty())
-                            s_his_contest_exch = arrl_exch_imsg;
+                        if (!sn_inmsg.isEmpty()) s_his_contest_sn = sn_inmsg;
+                        if (!arrl_exch_imsg.isEmpty()) s_his_contest_exch = arrl_exch_imsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit())
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit())
                     {//msg=2 R+00
                         rpt_inmsg.remove("R");
                         le_rst_rx->SetText(le_rst_rx->format_rpt(rpt_inmsg),true);
@@ -2481,8 +2474,8 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                         if (!arrl_exch_imsg.isEmpty())
                             s_his_contest_exch = arrl_exch_imsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() &&
-                             rpt_inmsg.at(rpt_inmsg.count()-1)=='R')
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() &&
+                             rpt_inmsg.at(rpt_inmsg.size()-1)=='R')
                     {//msg=3 RRR
                         SetTxRaportToRB(4,true);
                         count_73_auto_seq = 1;//2.50 if (!f_cfm73)
@@ -2499,9 +2492,12 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                         {
                             SetTxRaportToRB(1,true);
                             one_addtolog_auto_seq = false;//2.31 start from TX2 and TX4=RR73 exception
+                        }                        
+                        else //else SetTxRaportToRB(0,true);
+                        { 
+                        	SetTxRaportToRB(0,true); 
+                        	if (s_cont_type==4 || s_cont_type==5 || s_cont_type==2) one_addtolog_auto_seq = false;
                         }
-                        else
-                            SetTxRaportToRB(0,true);
                     } //qDebug()<<"count_73_auto_seq="<<count_73_auto_seq;
                 }
                 else
@@ -2511,7 +2507,11 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                         SetTxRaportToRB(1,true);//2.59 remove old start new on the flay, old=false
                         one_addtolog_auto_seq = false;//2.31 start from TX2 and TX4=RR73 exception
                     }
-                    else SetTxRaportToRB(0,true);//2.59 remove old start new on the flay, old=false
+                    else //else SetTxRaportToRB(0,true);//2.59 remove old start new on the flay, old=false
+                    { 
+                        SetTxRaportToRB(0,true); 
+                        if (s_cont_type==4 || s_cont_type==5 || s_cont_type==2) one_addtolog_auto_seq = false;
+                    }
                 }
             }
 
@@ -2548,7 +2548,11 @@ void HvTxW::DecListTextAll(QString all_txt,QString str,QString tp,QString tx_rpt
                     SetTxRaportToRB(1,false);
                     one_addtolog_auto_seq = false;//2.31 start from TX2 and TX4=RR73 exception
                 }
-                else SetTxRaportToRB(0,false);
+                else //else SetTxRaportToRB(0,false);
+                { 
+                    SetTxRaportToRB(0,false); 
+                    if (s_cont_type==4 || s_cont_type==5 || s_cont_type==2) one_addtolog_auto_seq = false;
+                }
             }
 
             if (s_mode!=10 && f_recognize_tp1)//tp no need in PI4
@@ -2652,7 +2656,7 @@ void HvTxW::SetMinsigndb(QString s)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -3088,12 +3092,37 @@ void HvTxW::SetCfm73(bool f)
     sf_cfm73 = f;
     RefreshCfm73();
 }
-void HvTxW::SetLockTxRstMskASeq(bool f)
+void HvTxW::SetLockTxRstASeq(bool f)
 {
-    is_locked_tx_rst_msk_aseq = f;
-    //if (f) qDebug()<<"RPT MSK Lock ASeq ====== "<<f;
-    //else   qDebug()<<"RPT MSK Lock ASeq = "<<f;
+    is_locked_tx_rst_aseq = f;
+    /*if (f) qDebug()<<s_cont_type<<"RPT-TX Lock ASeq ====== "<<f;
+    else   qDebug()<<s_cont_type<<"RPT-TX UnLock ASeq = "<<f;*/
 }
+/*void HvTxW::LockTxRstASeq(int id_tx bool f) ???
+{
+	if (f)
+	{
+		if (s_cont_type==5) //Roundup type
+		{
+			if (id_tx==0 || id_tx==1 || id_tx==2 || id_tx==3 || id_tx==4) SetLockTxRstASeq(true);		
+		}
+		else if(s_cont_type==0 || s_cont_type==3 || s_cont_type==6)//0 and 6 and EU=3 type
+		{
+			if (id_tx==1 || id_tx==2 || id_tx==3 || id_tx==4) SetLockTxRstASeq(true);		
+		}		
+	}
+	else
+	{
+        if (s_cont_type==5) //Roundup type
+        {
+        	if (id_tx==5 || id_tx==6) SetLockTxRstASeq(false);		
+        }
+        else if(s_cont_type==0 || s_cont_type==3 || s_cont_type==6)//0 and 6 and EU=3 type
+        {
+            if (id_tx==0 || id_tx==5 || id_tx==6) SetLockTxRstASeq(false);		
+        }		
+	}	
+}*/
 void HvTxW::ModeChanget(int mode,bool f)
 {
     //qDebug()<<"ModeChanget"<<mode<<s_mode;
@@ -3286,7 +3315,7 @@ void HvTxW::ModeChanget(int mode,bool f)
         //qDebug()<<"SetMarkTextQsoB4====== Mode"<<s_mode;
     }
     RefreshCfm73();
-    SetLockTxRstMskASeq(false);//2.59
+    SetLockTxRstASeq(false);//2.59
     f_nosave = false;
     THvMakros->ModeChanget(s_mode);
 }
@@ -3334,7 +3363,7 @@ void HvTxW::SetBand(QString s,int id)
         }
     }
     Slider_Tx_level->SetValue(s_tx_level[s_iband]);
-    SetLockTxRstMskASeq(false);//2.59
+    SetLockTxRstASeq(false);//2.59
     //qDebug()<<"SetMarkTextQsoB4====== Band"<<s_band<<FREQ_GLOBAL;
 }
 void HvTxW::SetRptRsq(bool f)
@@ -3450,7 +3479,7 @@ void HvTxW::SetMacros(QStringList list,int id_c0,QString cont_exch,QString trmN)
         break;
     }
     s_cont_id = id_c0;
-    //qDebug()<<s_cont_name[s_cont_id]<<"ID="<<s_cont_id<<"TXtype="<<s_cont_type<<"DECtype="<<decode_type<<"typ0as_cont="<<typ0as_cont;
+	//qDebug()<<s_cont_name[s_cont_id]<<"ID="<<s_cont_id<<"TXtype="<<s_cont_type<<"DECtype="<<decode_type;
 
     if (s_cont_type==3) sb_txsn_v2->SetRange(2047);//eu vhf contest//new 2.39 sb_txsn_v2->SetRange(4095);
     else if (s_cont_type==5) sb_txsn_v2->SetRange(7999);//ru ARRL RTTY Roundup
@@ -3494,7 +3523,7 @@ void HvTxW::SetMacros(QStringList list,int id_c0,QString cont_exch,QString trmN)
     if (s_cont_type != 0) cqq = MultiAnswerMod->DetectCQTypeFromMacros(list[7]);
     if (cqq != "CQ")
     {
-        for (int i = 0; i < cqq.count(); ++i) decoder_cq += (int)cqq.at(i).toLatin1();
+        for (int i = 0; i < cqq.size(); ++i) decoder_cq += (int)cqq.at(i).toLatin1();
     }
     ls << cqq; //qDebug()<<cqq<<decoder_cq;
     emit EmitWords(ls,decoder_cq,decode_type);// to decoder
@@ -3509,6 +3538,7 @@ void HvTxW::SetMacros(QStringList list,int id_c0,QString cont_exch,QString trmN)
     THvAstroDataW->SetMyLocHisLocBand(list_macros.at(1),LeHisLoc->getText(),s_band);
     //qDebug()<<"TX RX ====="<<s_my_base_call;
     MshfChanget(false);//2.76
+    SetLockTxRstASeq(false);//2.76.8
 }
 bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
 {
@@ -3523,7 +3553,7 @@ bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
 
     if (f_sep_n) sep_n = 0;
 
-    for (i = 0; i < call.count(); i++)
+    for (i = 0; i < call.size(); i++)
     {
         if (call.at(i).isDigit())
         {
@@ -3531,7 +3561,7 @@ bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
             break;
         }
     }
-    for (i = dig1+1; i < call.count(); i++)
+    for (i = dig1+1; i < call.size(); i++)
     {
         if (!call.at(i).isDigit())
         {
@@ -3539,7 +3569,7 @@ bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
             break;
         }
     }
-    for (i = let1+1; i < call.count(); i++)
+    for (i = let1+1; i < call.size(); i++)
     {
         if (call.at(i).isDigit())
         {
@@ -3547,7 +3577,7 @@ bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
             break;
         }
     }
-    for (i = dig2+1; i < call.count(); i++)
+    for (i = dig2+1; i < call.size(); i++)
     {
         if (!call.at(i).isDigit())
         {
@@ -3557,14 +3587,14 @@ bool HvTxW::DetectCallSufix(QString &call, bool f_sep_n)
     }
 
     /*if (dig2!=0 && let2!=0)// (let1!=0 && dig2!=0 && let2!=0)
-        sfx=call.mid(dig2,call.count()-dig2);
+        sfx=call.mid(dig2,call.size()-dig2);
     else if (let1!=0)
-        sfx=call.mid(dig1,call.count()-dig1);*/
+        sfx=call.mid(dig1,call.size()-dig1);*/
 
     if (dig2!=0 && let2!=0)// (let1!=0 && dig2!=0 && let2!=0)
-        sfx_a=call.mid(dig2+sep_n,call.count()-dig2+sep_n);
+        sfx_a=call.mid(dig2+sep_n,call.size()-dig2+sep_n);
     else if (dig1!=0 && let1!=0)
-        sfx_a=call.mid(dig1+sep_n,call.count()-dig1+sep_n);
+        sfx_a=call.mid(dig1+sep_n,call.size()-dig1+sep_n);
 
     if (sfx_a!=call)
         isSfx = true;
@@ -3589,7 +3619,7 @@ QString HvTxW::DetectSufix(QString call_all, bool f_sep_n)
     }
 
     sfx1 = call_all.mid(0,slash1);
-    sfx2 = call_all.mid(slash1+1,call_all.count()-(slash1+1));
+    sfx2 = call_all.mid(slash1+1,call_all.size()-(slash1+1));
 
     if (DetectCallSufix(sfx2,f_sep_n))
         sfx_a = sfx2;
@@ -3640,8 +3670,12 @@ void HvTxW::auto_on()
         b_auto_on->setText(tr("AUTO IS ON"));
         if (dsty) b_auto_on->setStyleSheet("QPushButton{background-color:rgb(170,28,28);}");
         else b_auto_on->setStyleSheet("QPushButton{background-color:rgb(255,128,128);}");
-
-        s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toTime_t();// reset watchdog time
+        //s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toTime_t();// reset watchdog time
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    	s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    	s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toTime_t();
+#endif        
         s_last_txwatchdog_coun = 0;
         TRadioAndNetW->SetAuto(true);
         MultiAnswerMod->SetAuto(true);
@@ -3670,6 +3704,7 @@ void HvTxW::SaveSettings()
     out << "add_to_log_prop_all=" << THvLogW->GetPropSettings() << "\n";//2.75
     out << "mam_shf="<<QString("%1").arg(cb_msh->isChecked())<<"#"<<QString("%1").arg(cb_msf->isChecked())<<"\n";//2.76
     out << "flex_native_last_all=" << flex_panel->GetFlexLastAll() << "\n";//frequency#rxant#txant
+    out << "def_dt_box=" << sb_dt->def_dt_box() << "\n";
 
     //out << "auto_seq_all=" << AutoSeqLab->getautoseq_all() << "\n";
     //out << "lock_txrx_all=" << get_lock_txrx_all() << "\n";
@@ -3678,24 +3713,35 @@ void HvTxW::SaveSettings()
 }
 bool HvTxW::isFindId(QString id,QString line,QString &res)
 {
-    bool fres = false;
-    QRegExp rx;
+    /*bool fres = false;
+    Q_RegExp rx;
     rx.setPattern(id+"=\"?([^\"]*)\"?");
     if (rx.indexIn(line) != -1)
     {
         res = rx.cap(1);
         fres = true;
     }
+    return fres;*/
+    bool fres = false;
+    QRegularExpression rx;
+    rx.setPattern(id+"=\"?([^\"]*)\"?");
+	QRegularExpressionMatch match = rx.match(line); 
+    if (match.hasMatch())
+    {
+        res = match.captured(1);
+        fres = true;
+    }
     return fres;
 }
 void HvTxW::ReadSettings()
 {
-    const int c_st_id = 15;//dopalva se tuk v kraia    
+    const int c_st_id = 16;//dopalva se tuk v kraia    
     const QString st_id[c_st_id]=
         {
             "his_call_tx","my_qrg_tx","tx_fi","mon_call1","mon_call2","def_radec","def_multi_answer",
             "cont_v1_txsn","cont_v2_txsn","def_cabrillo_log_set","def_use_adif_save",
-            "log_qsos_limit_gt9999_lt500001","add_to_log_prop_all","mam_shf","flex_native_last_all"
+            "log_qsos_limit_gt9999_lt500001","add_to_log_prop_all","mam_shf","flex_native_last_all",
+            "def_dt_box"
         };
     QString st_res[c_st_id];
     for (int i = 0; i < c_st_id; ++i) st_res[i]="";
@@ -3749,13 +3795,14 @@ void HvTxW::ReadSettings()
     if (!st_res[13].isEmpty())//2.76
     {
     	QStringList l = st_res[13].split("#");
-    	if (l.count()>1)
+    	if (l.size()>1)
     	{
     		if (l.at(0)=="1") cb_msh->setChecked(true);
     		if (l.at(1)=="1") cb_msf->setChecked(true);
    		}
    	}
    	if (!st_res[14].isEmpty()) flex_panel->SetFlexLastAll(st_res[14].trimmed());//frequency#rxant#txant
+   	if (!st_res[15].isEmpty()) sb_dt->SetDtBox(st_res[15]);
 }
 void HvTxW::SetTxTextsHiden(bool f)
 {
@@ -3978,7 +4025,7 @@ QString HvTxW::DecodeMacros(QString str,bool f_sh,int tx_id,bool my_call_is_std,
                 }
                 if (tx_id==5)
                 {
-                    if (my_call.count()>9)
+                    if (my_call.size()>9)
                     {
                         my_call = my_call.mid(0,10);
                         str_out = l_s.at(0)+" "+l_s.at(1);
@@ -4265,7 +4312,7 @@ void HvTxW::SetTxSnV2(int v)
 void HvTxW::SetQSOProgressAll(int idd,bool from_mam)//2.51 imoprtent form MultiAnswerMod ClrNow()
 {
     static int prew_idd = -1;//or 5 default
-    int idd_out = idd;
+    int idd_out = idd;    
     if (from_mam && (!f_multi_answer_mod || (s_mode!=11 && s_mode!=13 && s_mode!=18 && !allq65)))//MAM modes here ft8,ft4  || allq65
     {
         for (int i = 0; i<count_tx_widget; i++)
@@ -4277,7 +4324,8 @@ void HvTxW::SetQSOProgressAll(int idd,bool from_mam)//2.51 imoprtent form MultiA
                 break;
             }
         }
-    }
+    } //qDebug()<<"-------------idd_out="<<idd_out;
+    if (idd_out<0) return;//2.76.8 protect
     if (idd_out != prew_idd)
     {
         /*QString fff = "FALSE"; if (f_multi_answer_mod) fff = "TRUE ";
@@ -4285,18 +4333,20 @@ void HvTxW::SetQSOProgressAll(int idd,bool from_mam)//2.51 imoprtent form MultiA
         else 		 qDebug()<<"  TXW="<<fff<<s_mode<<"TX="<<idd_out+1;*/
         prew_idd = idd_out;
         emit EmitQSOProgress(idd_out);
-
-        if (s_mode==0 || s_mode==12)
+        if (s_mode==0 || s_mode==12 || s_mode==11 || s_mode==13 || s_mode==18 || allq65)
         {
-            if (idd_out==0 || idd_out==5 || idd_out==6) SetLockTxRstMskASeq(false);//2.59
-            /*if (s_cont_type==5) //Roundup type = 5 for the future
+            if (s_cont_type==5) //Roundup type
             {
-            if (idd_out==5 || idd_out==6) SetLockTxRstMskASeq(false);		
+            	if (idd_out==5 || idd_out==6) SetLockTxRstASeq(false);		
             }
-            else
+            /*else if (s_cont_type==2 || s_cont_type==4)//NA FD
             {
-            if (idd_out==0 || idd_out==5 || idd_out==6) SetLockTxRstMskASeq(false);		
-            }*/
+            	//if (idd_out==0 || idd_out==1 || idd_out==5 || idd_out==6) SetLockTxRstASeq(false);
+           	}*/
+            else if(s_cont_type==0 || s_cont_type==3 || s_cont_type==6)//0 and 6 and EU=3 type
+            {
+            	if (idd_out==0 || idd_out==5 || idd_out==6) SetLockTxRstASeq(false);		
+            }//else SetLockTxRstASeq(false);
         }
     }
     if (from_mam && f_multi_answer_mod && idd==5 && (s_mode==11 || s_mode==13 || s_mode==18 || allq65))//2.66 5=CQ MAM modes
@@ -4362,7 +4412,7 @@ void HvTxW::Check(QString s_type)
 {	//qDebug()<<s_type;
     if (s_type == "call")
     {
-        //if (le_his_call->getText().count()>1) //qDebug()<<"e="<<le_his_call->getText();
+        //if (le_his_call->getText().size()>1) //qDebug()<<"e="<<le_his_call->getText();
         if (THvQthLoc.isValidCallsign(le_his_call->getText()))
         {
             le_his_call->setError(false);
@@ -4550,7 +4600,7 @@ void HvTxW::CalcDistance()
             QStringList elhot = THvQthLoc.getElAndHot(utch,dist_km,az,dlong1,dlat1,dlong2,dlat2);
             l_el->setText(elhot.at(0)+QChar(0xB0));
             l_haz->setText(elhot.at(1)+QChar(0xB0));
-            /*QString sout = elhot.at(1).mid(0,7)+elhot.at(1).mid(7,elhot.at(1).count()).rightJustified(3,' ')+", "
+            /*QString sout = elhot.at(1).mid(0,7)+elhot.at(1).mid(7,elhot.at(1).size()).rightJustified(3,' ')+", "
                            +"Azimuth: "+QString("%1").arg(az).rightJustified(3,' ')
                            +", Elevation: "+elhot.at(0).rightJustified(3,' ');
             qDebug()<<sout;*/
@@ -4620,7 +4670,7 @@ void HvTxW::TryFindCallLocForSpot(QString in,QString &call,QString &loc)
     QString in_tmp = in.replace("\n"," ");//1.54=tested ok need      zaradi JT6M jtms
     //qDebug()<<"2222222222222TryFindCallLocForSpot="<<in_tmp;
     QStringList ls_text = in_tmp.split(" ");
-    for (int i = ls_text.count()-1; i >=0 ; i--)
+    for (int i = ls_text.size()-1; i >=0 ; i--)
     {
         if (loc.isEmpty() && THvQthLoc.isValidLocator(ls_text.at(i)) && ls_text.at(i)!="RR73")//1.54=RR73 if loc is missing
         {
@@ -4668,7 +4718,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             }
         }//qDebug()<<"list_in.at(0)="<<list_in.at(0)<<fpsk_block;
         //2.73 Dist Country
-        if (((s_mode==0 || s_mode==12) && list_in.count()>6) || ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.count()>9))//MSK144 MSK40 FT8 ft4 have column 4
+        if (((s_mode==0 || s_mode==12) && list_in.size()>6) || ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.size()>9))//MSK144 MSK40 FT8 ft4 have column 4
         {
             hisCall_pskrep = "";
             hisLoc_pskrep  = "";
@@ -4682,7 +4732,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             //for ft8+fox and msk144+sh
             QString strt0 = strt+"xxxx"; //qDebug()<<strt;
             if (strt0.mid(0,4)=="TU; ") strt.remove("TU; ");
-            int cst0 = strt0.count();
+            int cst0 = strt0.size();
             if (cst0>6) 
             {
             	if (strt0.mid(cst0-7,3)==" TU") strt.remove(cst0-7,3);//2.76.5 strt.remove(" TU");
@@ -4700,7 +4750,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             //"TU; <...> LZ2HV R 589 0001"  TU;<-removed
             //str="<...> +07";              msk144 +sh
             //ft8+msk144 + fox exeption for call no exist and v2 non-standard calls
-            for (int i = ls_text.count()-1; i >=0 ; i--)
+            for (int i = ls_text.size()-1; i >=0 ; i--)
             {
                 //ft8 ft4 + fox exeption for call no exist 1.69
                 if ((s_mode==11 || s_mode==0 || s_mode==13 || s_mode==18 || allq65) && i>0 && ls_text.at(i)=="...")//2.20
@@ -4762,7 +4812,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
                     hisLoc_spot = "";
                 }
             }*/
-            if (pos_loc_call_as_grig==3 && ls_text.count()==5)//2.75
+            if (pos_loc_call_as_grig==3 && ls_text.size()==5)//2.75
             {   //SMsg->"KK2HV RR73; LZ2HV <RP79GD> +06", LZ2HV <...> R 589 NY", <...> LZ2HV R 589 0001", WA9XYZ KA1ABC R 16A EMA
                 //<RP9DD> <RP79GD> R 590057 KN23SF, <RP9DD> <RP79GD> 590057 KN23SF
                 /*if (FindBaseFullCallRemAllSlash(hisCall_inmsg)==s_my_base_call)
@@ -4776,7 +4826,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
                 hisLoc_spot = "";
             }
             //2.75 "LZ2HV/B KN23" "W0A/B KN23"
-            if (ls_text.count() == 2/*&& THvQthLoc.isValidCallsign(ls_text.at(0))*/)
+            if (ls_text.size() == 2/*&& THvQthLoc.isValidCallsign(ls_text.at(0))*/)
             {
                 int idx = ls_text.at(0).indexOf("/B");
                 if (idx>2 && THvQthLoc.isValidLocator(hisCall_pskrep))
@@ -4856,7 +4906,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             }
             //to here no my partner but have loc emit
             //if no my partner no loc no emit
-            //qDebug()<<"hisCall="<<hisCall_pskrep<<"hisLoc="<<hisLoc_pskrep<<"pos_loc="<<pos_loc_call_as_grig<<"Ls_count="<<ls_text.count();
+            //qDebug()<<"hisCall="<<hisCall_pskrep<<"hisLoc="<<hisLoc_pskrep<<"pos_loc="<<pos_loc_call_as_grig<<"Ls_count="<<ls_text.size();
             //qDebug()<<"hisCall="<<hisCall_pskrep<<"hisLoc="<<hisLoc_pskrep<<"Mode="<<ModeStr(s_mode)<<"MaxSNR="<<snr_spot<<fpsk_block;
             if (!hisCall_pskrep.isEmpty() && !hisLoc_pskrep.isEmpty() && id==0 && !fpsk_block && !fpsk_block2)//v1.41 id 0->to psk reporter 1->to dx clusters
             {
@@ -4870,7 +4920,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
                 //qDebug()<<"hisCall="<<hisCall_pskrep<<"hisLoc="<<hisLoc_pskrep<<"Mode="<<ModeStr(s_mode)<<"MaxSNR="<<snr_spot;
             }
         }
-        else if ((s_mode==1 || s_mode==2 || s_mode==3) && list_in.count()>6)//JTMS FSK441 FSK315  have column 6
+        else if ((s_mode==1 || s_mode==2 || s_mode==3) && list_in.size()>6)//JTMS FSK441 FSK315  have column 6
         {
             if (list_in.at(6).contains(le_his_call->getText()))
             {
@@ -4887,7 +4937,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             smsg = list_in.at(6);
             sdt = list_in.at(1);
         }
-        else if ((s_mode==4 || s_mode==5) && list_in.count()>6)//ISCAT-A ISCAT-B
+        else if ((s_mode==4 || s_mode==5) && list_in.size()>6)//ISCAT-A ISCAT-B
         {
             if (list_in.at(6).contains(le_his_call->getText()))
             {
@@ -4904,7 +4954,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             smsg = list_in.at(6);
             sdt = list_in.at(3);
         }
-        else if (s_mode==6 && list_in.count()>5)//JT6M
+        else if (s_mode==6 && list_in.size()>5)//JT6M
         {
             if (list_in.at(5).contains(le_his_call->getText()))
             {
@@ -4921,7 +4971,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             smsg = list_in.at(5);
             sdt = list_in.at(1);
         }
-        else if ((s_mode==7 || s_mode==8 || s_mode==9) && list_in.count()>6)//jt65abc
+        else if ((s_mode==7 || s_mode==8 || s_mode==9) && list_in.size()>6)//jt65abc
         {
             if (list_in.at(6).contains(le_his_call->getText()))
             {
@@ -4938,7 +4988,7 @@ void HvTxW::ValidateStationInfo(QStringList list_in, int id, bool emitudpdectxt,
             smsg = list_in.at(6);
             sdt = list_in.at(3);
         }
-        else if (s_mode==10 && list_in.count()>6)//pi4
+        else if (s_mode==10 && list_in.size()>6)//pi4
         {
             if (THvQthLoc.isValidCallsign(list_in.at(6)))
             {
@@ -5005,7 +5055,11 @@ void HvTxW::ResetTxWatchdog(QString newmsg,bool,bool)// if tx msg is changed
     if (s_PrevTxRpt!=newmsg)
     {
         s_PrevTxRpt = newmsg;
-        s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toTime_t();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    	s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    	s_last_txwatchdog_time = QDateTime::currentDateTimeUtc().toTime_t();
+#endif        
         s_last_txwatchdog_coun = 0;
         //qDebug()<<"TX watchdog reset"<<s_PrevTxRpt;
     }
@@ -5081,20 +5135,7 @@ void HvTxW::CountTx73_p(bool svlog)
 }
 void HvTxW::SetTxRxCountAutoSeq(bool f)
 {
-    f_tx_rx = f;
-    if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && f_multi_answer_mod) MultiAnswerMod->SetTxRxMsg(f);//eventual ft4
-
-    TRadioAndNetW->SetTx(f);
-    THvAstroDataW->SetTx(f);
-    le_qrg->SetReadOnly(f);
-
-    if (le_qrg->GetQrgActive()==2)//2.51
-    {
-        if (f) SetEnabledBtTx(false);
-        else SetEnabledBtTx(true);
-    }
-
-    if (f && (s_mode==0 || s_mode==12))//2.59 start TX
+	if (f && (s_mode==0 || s_mode==12 || s_mode==11 || s_mode==13 || s_mode==18 || allq65))//2.59 start TX
     {
         int id_tx = -1;
         for (int i = 0; i<count_tx_widget; i++)
@@ -5106,40 +5147,53 @@ void HvTxW::SetTxRxCountAutoSeq(bool f)
                 break;
             }
         }
-        if (id_tx==1 || id_tx==2) SetLockTxRstMskASeq(true);
-        /*if (s_cont_type==5) //Roundup type = 5 for the future
+        if (s_cont_type==5) //Roundup type
         {
-        	if (id_tx==0 || id_tx==1 || id_tx==2) SetLockTxRstMskASeq(true);		
+        	if (id_tx==0 || id_tx==1 || id_tx==2 || id_tx==3 || id_tx==4) SetLockTxRstASeq(true);		
         }
-        else
+        /*else if (s_cont_type==2 || s_cont_type==4)//NA FD
         {
-        	if (id_tx==1 || id_tx==2)) SetLockTxRstMskASeq(true);		
+        	if (id_tx==2 || id_tx==3 || id_tx==4) SetLockTxRstASeq(true);		
         }*/
+        else if(s_cont_type==0 || s_cont_type==3 || s_cont_type==6)//0 and 6 and EU=3 type
+        {
+        	if (id_tx==1 || id_tx==2 || id_tx==3 || id_tx==4) SetLockTxRstASeq(true);		
+        }
     }
-
+    if (f_tx_rx == f) return;//2.76.8 moved here
+    f_tx_rx = f;
+    if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && f_multi_answer_mod) MultiAnswerMod->SetTxRxMsg(f);
+    TRadioAndNetW->SetTx(f);
+    THvAstroDataW->SetTx(f);
+    le_qrg->SetReadOnly(f);
+    if (le_qrg->GetQrgActive()==2)//2.51
+    {
+        if (f) SetEnabledBtTx(false);
+        else SetEnabledBtTx(true);
+    }
     if (!f)	//only end tx
     {
         CountTx73_p(false); // v1.47 2.59=false
-
         //TX watchdog
-        if (f_no_time_count_txwatchdog == 0)    //by 0=no 1=time 2=count;
-            return;
+        if (f_no_time_count_txwatchdog == 0) return;    //by 0=no 1=time 2=count;
         else if (f_no_time_count_txwatchdog == 1) //by 0=no 1=time 2=count;
         {
-            unsigned int hh = QDateTime::currentDateTimeUtc().toTime_t();
-            if (hh < s_last_txwatchdog_time + s_txwatchdog_time)//1min 1*60=60s
-                return;
+            //unsigned int hh = QDateTime::currentDateTimeUtc().toTime_t();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    		unsigned int hh = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    		unsigned int hh = QDateTime::currentDateTimeUtc().toTime_t();
+#endif            
+            if (hh < s_last_txwatchdog_time + s_txwatchdog_time) return;//1min 1*60=60s
             s_last_txwatchdog_time = hh;
         }
         else if (f_no_time_count_txwatchdog == 2) //by 0=no 1=time 2=count;
         {
             s_last_txwatchdog_coun++;
-            if (s_txwatchdog_coun > s_last_txwatchdog_coun)//1min 1*60=60s      1802=30:02  1800+2  2=seconds
-                return;
+            if (s_txwatchdog_coun > s_last_txwatchdog_coun) return;//1min 1*60=60s      1802=30:02  1800+2  2=seconds
             s_last_txwatchdog_coun = 0;
         }
-        StopAuto();
-        //END TX watchdog
+        StopAuto(); //END TX watchdog
     }
 }
 void HvTxW::SetLastTxRptAutoSeq(QString t)
@@ -5211,13 +5265,13 @@ void HvTxW::SetFreqTxW(double f)
 }
 void HvTxW::SetTxRstASeq(QString s)//2.59
 {
-    if (s_mode==0 || s_mode==12)
+    if (s_mode==0 || s_mode==12 || s_mode==11 || s_mode==13 || s_mode==18 || allq65)
     {
-        if (!is_locked_tx_rst_msk_aseq)
+        if (!is_locked_tx_rst_aseq)
         {
             QString ss = le_rst_tx->format_rpt_tx(s);
-            le_rst_tx->SetText(ss,true);
-        }
+            le_rst_tx->SetText(ss,true); //qDebug()<<"    SetRPT-TX ="<<s;
+        } //else qDebug()<<"    Blocked SetRPT-TX ="<<s;
     }
     else
     {
@@ -5245,7 +5299,7 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
         return;
     }
     //2.73 Dist Country
-    if (!list_in.isEmpty() && (s_mode==0 || s_mode==11 || s_mode==12 || s_mode==13 || s_mode==18 || allq65) && list_in.count()>9 && f_auto_on)//FT8 ft4 have column 7 for freq msk144 have column 8 for freq
+    if (!list_in.isEmpty() && (s_mode==0 || s_mode==11 || s_mode==12 || s_mode==13 || s_mode==18 || allq65) && list_in.size()>9 && f_auto_on)//FT8 ft4 have column 7 for freq msk144 have column 8 for freq
     {
         if (direct_log_qso || prompt_log_qso || AutoSeqLab->GetAutoSeq())
         {
@@ -5336,14 +5390,11 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
                     }
 
                     QString my_tx_rpt;
-                    if (s_mode==0)//msk144
-                        my_tx_rpt = list_in.at(3);
+                    if (s_mode==0) my_tx_rpt = list_in.at(3);//msk144
                     if (s_mode==12)
                     {
-                        if (list_in.at(4).isEmpty())// vavno moze i da e prazno
-                            my_tx_rpt = "26";
-                        else
-                            my_tx_rpt = list_in.at(4);
+                        if (list_in.at(4).isEmpty()) my_tx_rpt = "26";// vavno moze i da e prazno
+                        else my_tx_rpt = list_in.at(4);                            
                     }
                     if (s_mode==11 || s_mode==13 || s_mode==18 || allq65)//ft8 ft4
                     {
@@ -5358,60 +5409,62 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
                     {//msg=0 only calls exeption if have slashs    for ARRL Field Day && arrl_exch_imsg.isEmpty()
                         //qDebug()<<"Nor msg=0 only calls===================";
                         //QString ss = le_rst_tx->format_rpt_tx(my_tx_rpt);
-                        //le_rst_tx->SetText(ss,true);
                         SetTxRstASeq(my_tx_rpt);//2,59
                         gen_msg();
                         SetTxRaportToRB(1,true);
                         count_73_auto_seq = 0;//inportent
-                        one_addtolog_auto_seq = false;//inportent
+                        one_addtolog_auto_seq = false; //qDebug()<<"msg001="<<s_cont_type<<my_tx_rpt;
                     }
                     //else if (rpt_inmsg.isEmpty() && !hisLoc_inmsg.isEmpty())
                     //else if (rpt_inmsg.isEmpty() && (!hisLoc_inmsg.isEmpty() || s_id_contest_mode==4))//2.01
                     else if (rpt_inmsg.isEmpty() && (!hisLoc_inmsg.isEmpty() || !arrl_exch_imsg.isEmpty()))//2.01  /*&& rr73_inmsg!="RR73"*/
                     {//msg=0 KN23
                         //QString ss = le_rst_tx->format_rpt_tx(my_tx_rpt);
-                        //le_rst_tx->SetText(ss,true);
                         SetTxRstASeq(my_tx_rpt);//2,59
                         gen_msg();
 
                         if (!cont_r_inmsg.isEmpty()) SetTxRaportToRB(3,true);//msk144 ft8 contest mode
                         else
                         {
-                            if (/*s_mode != 12 &&*/ (s_cont_type==2 || s_cont_type==4)) //msk144 ft8 contest mode
-                                SetTxRaportToRB(2,true);
-                            else
-                                SetTxRaportToRB(1,true);
+                            if (/*s_mode != 12 &&*/ (s_cont_type==2 || s_cont_type==4)) SetTxRaportToRB(2,true);//msk144 ft8 contest mode                                
+                            else SetTxRaportToRB(1,true);
                         }
                         //SetTxRaportToRB(1);
-                        //qDebug()<<"msg0="<<s_cont_type<<cont_r_inmsg<<sn_inmsg<<arrl_exch_imsg<<hisLoc_inmsg;
-
+                        //qDebug()<<"msg0="<<s_cont_type<<cont_r_inmsg<<sn_inmsg<<arrl_exch_imsg<<hisLoc_inmsg<<my_tx_rpt;
                         count_73_auto_seq = 0;//importent
-                        one_addtolog_auto_seq = false;//importent
+                    	//one_addtolog_auto_seq = false;//importent stop 2.76.8
+                        if (s_cont_type==2 || s_cont_type==4)//2.76.8 na vhv and arrl filed day cont
+                        {
+                        	if ((hisBaseCall_inmsg != s_last_bccall_tolog_excp) || cont_r_inmsg.isEmpty()) one_addtolog_auto_seq = false;                        	
+                       	}                       	
+                        else one_addtolog_auto_seq = false;
                         //2.13 update NA contest no standard call
                         if (!hisLoc_inmsg.isEmpty()) LeHisLoc->SetText(hisLoc_inmsg);
                         //2.13 END update NA contest no standard call
                         if (!arrl_exch_imsg.isEmpty()) s_his_contest_exch = arrl_exch_imsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() && rpt_inmsg!="73")
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() && rpt_inmsg!="73")
                     {//msg=1 +00
-                        //QString ss = le_rst_tx->format_rpt_tx(my_tx_rpt);
-                        //le_rst_tx->SetText(ss,true); //qDebug()<<"msg=1 +00";
-                        SetTxRstASeq(my_tx_rpt);//2,59
+                        if (cont_r_inmsg.isEmpty()) SetTxRstASeq(my_tx_rpt);//2.76.8
                         gen_msg();
                         le_rst_rx->SetText(le_rst_rx->format_rpt(rpt_inmsg),true);
 
                         if (!cont_r_inmsg.isEmpty()) SetTxRaportToRB(3,true);
                         else SetTxRaportToRB(2,true);
                         //SetTxRaportToRB(2);
-
+                        //qDebug()<<"msg1="<<s_cont_type<<cont_r_inmsg<<sn_inmsg<<arrl_exch_imsg<<hisLoc_inmsg<<my_tx_rpt;
                         count_73_auto_seq = 0;//importent
-                        one_addtolog_auto_seq = false;//importent
+                        //one_addtolog_auto_seq = false;//importent stop 2.76.8
+                        if (s_cont_type==3 || s_cont_type==5)//2.76.8 eu vhf and ru cont
+                        {
+                        	if ((hisBaseCall_inmsg != s_last_bccall_tolog_excp) || cont_r_inmsg.isEmpty()) one_addtolog_auto_seq = false;                        	
+                       	}                       	
+                        else one_addtolog_auto_seq = false;                      
                         if (!hisLoc_inmsg.isEmpty()) LeHisLoc->SetText(hisLoc_inmsg);//2.01 update EU C LOC
                         if (!sn_inmsg.isEmpty()) s_his_contest_sn = sn_inmsg;
                         if (!arrl_exch_imsg.isEmpty()) s_his_contest_exch = arrl_exch_imsg;
-                        //qDebug()<<"msg1="<<sn_inmsg<<arrl_exch_imsg<<hisLoc_inmsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit())
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit())
                     {//msg=2 R+00
                         rpt_inmsg.remove("R");
                         le_rst_rx->SetText(le_rst_rx->format_rpt(rpt_inmsg),true);
@@ -5433,8 +5486,8 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
                         }
                         //qDebug()<<"msg2="<<sn_inmsg<<arrl_exch_imsg<<hisLoc_inmsg;
                     }
-                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() &&
-                             rpt_inmsg.at(rpt_inmsg.count()-1)=='R')
+                    else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() &&
+                             rpt_inmsg.at(rpt_inmsg.size()-1)=='R')
                     {//msg=3 RRR
                         SetTxRaportToRB(4,true);
                         count_73_auto_seq = 1;//importent no 73 only RRR no stop TX from SetTxCountAutoSeq()
@@ -5520,7 +5573,7 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
                                 }
                             }
                             if (s_cont_id==15 && TempHvTxIn->line_txt->text().indexOf(" R ")>-1)
-                                //if (s_cont_id==15 && tss.mid(tss.count()-7,3)==" R ")//" R KN23"
+                                //if (s_cont_id==15 && tss.mid(tss.size()-7,3)==" R ")//" R KN23"
                             {
                                 //qDebug()<<"22=="<<count_73_auto_seq;
                                 count_73_auto_seq = 1;
@@ -5540,8 +5593,8 @@ void HvTxW::SetTextForAutoSeq(QStringList list_in)
             {
                 if (le_his_base_call==hisBaseCall_inmsg && !myCall_inmsg.isEmpty())
                 {
-                    if ((!rpt_inmsg.isEmpty() && ((rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() &&
-                                                   rpt_inmsg.at(rpt_inmsg.count()-1)=='R') || rpt_inmsg=="73")) ||
+                    if ((!rpt_inmsg.isEmpty() && ((rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() &&
+                                                   rpt_inmsg.at(rpt_inmsg.size()-1)=='R') || rpt_inmsg=="73")) ||
                             rr73_inmsg=="RR73")//1.54=RR73 msg=3-4 RRR 73 RR73
                     {
                         if (isAddToLog(hisBaseCall_inmsg))//2.76.1        

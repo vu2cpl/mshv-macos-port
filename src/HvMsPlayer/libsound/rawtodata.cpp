@@ -18,7 +18,7 @@
 #define IOCTL(a,b,c)		(c = ioctl(a,b,c) )
 #endif
 
-//#include <QRegExp>//hv
+
 //#include <QtGui>
 
 //char *Rawtodata::defaultdevice=(char*)"/dev/dsp";

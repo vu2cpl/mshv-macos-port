@@ -147,6 +147,11 @@ make standalone   # embeds Qt frameworks, signs the bundle
 
 Output: `bin/MSHV.app`. Movable to `/Applications/`.
 
+Qt 6 also builds this tree (6.10.1 tested); see
+[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. If you give
+a Qt 6 build to anyone, say **Qt6** in its file name: that is LZ2HV's rule
+for MSHV builds made with Qt 6.
+
 For the rebase workflow, conflict-likely files when LZ2HV releases a
 new version, and architecture notes (PortAudio backend, Library state
 migration, complex.h shim, 8 MB pthread stacks, etc.), see

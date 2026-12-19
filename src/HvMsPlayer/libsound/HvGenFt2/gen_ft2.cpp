@@ -165,7 +165,7 @@ int GenFt2::genft2(QString str_mam,int *t_iwave,double GEN_SAMPLE_RATE,double f_
         SlMsgs = str_mam.split("#");
     }
     else SlMsgs << str_mam;
-    int nslots = SlMsgs.count();
+    int nslots = SlMsgs.size();
 
     TPackUnpackMsg77.reset_save_hash_calls_gen();//2.76.2
     int nsym=103;

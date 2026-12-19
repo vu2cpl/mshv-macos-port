@@ -247,7 +247,7 @@ void PackUnpackMsg77::mp_short_div(unsigned char *w,unsigned char *u,int b_u,int
 void PackUnpackMsg77::unpacktext77(bool *c77,QString &c13)
 {
     //////////// LZ2HV Bin Math Method ////////////////
-    /*int c_77_txt_cou = c_77_txt.count();
+    /*int c_77_txt_cou = c_77_txt.size();
     bool c_77_txt_bin_count[BITS_71];
     Int32ToBin(c_77_txt_cou,c_77_txt_bin_count,BITS_71);
     bool tmp_c71[BITS_71];
@@ -290,7 +290,7 @@ void PackUnpackMsg77::unpacktext77(bool *c77,QString &c13)
      c13(i:i)=c(ir+1:ir+1)
      qa(2:10)=qb(1:9)
     enddo*/
-    int c_77_txt_cou = c_77_txt.count();
+    int c_77_txt_cou = c_77_txt.size();
     int c_77 = 0;
     unsigned char qa[10],qb[10];
     int c_qa = 1;
@@ -467,7 +467,7 @@ bool PackUnpackMsg77::to_grid6(int n,QString &grid6)
 }
 QString PackUnpackMsg77::unpack77(bool *c77,bool &unpk77_success)
 {
-    //QString aaa = "A4A";   qDebug()<<aaa.count();
+    //QString aaa = "A4A";   qDebug()<<aaa.size();
     int MAXGRID4 = 32400;
     QString call_1,call_2,call_3;
     QString msg = "";
@@ -671,7 +671,7 @@ QString PackUnpackMsg77::unpack77(bool *c77,bool &unpk77_success)
         } //qDebug()<<"C1="<<call_1<<call_1p;
         if (call_1.indexOf("<")<0) //hv -1  if(index(call_1,'<').le.0) then
         {
-            int i=call_1.count();//2.21 A4A count=3  i=index(call_1,' ')
+            int i=call_1.size();//2.21 A4A count=3  i=index(call_1,' ')
             if (is_p) i = 2;//reset have pouse CQ NA, CQ TEST.... 2.29
             if (i>=3 && ipa==1 && i3==1) call_1.append("/R"); //if(i.ge.4 .and. ipa.eq.1 .and. i3.eq.1) call_1(i:i+1)='/R'  "WA9XYZ/R KA1ABC/R R FN42           " call_1(i:i+1)="/R";
             if (i>=3 && ipa==1 && i3==2) call_1.append("/P"); //if(i.ge.4 .and. ipa.eq.1 .and. i3.eq.2) call_1(i:i+1)='/P'  call_1(i:i+1)='/P'
@@ -685,7 +685,7 @@ QString PackUnpackMsg77::unpack77(bool *c77,bool &unpk77_success)
         }
         if (call_2.indexOf("<")<0) //hv -1  if(index(call_2,'<').le.0) then
         {
-            int i=call_2.count();//2.21 A4A count=3  i=index(call_2,' ')
+            int i=call_2.size();//2.21 A4A count=3  i=index(call_2,' ')
             if (i>=3 && ipb==1 && i3==1) call_2.append("/R"); //if(i.ge.4 .and. ipb.eq.1 .and. i3.eq.1) call_2(i:i+1)='/R'
             if (i>=3 && ipb==1 && i3==2) call_2.append("/P"); //if(i.ge.4 .and. ipb.eq.1 .and. i3.eq.2) call_2(i:i+1)='/P'
             if (i>=3)//2.21 A4A count=3
@@ -930,7 +930,7 @@ QString PackUnpackMsg77::unpack77(bool *c77,bool &unpk77_success)
     qDebug()<<msg<<c1_rx_calls<<c2_rx_calls;*/
     // LZ2HV hash msk40
     msg=msg.trimmed();  //qDebug()<<"unpk77 ="<<msg<<i3<<n3;
-    //if (msg.count()<1) unpk77_success=false;//2.76.6
+    //if (msg.size()<1) unpk77_success=false;//2.76.6
     return msg;
 }
 ////////////// END Unpack //////////////////////////////////////////////////////////////
@@ -939,25 +939,25 @@ QString PackUnpackMsg77::RemBegEndWSpaces(QString str)
 {
     QString s;
     /*int msg_count = 0;//2.64 stop
-    for (msg_count = str.count()-1; msg_count>=0; msg_count--)
+    for (msg_count = str.size()-1; msg_count>=0; msg_count--)
     {
         if (str.at(msg_count)!=' ')
             break;
     }
     s = str.mid(0,msg_count+1);
     msg_count = 0;
-    for (msg_count = 0; msg_count<s.count(); msg_count++)
+    for (msg_count = 0; msg_count<s.size(); msg_count++)
     {
         if (s.at(msg_count)!=' ')
             break;
     }
-    s = s.mid(msg_count,(s.count()-msg_count));*/
+    s = s.mid(msg_count,(s.size()-msg_count));*/
     s = str.trimmed();
     return s;
 }
 QString PackUnpackMsg77::RemWSpacesInside(QString s)
 {
-    for (int i = 0; i<s.count(); i++)
+    for (int i = 0; i<s.size(); i++)
         s.replace("  "," ");
     return s;
 }
@@ -970,7 +970,7 @@ void PackUnpackMsg77::chkcall(QString w,QString &bc,bool &cok)
     //w="SP/LZ2HVV   ";//"sp/lz2"
     cok=true;
     bc=w.mid(0,6);//(1:6)
-    int n1=w.indexOf(" ");//qDebug()<<n1;//w.count();//n1=len_trim(w)
+    int n1=w.indexOf(" ");//qDebug()<<n1;//w.size();//n1=len_trim(w)
     if (n1>11) goto c100; //VP8H/LZ2HVV c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     if (w.indexOf(".")>=0) goto c100; //>=1 index(w,'.')>=1
     if (w.indexOf("+")>=0) goto c100; //>=1
@@ -1025,12 +1025,12 @@ void PackUnpackMsg77::split77(QString &msg,int &nwords,/*int *nw,*/QString *w)
     msg = RemBegEndWSpaces(msg);
     msg = msg.toUpper();
     QStringList ls = msg.split(" ");
-    nwords = ls.count();
+    nwords = ls.size();
     if (nwords>20) nwords=20;//hv
     for (int i = 0; i<nwords; ++i)
     {
         QString s = ls[i];//"12345678901234567"
-        for (int j = 0; j<s.count(); ++j)
+        for (int j = 0; j<s.size(); ++j)
         {
             if (j<13)//max 13 char
                 w[i][j]=(s[j]);
@@ -1060,11 +1060,11 @@ int PackUnpackMsg77::ihashcall(QString c0,int m)
     QString c1;
     QString c = " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/";
     c1=c0;
-    if (c1.at(0)==(QChar)'<') c1=c1.mid(1,c1.count()-1)+"             "; //if(c1(1:1).eq.'<') c1=c1(2:)
+    if (c1.at(0)==(QChar)'<') c1=c1.mid(1,c1.size()-1)+"             "; //if(c1(1:1).eq.'<') c1=c1(2:)
     int i=c1.indexOf(">");//i=index(c1,'>')
     if (i>-1) //c1.replace(">"," ");//c1(i:)='         ';
     {
-        for (int j = i; j<c1.count(); ++j) c1[j]=(QChar)' ';
+        for (int j = i; j<c1.size(); ++j) c1[j]=(QChar)' ';
     }
     unsigned long long int n8=0;
     for (int j = 0; j<11; ++j)
@@ -1085,7 +1085,7 @@ void PackUnpackMsg77::save_hash_call_mam(QStringList ls)
 {
     if (!sf_dec_gen) return;// only decoders
     int f_pos = START_POS_MAM;
-    for (int i = 0; i < ls.count(); ++i)
+    for (int i = 0; i < ls.size(); ++i)
     {
         QString c13 = ls.at(i)+"                    ";
         int n10,n12,n22;
@@ -1283,7 +1283,7 @@ void PackUnpackMsg77::pack28(QString c13,int &n28)
     //! Work-around for Swaziland prefix:
     if (c13.mid(0,4)=="3DA0") callsign="3D0"+c13.mid(4,4)+"      ";  //c13(5:7)
     //! Work-around for Guinea prefixes:
-    if (c13.mid(0,2)=="3X" && c13.at(2).toLatin1()>=(int)'A' && c13.at(2)<=(int)'Z') callsign="Q"+c13.mid(2,5)+"      ";//c13(3:6)
+    if (c13.mid(0,2)=="3X" && (int)c13.at(2).toLatin1()>=(int)'A' && (int)c13.at(2).toLatin1()<=(int)'Z') callsign="Q"+c13.mid(2,5)+"      ";//c13(3:6)
     //! Check for special tokens first
     if (c13.mid(0,3)=="DE ")
     {
@@ -1316,7 +1316,7 @@ void PackUnpackMsg77::pack28(QString c13,int &n28)
             }
             if (nnum==3 && nlet==0) //3=4?? ima 3 cifri if(nnum.eq.3 .and. nlet.eq.0) then
             {
-                int nqsy = c13.midRef(3,nnum).toInt(); //read(c13(4:3+nnum),*) nqsy
+                int nqsy = c13.mid(3,nnum).toInt(); //read(c13(4:3+nnum),*) nqsy
                 n28=3+nqsy;  //qDebug()<<"nnum="<<nqsy<<nnum<<n28;
                 goto c900;
             }
@@ -1474,7 +1474,7 @@ void PackUnpackMsg77::pack77_01(int nwords,QString *w,int &i3,int &n3,bool *c77)
 bool PackUnpackMsg77::is_grid6(QString s)
 {
     bool res = false;
-    if (s.count()==6)
+    if (s.size()==6)
     {
         int c1 = (int)s.at(0).toLatin1();
         int c2 = (int)s.at(1).toLatin1();
@@ -1579,7 +1579,7 @@ void PackUnpackMsg77::pack77_03(int nwords,QString *w,int &i3,int &n3,bool *c77)
 
     int ntx=-1;                       //WA9XYZ KA1ABC R 16A EMA
     int j=w[nwords-2].indexOf(" ")-1;  // j=len(trim(w(nwords-1)))-1
-    ntx=w[nwords-2].midRef(0,j).toInt();  //read(w(nwords-1)(1:j),*,err=1) ntx                !Number of transmitters
+    ntx=w[nwords-2].mid(0,j).toInt();  //read(w(nwords-1)(1:j),*,err=1) ntx                !Number of transmitters
     if (ntx<1 || ntx>32) return;
     QChar crt = w[nwords-2].at(j);
     int nclass=(int)crt.toLatin1() - (int)('A');//nclass=ichar(w(nwords-1)(j+1:j+1))-ichar('A')
@@ -1617,7 +1617,7 @@ void PackUnpackMsg77::pack77_03(int nwords,QString *w,int &i3,int &n3,bool *c77)
 bool PackUnpackMsg77::is_grid4(QString s)
 {
     bool res = false;
-    if (s.count()==4)
+    if (s.size()==4)
     {
         int c1 = (int)s.at(0).toLatin1();
         int c2 = (int)s.at(1).toLatin1();
@@ -1686,7 +1686,7 @@ void PackUnpackMsg77::pack77_1(int nwords,QString *w,int &i3,int &n3,bool *c77)
         {
             ir=1;
             bool okk = false; //2.59
-            irpt = c3.midRef(1,c3_c-1).toInt(&okk);//read(w(nwords)(2:),*,err=900) irpt
+            irpt = c3.mid(1,c3_c-1).toInt(&okk);//read(w(nwords)(2:),*,err=900) irpt
             if (!okk) return;//not a digit
             if (irpt>=-50 && irpt<=-31) irpt=irpt+101;//2.47
             irpt=irpt+35+101;         //! +101 offset = "report + TU"
@@ -1714,7 +1714,7 @@ void PackUnpackMsg77::pack77_1(int nwords,QString *w,int &i3,int &n3,bool *c77)
     {
         ir=1;
         bool okk = false; //2.59
-        irpt = c3.midRef(1,c3_c-1).toInt(&okk);//read(w(nwords)(2:),*,err=900) irpt
+        irpt = c3.mid(1,c3_c-1).toInt(&okk);//read(w(nwords)(2:),*,err=900) irpt
         if (!okk) return;//not a digit
         if (irpt>=-50 && irpt<=-31) irpt=irpt+101;//2.47
         irpt=irpt+35;
@@ -2041,7 +2041,7 @@ void PackUnpackMsg77::pack77_5(int nwords,QString *w,int &i3,int &n3,bool *c77)
         }
         QString loc = w[nwords-1];
         loc = loc.trimmed();
-        if (irpt==-1 || loc.count()!=2) return; //if(irpt.eq.-1 .or. len(trim(w(nwords))).ne.2) go to 900
+        if (irpt==-1 || loc.size()!=2) return; //if(irpt.eq.-1 .or. len(trim(w(nwords))).ne.2) go to 900
         //c2=w[nwords](1:2)
         int n1=((int)loc.at(0).toLatin1() - (int)('A'));//n1=ichar(c2(1:1)) - ichar('A')
         int n2=((int)loc.at(1).toLatin1() - (int)('A'));//n2=ichar(c2(2:2)) - ichar('A')
@@ -2196,7 +2196,7 @@ void PackUnpackMsg77::packtext77(QString c13,int &i3,int &n3,bool *c71)
         bool j_arr[BITS_71];
         Int32ToBin(j,j_arr,BITS_71);
         bool c_c_arr[BITS_71];
-        Int32ToBin(c_77_txt.count(),c_c_arr,BITS_71);
+        Int32ToBin(c_77_txt.size(),c_c_arr,BITS_71);
         Multiplay71BitBinByMax6BitBinArray(c71,c_c_arr);
         SumBinArray(c71,j_arr,BITS_71);
     }
@@ -2362,11 +2362,11 @@ c5:
     //read(c18,1005,err=6) ntel
     //1005 format(3z6)
     bool ok;
-    ntel[0]=c18.midRef(0,6).toInt(&ok,16);
+    ntel[0]=c18.mid(0,6).toInt(&ok,16);
     if (!ok) ntel[0]= -1;
-    ntel[1]=c18.midRef(6,6).toInt(&ok,16);
+    ntel[1]=c18.mid(6,6).toInt(&ok,16);
     if (!ok) ntel[1]= -1;
-    ntel[2]=c18.midRef(12,6).toInt(&ok,16);
+    ntel[2]=c18.mid(12,6).toInt(&ok,16);
     if (!ok) ntel[2]= -1;
     if (ntel[0]>=pow(2,23)) goto c800;
     //6 if(ntel(1).ge.0 .and. ntel(2).ge.0 .and. ntel(3).ge.0) then

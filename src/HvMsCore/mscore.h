@@ -53,12 +53,6 @@
 //vazno->dannite sa ot hardware
 // kolko to4ki ima w edin skan s prodalzitelnost 8.7ms na 44100HZ sample rate;
 
-#include <complex.h> // gnu++11 c++11
-#define complex		_Complex
-#include "../mac_complex_shim.h"
-
-#include "../Hv_Lib_fftw/fftw3.h"
-
 #include "../HvMsPlayer/libsound/HvRawFilter/hvrawfilter.h" //hv
 
 //#include "msplayerhv.h"
@@ -90,6 +84,11 @@ private:
 extern int _GetRxAudioReadTci_();
 extern void _SetRxAudioTci_(int *,int,int);
 
+#include <complex.h> // gnu++11 c++11
+#define complex		_Complex
+#include "../mac_complex_shim.h"
+#include "../Hv_Lib_fftw/fftw3.h"
+//#undef I
 class MsCore : public QObject
 {
     Q_OBJECT
@@ -267,7 +266,7 @@ private:
     int sample_bytes;			// Size of one channel sample in bytes, either 2 or 4
     int is_little_endian;
     void rad_close_sound();
-    void rad_open_sound();
+    bool rad_open_sound();
     int read_alsa();
     short buffer2[SAMP_BUFFER_SIZE+1000];				// Buffer for 2-byte samples from sound
     int quisk_overrange;							// count of ADC overrange (clip)
@@ -304,6 +303,7 @@ private:
     HvRawFilter *THvRawFilter1;
 
 };
+#undef I
 #endif
 
 

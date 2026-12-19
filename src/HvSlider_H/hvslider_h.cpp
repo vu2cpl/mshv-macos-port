@@ -66,11 +66,19 @@ void HvSlider_H::mousePressEvent ( QMouseEvent *event)
         if (!(Tregion.contains(event->pos())))
         {
             Reg_offset = pix_tumb.width()/2 - MidDel;//    -MidDel moze i tuk HV za da zastava po sredata na delenieto!!!
-            MoveSlider(event->x());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    		MoveSlider(event->position().toPoint().x());
+#else
+    		MoveSlider(event->x());
+#endif            
         }
-        else
+        else 
         {
-            Reg_offset = event->x() - upd_pos_x - MidDel;//    -MidDel moze i tuk HV za da zastava po sredata na delenieto!!!
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)  
+			Reg_offset =(event->position().toPoint().x()) - upd_pos_x - MidDel; 
+#else     	
+            Reg_offset =(event->x()) - upd_pos_x - MidDel;//    -MidDel moze i tuk HV za da zastava po sredata na delenieto!!!
+#endif               
             setPix_tumb(pix_tumb_over);
         }
     }
@@ -99,14 +107,18 @@ void HvSlider_H::mouseMoveEvent(QMouseEvent *event)
 {
     if (event->buttons() == Qt::LeftButton)
     {
-        MoveSlider(event->x());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+        MoveSlider(event->position().toPoint().x()); ///
+#else    	
+        MoveSlider(event->x()); ///
+#endif          
     }
 }
 ////////////////////////////////////////////////////////////////////////
 void HvSlider_H::MoveSlider(int pos)
 {
     upd_pos_x = pos - Reg_offset ; //+MidDel moze i tuk HV za da zastava po sredata na delenieto!!! qDebug()<< "WWW";
-    register unsigned int a;
+    unsigned int a;
     a=MaxValuein*((unsigned int)upd_pos_x - Sl_track_begin);
     a/=(unsigned int)Sl_track_range;
 
@@ -125,7 +137,7 @@ void HvSlider_H::MoveSlider(int pos)
 }
 void HvSlider_H::Move(int val, bool mouseMove)
 {
-    register unsigned int b;
+    unsigned int b;
     b=(unsigned int)Sl_track_range*(unsigned int)val;
     b/=(unsigned int)MaxValuein;
     upd_pos_x = b + Sl_track_begin;

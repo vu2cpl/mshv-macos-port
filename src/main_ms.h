@@ -6,19 +6,17 @@
 #define MAIN_MS_H
 
 #include "config.h"
-
+ 
 #include <QWidget>
 #include "DisplayMs/display_ms.h"
 #include "DisplayMs/HvCustomPalW/custompalw.h"
 #include "HvStylePlastique/hvstyleplastique.h"
 #include "HvStylePlastique/hvfontdialog.h"
-#include "HvMsCore/mscore.h"
 #include "SettingsMs/settings_ms.h"
 #include "HvSMeter/hvsmeter_h.h"
 #include "HvMsPlayer/msplayerhv.h"
 #include "HvTxW/hvtxw.h"
 #include "HvDecodeList/decodelist.h"
-#include "HvDecoderMs/decoderms.h"
 #include "HvRigControl/hvrigcontrol.h"
 #include "LabWidget/labw.h"
 #include "HvSlider_V_Identif/hvslider_v_identif.h"
@@ -50,6 +48,8 @@ bool _NormalStyle_();// macOS: true unless MSHV Dark Style is selected (def_styl
 #endif
 
 #include "config_str_sk.h" 
+#include "HvDecoderMs/decoderms.h"
+#include "HvMsCore/mscore.h"
 class Main_Ms : public QWidget
 {
     Q_OBJECT
@@ -97,6 +97,7 @@ private slots:
     void SetAvgQ65CountToButtonTxt(int,int);
     void SetButtonDecodeAll65();
     void SetUdpCmdStop(bool);
+    void SetUdpConfigure(int);//2.76.7
     void SetDLogQso(bool);
     void SetPLogQso(bool);
     void SetQrgQSY(QStringList);//2.46 
@@ -408,7 +409,8 @@ protected:
     bool f_is_period_rx_tx;
     int screenWidth;
     int screenHeight;
-    QDesktopWidget *desktopw;
+	QScreen *deskscreen;
+    //QDesktopWidget *desktopw;
     //QSize DesktopAllSize;
 
     void keyPressEvent(QKeyEvent*);

@@ -8,6 +8,8 @@
 HvSpinBoxDt::HvSpinBoxDt(bool indsty,QWidget * parent)
         : QWidget(parent)
 {
+	noemit = false;
+	f_1bb = false;
     sb_dt = new QDoubleSpinBox();//sb_sn->SetMask("9999");
     s_indsty=indsty;
     s_val=0;
@@ -40,29 +42,53 @@ HvSpinBoxDt::HvSpinBoxDt(bool indsty,QWidget * parent)
 }
 HvSpinBoxDt::~HvSpinBoxDt()
 {}
+void HvSpinBoxDt::SetDtBox(QString sd)
+{
+	QStringList l = sd.split("#");
+	if (l.size()<2) return;
+	if (l.at(1)=="1bb") f_1bb = true;
+	if (!f_1bb) return;
+	noemit = true;
+	QString s = l.at(0);
+	if (s.size()==4) 
+	{
+		if (s.at(0)!='-' || s.at(2)!='.') s="0.0";
+	}
+	else if (s.size()!=3 || s.at(1)!='.') s="0.0"; 		
+	double d = s.toDouble();
+	if (d<-2.0 || d>2.5) d=0.0;//sb_dt->setRange(-2.0,2.5);
+	s_val=d*1000;
+	if (s_val==0) sb_dt->setValue(0.0);
+	else sb_dt->setValue(d);
+	val0=d;
+	SetEmitValueChanged_p(s_val);
+}
 void HvSpinBoxDt::Refresh()
 {
-	static bool f_0 = false;	
+	static bool f_0 = false;		
+	if (f_1bb) //if (f_1bb) f_0 = false;
 	{
-		if (!f_0)
-		{
-			f_0=true;
-			if (s_indsty) setStyleSheet("QDoubleSpinBox{selection-color:white;selection-background-color:rgb(150,0,0);background-color:rgb(150,0,0);}");
-    		else setStyleSheet("QDoubleSpinBox{selection-color:black;selection-background-color:rgb(255,170,170);background-color:rgb(255,170,170);}");						
-		}
-		else
-		{
-			f_0=false;
-			if (s_indsty) setStyleSheet("QDoubleSpinBox{selection-color:white;selection-background-color:rgb(30,30,30);}");
-    		else setStyleSheet("QDoubleSpinBox{selection-color:black;selection-background-color:white;}");			
-		}	
+		f_0 = false;
+		tim->stop();
 	}
+	if (!f_0)
+	{
+		f_0=true;
+		if (s_indsty) setStyleSheet("QDoubleSpinBox{selection-color:white;selection-background-color:rgb(150,0,0);background-color:rgb(150,0,0);}");
+    	else setStyleSheet("QDoubleSpinBox{selection-color:black;selection-background-color:rgb(255,170,170);background-color:rgb(255,170,170);}");						
+	}
+	else
+	{
+		f_0=false;
+		if (s_indsty) setStyleSheet("QDoubleSpinBox{selection-color:white;selection-background-color:rgb(30,30,30);}");
+    	else setStyleSheet("QDoubleSpinBox{selection-color:black;selection-background-color:white;}");			
+	} 	
 }
 void HvSpinBoxDt::SetEmitValueChanged_p(int val)	
 {
 	if (val!=0) 
 	{
-		tim->start(1000); //Refresh();		
+		tim->start(1000); //Refresh();
 	}
 	else
 	{
@@ -71,15 +97,17 @@ void HvSpinBoxDt::SetEmitValueChanged_p(int val)
     	else setStyleSheet("QDoubleSpinBox{selection-color:black;selection-background-color:white;}"); 			
 	}
 	if(val!=0) val*=-1;
-	emit EmitValueChanged(val); //qDebug()<<val;		
+	emit EmitValueChanged(val); //qDebug()<<val;
+	noemit = false;
 }
 void HvSpinBoxDt::SetValueChanged(double d)
 {
+	if (noemit) return;
 	if 		(d > val0+0.05) s_val+=100;
 	else if (d < val0-0.05) s_val-=100;
 	else return;
 	val0=d;	
-	if (s_val==0) sb_dt->setValue(0.0);//if (s_val!=0) tim->start(1000);	
+	if (s_val==0) sb_dt->setValue(0.0);
 	SetEmitValueChanged_p(s_val);
 }
 void HvSpinBoxDt::ClrDT()
@@ -215,7 +243,7 @@ void HvSpinBoxDf::SetDfAllModes(QString s)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {
@@ -604,7 +632,7 @@ void HvSpinBox4per30s::SetPiriodTimeAllModes(QString s)
     for (int i=0; i<COUNT_MODE; i++)
     {
         QString tstr = ModeStr(i)+"=";
-        for (int j=0; j<ls.count(); j++)
+        for (int j=0; j<ls.size(); j++)
         {
             if (ls[j].contains(tstr))
             {

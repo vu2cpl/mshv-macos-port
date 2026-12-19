@@ -529,6 +529,7 @@ void qpc_decode(unsigned char* xdec, unsigned char* ydec, float* py)
 /*#include <QApplication>
 #include "../HvMsPlayer/msplayerhv.h"
 MsPlayerHV *TMsPlayerHV;*/ 
+#define I _Complex_I //2.76.8 QT6 problem
 DecoderSFox::DecoderSFox()
 {	
 	/*TMsPlayerHV = new MsPlayerHV(QCoreApplication::applicationDirPath());
@@ -1330,15 +1331,20 @@ void DecoderSFox::subtractft8(double *dd,int *itone,double f0,double dt,bool lre
     if (first_subsft8) //then //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     {
         //! Create and normalize the filter
-        double window[NFILT+250] __attribute__((aligned(16)));//double *window= new double[NFILT+250];//
+        double window[NFILT+256] __attribute__((aligned(16)));//double *window= new double[NFILT+250];//
         double fac=1.0/double(NFFT);
         double sumw=0.0;
+        for (int i = 0; i < NMAX+25; ++i) 
+		{
+			if (i < NFILT+100) window[i] = 0.0;
+			cw_subsft8[i] = 0.0+0.0*I;
+		}
         for (int j = -NFILT/2; j < NFILT/2; ++j)
         {//do j=-NFILT/2,NFILT/2
             window[j+offset_w]=cos(pi*(double)j/(double)NFILT)*cos(pi*(double)j/(double)NFILT);
             sumw+=window[j+offset_w];
         }
-        pomAll.zero_double_comp_beg_end(cw_subsft8,0,NMAX+25);
+        //pomAll.zero_double_comp_beg_end(cw_subsft8,0,NMAX+25);
         if (sumw<=0.0) sumw=0.01;// no devide by zero
         for (int i = 0; i < NFILT+1; ++i) cw_subsft8[i]=window[i+offset_w-NFILT/2]/sumw;//cw(1:NFILT+1)=window/sum
         pomAll.cshift1(cw_subsft8,NMAX,(NFILT/2+1));    //cw=cshift(cw,NFILT/2+1);
@@ -1349,14 +1355,12 @@ void DecoderSFox::subtractft8(double *dd,int *itone,double f0,double dt,bool lre
             // endcorrection(j)=1.0/(1.0-sum(window(j-1:NFILT/2))/sumw)
             double dell;
             double summ = 0.0;
-            for (int z = j; z < NFILT/2; ++z)
-                summ+=window[z+offset_w];//hv error  offset_w
+            for (int z = j; z < NFILT/2; ++z) summ+=window[z+offset_w];//hv error  offset_w
             dell = 1.0-summ/sumw;
             if (dell<=0.0) dell = 0.0001;
             endcorrectionft8[j]=1.0/dell;
         }
-        first_subsft8=false; //qDebug()<<"oooooooooo";
-        //delete [] window;
+        first_subsft8=false; //qDebug()<<"SubCW="<<creal(cw_subsft8[13020])<<creal(cw_subsft8[50800])<<creal(cw_subsft8[101000]); 
     }
 
     int idt = 0;
@@ -2637,7 +2641,7 @@ c4:
 #endif                    
                     /*QString sss = TGenSFox->sfox_unpack(xdec,false);                   
                     QStringList lss = sss.split("#");
-                    for (int r = 0; r < lss.count(); ++r)
+                    for (int r = 0; r < lss.size(); ++r)
                     {
                         QString sss0 = lss.at(r);
                         if (sss0.contains("CQ J")) printf("Ntype=%d %s\n",type,qPrintable(sss0));
@@ -2683,8 +2687,8 @@ c4:
     if (new0 > 100)// if (tabb != -1)
     {
     	bool exist = false;
-    	//if (ggg.count()<1) ggg.append(1);
-    	for (int x = 0; x < ggg.count(); ++x)
+    	//if (ggg.size()<1) ggg.append(1);
+    	for (int x = 0; x < ggg.size(); ++x)
     	{
             if (cseefu==ggg.at(x))//if (tabb==ggg.at(x)) 
             {
@@ -2694,15 +2698,15 @@ c4:
    		}    	    		
     	if (!exist) ggg.append(cseefu);//ggg.append(tabb);
     	std::sort(ggg.begin(),ggg.end(),hv_sort_int_);
-    	for (int x = 0; x < ggg.count(); x+=10)
+    	for (int x = 0; x < ggg.size(); x+=10)
     	{
     		for (int y = 0; y < 10; ++y)
     		{
-    			if (y+x<ggg.count()) printf("%d,",ggg.at(y+x));
+    			if (y+x<ggg.size()) printf("%d,",ggg.at(y+x));
     			else printf("%d,",0);
    			}
     		printf("\n"); 
-   		} printf("Count=%d\n",ggg.count()); 
+   		} printf("Count=%d\n",ggg.size()); 
    	} if (cseef<maxseed+startf+10000) goto c40;
 #endif    	
     delete [] c;
@@ -2746,7 +2750,7 @@ void DecoderSFox::sfox_decode(double *dd,double nfa0,double nfb0,double fqso,boo
         QStringList SlMsgs;
         if (message.contains("#")) SlMsgs = message.split("#");
         else SlMsgs << message;
-        int nslots = SlMsgs.count();
+        int nslots = SlMsgs.size();
         fbest = fbest - 750.0;
         for (int i = 0; i < nslots; ++i)
         {

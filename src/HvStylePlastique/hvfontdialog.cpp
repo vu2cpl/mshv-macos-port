@@ -131,7 +131,7 @@ void HvFontDialog::SetFontsAll(QString s)
 	if(s.isEmpty())
 		return;
 	QStringList ls = s.split("#");
-	if(ls.count()!=4)
+	if(ls.size()!=4)
 		return;					
 			
 	block_emit_fonts = true;			

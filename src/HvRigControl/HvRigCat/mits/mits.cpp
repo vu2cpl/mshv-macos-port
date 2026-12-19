@@ -33,8 +33,8 @@ void Mits::MakeCommandAndSend(QString sdata)
     QString cs = QString::number(c,16);
     QString all = "$"+sdata+cs+"\r";
     char cmd[256];
-    for (int i = 0; i < all.count(); i++) cmd[i]=all.at(i).toLatin1();
-    emit EmitWriteCmd(cmd,all.count());
+    for (int i = 0; i < all.size(); i++) cmd[i]=all.at(i).toLatin1();
+    emit EmitWriteCmd(cmd,all.size());
     //qDebug() << all;
 }
 void Mits::SetOnOffCatCommand(bool f, int model_id, int fact_id)
@@ -137,17 +137,17 @@ void Mits::SetReadyRead(QByteArray ar,int size)
                 QString in = s_read_array.data();
                 QStringList inl = in.split(",");
                 QString nom = "";
-                if (inl.count()>1) nom = inl.at(1);
+                if (inl.size()>1) nom = inl.at(1);
                 //qDebug()<<"SEA READ ALL COMMAND="<<inl;
                 if(nom =="11")// comamnd 11
                 {
-                    if (inl.count()>3)
+                    if (inl.size()>3)
                     {
                         QString tfreq = inl.at(3);
                         unsigned long long f = tfreq.toLongLong();
                         emit EmitReadedInfo(GET_FREQ,QString("%1").arg(f));
                     }
-                    if (inl.count()>8)
+                    if (inl.size()>8)
                     {
                         QString smode = "WRONG_MODE";
                         QString tfreq = inl.at(8);

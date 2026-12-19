@@ -405,8 +405,8 @@ answering) stays silent; *Check for Updates...* always says what
 happened. The choices are kept in `settings/ms_update.ini`.
 
 A test build given out before a release says so in its title: it names
-the release it leads up to and its candidate number, e.g. *2.76.7 mac14
-rc1*. The release itself is plain *mac14*, and a candidate is told when
+the release it leads up to and its candidate number, e.g. *2.76.8 mac14
+rc4*. The release itself is plain *mac14*, and a candidate is told when
 that release is out.
 
 To update:
@@ -445,6 +445,11 @@ cd mshv-macos-port
 make -j8
 make standalone   # creates the self-contained .app
 ```
+
+Qt 6 also builds this tree (6.10.1 tested); see
+[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. If you give
+a Qt 6 build to anyone, say **Qt6** in its file name: that is LZ2HV's rule
+for MSHV builds made with Qt 6.
 
 For the full build / release / notarise workflow (Apple Silicon only
 since mac11; mac10 was the last universal release), see

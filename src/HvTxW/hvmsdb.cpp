@@ -15,8 +15,8 @@ MsDb::MsDb(QString path, QObject * parent )
     ReadDb(sr_path,false);
 
     //q_Sort(db_data.begin().at(0), db_data.end().at(0));
-    //qDebug()<<db_data.count();
-    //qDebug()<<db_data.at(db_data.count()-1).at(0);
+    //qDebug()<<db_data.size();
+    //qDebug()<<db_data.at(db_data.size()-1).at(0);
 }
 
 MsDb::~MsDb()
@@ -28,9 +28,9 @@ void MsDb::Refr65DeepSearchDb()//1.49 deep search 65
 {
     QStringList list;
     QString dupe_call = "NO_7224_DupeC_identif";
-    for (int j=0;  j < db_data.count(); ++j)
+    for (int j=0;  j < db_data.size(); ++j)
     {
-    	if(db_data.at(j).count()<2) continue;// no locator
+    	if(db_data.at(j).size()<2) continue;// no locator
     	QString str_call = db_data.at(j).at(0);    	
         if (str_call.contains("/")) continue;// remove all / for jt65 deep decode
         if (str_call == dupe_call) continue;// no dule calls
@@ -44,7 +44,7 @@ void MsDb::Refr65DeepSearchDb()//1.49 deep search 65
 }
 void MsDb::SetToDbNew(QStringList list)
 {
-    for (int j=0;  j < db_data.count(); ++j)
+    for (int j=0;  j < db_data.size(); ++j)
     {
         if (db_data.at(j).at(0)==list.at(0))
         {
@@ -62,12 +62,12 @@ c100:
 QString MsDb::CheckBD(QString str)
 {
     QString res = "";
-    for (int j=0;  j < db_data.count(); ++j)
+    for (int j=0;  j < db_data.size(); ++j)
     {
         if (db_data.at(j).at(0)==str)
         {
             res = db_data.at(j).at(1);
-            //qDebug()<<res<<str<<db_data.count();
+            //qDebug()<<res<<str<<db_data.size();
             return res;
         }
     }
@@ -105,7 +105,7 @@ void MsDb::ReadDb(QString path_and_file, bool f_save)
         	if (str.mid(0,2)=="//")	  continue;//2.85  //
         	if (str.mid(0,4)=="ZZZZ") continue;//ZZZZ
         	QStringList list_tt = str.split(",");
-        	if (list_tt.count() > 1)
+        	if (list_tt.size() > 1)
             {
            		str = list_tt.at(0)+","+list_tt.at(1);
             	list.append(str);           	
@@ -132,7 +132,7 @@ void MsDb::Insert_full_model(QStringList list)
             line = QString(*it);
             list_t = line.split(",");
  
-            /*if (list_t.count() > 1)
+            /*if (list_t.size() > 1)
             {
             	QStringList list_tt;
            		list_tt << list_t.at(0) << list_t.at(1);
@@ -156,14 +156,14 @@ void MsDb::SaveDb()
     QTextStream out(&file);
     QString dupe_call = "NO_7224_DupeC_identif";
     
-    for (int j=0;  j < db_data.count(); ++j)
+    for (int j=0;  j < db_data.size(); ++j)
     {
     	 if (db_data.at(j).at(0) == dupe_call) continue;// no save dule calls
              dupe_call = db_data.at(j).at(0);
              
-        for (int i=0; i < db_data.at(j).count(); ++i)
+        for (int i=0; i < db_data.at(j).size(); ++i)
         {
-            if ( i < (db_data.at(j).count()-1))
+            if ( i < (db_data.at(j).size()-1))
                 out << db_data.at(j).at(i) <<",";
             else
                 out << db_data.at(j).at(i);

@@ -16,6 +16,9 @@
 //#include <QtGui>
 //#include <limits>
 #include <QCoreApplication>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QThread>
+#endif
 HvProgressD::HvProgressD(QWidget * parent)
         : QProgressDialog(parent)
 {
@@ -279,7 +282,7 @@ void HvLogList::InsertItem_hv(QStringList list)
             }
             if (collumn==10)//freq 1.50
             {
-                int k = itxt.count();
+                int k = itxt.size();
                 k -= 3;
                 if (k>0) itxt.insert(k,".");//KHz 1.50
                 else if (!itxt.isEmpty()) itxt.prepend("0.");//2.31
@@ -300,7 +303,7 @@ void HvLogList::SetItem_hv(QStringList list,int index_edit)
 {
     //int column_numb = 0;
     //for (QStringList::iterator it =  list.begin(); it != list.end(); ++it)
-    for (int j = 0; j < list.count(); ++j)
+    for (int j = 0; j < list.size(); ++j)
     {
         // end bug qt5.7 if setItem 0 row show hiden columns
         bool isHidenCol = THvHeader->isSectionHidden(j);
@@ -309,7 +312,7 @@ void HvLogList::SetItem_hv(QStringList list,int index_edit)
 
         if (j==10)//freq 1.50
         {
-            int k = itxt.count();
+            int k = itxt.size();
             k -= 3;
             if (k>0) itxt.insert(k,".");//KHz 1.50
             else if (!itxt.isEmpty()) itxt.prepend("0.");//2.31
@@ -348,7 +351,7 @@ void HvLogList::DeleteSel()
         std::sort(rows.begin(),rows.end());
 
         int prev = -1;
-        for ( int i = rows.count() - 1; i >= 0; i -= 1 )
+        for ( int i = rows.size() - 1; i >= 0; i -= 1 )
         {
             int current = rows[i];
             if ( current != prev )
@@ -373,7 +376,7 @@ void HvLogList::keyPressEvent(QKeyEvent * event)
         //q_Sort(rows);
         std::sort(rows.begin(),rows.end());
         QString str_n;
-        for (int j = 0; j < rows.count(); j++)
+        for (int j = 0; j < rows.size(); j++)
         {
 
             for (int i = 0; i < model.columnCount(); i++)
@@ -382,7 +385,7 @@ void HvLogList::keyPressEvent(QKeyEvent * event)
                 if (i < model.columnCount()-1)
                     str_n.append(" ");
             }
-            if (j < rows.count()-1)
+            if (j < rows.size()-1)
                 str_n.append("\n");
         }
         clipboard->setText(str_n);
@@ -525,7 +528,7 @@ HvEditW::HvEditW(QString name,QString bt_cancel_txt,QString bt_corr_txt,bool ind
     for (int i = 0; i<COUNT_PROP; ++i) lst_prop<<s_prop_mod[i];
     cb_prop->addItems(lst_prop);
     cb_prop->setCurrentIndex(0);
-    connect(cb_prop, SIGNAL(currentIndexChanged(QString)), this, SLOT(PropChanged(QString)));
+    connect(cb_prop, SIGNAL(currentTextChanged(QString)), this, SLOT(PropChanged(QString)));
 
     QLabel *l_satmod = new QLabel();
     l_satmod->setText(tr("Sat Mode")+":");
@@ -553,8 +556,8 @@ HvEditW::HvEditW(QString name,QString bt_cancel_txt,QString bt_corr_txt,bool ind
     QLabel *l_rxfreq = new QLabel();
     l_rxfreq->setText("RX "+tr("Frequency In")+" MHz:");
     le_rx_freq = new QLineEdit();
-    QRegExp rxd("^[0-9][0-9.]*$");//+dot+0
-    QValidator *validatorD = new QRegExpValidator(rxd, this); 
+    QRegularExpression rxd("^[0-9][0-9.]*$");//+dot+0
+    QValidator *validatorD = new QRegularExpressionValidator(rxd, this); 
     le_rx_freq->setValidator(validatorD);
 
     QHBoxLayout *H_sat= new QHBoxLayout();
@@ -575,21 +578,21 @@ HvEditW::HvEditW(QString name,QString bt_cancel_txt,QString bt_corr_txt,bool ind
     //l_comment->setFixedWidth(50);
     le_comment = new QLineEdit();
     //le_comment->setFixedWidth(140);
-    QRegExp rx2("^[^;]*$");//2.72 exclude -> ;
-    QValidator *validator2 = new QRegExpValidator(rx2,this);
+    QRegularExpression rx2("^[^;]*$");//2.72 exclude -> ;
+    QValidator *validator2 = new QRegularExpressionValidator(rx2,this);
     le_comment->setValidator(validator2);
 
     /*QLabel *l_eqslmsg = new QLabel(tr("eQSL MSG")+":");
     //l_comment->setFixedWidth(50);
     QLineEdit *le_eqslmsg = new QLineEdit();
     //le_comment->setFixedWidth(140);
-    //QRegExp rx2("^[^;]*$");//2.72 exclude -> ;
-    //QValidator *validator2 = new QRegExpValidator(rx2,this); 
+    //QRegularExpression rx2("^[^;]*$");//2.72 exclude -> ;
+    //QValidator *validator2 = new QRegularExpressionValidator(rx2,this); 
     le_eqslmsg->setValidator(validator2);*/
 
     le_freq = new HvInLe("freq", tr("Frequency In")+" kHz:",indsty);
-    QRegExp rx("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QRegularExpression rx("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     le_freq->SetValidatorHv(validator);// only digits
     //le_freq->setMinimumWidth(126);
     le_freq->setFixedWidth(220);
@@ -606,8 +609,8 @@ HvEditW::HvEditW(QString name,QString bt_cancel_txt,QString bt_corr_txt,bool ind
     //H_c->addWidget(l_eqslmsg);
     //H_c->addWidget(le_eqslmsg);
 
-    QRegExp rx1("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
-    QValidator *validator1 = new QRegExpValidator(rx1, this);
+    QRegularExpression rx1("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
+    QValidator *validator1 = new QRegularExpressionValidator(rx1, this);
     QLabel *l_txsn = new QLabel("TXSn:");
     QLabel *l_rxsn = new QLabel("RXSn:");
     QLabel *l_txex = new QLabel("TXExch:");
@@ -630,7 +633,7 @@ HvEditW::HvEditW(QString name,QString bt_cancel_txt,QString bt_corr_txt,bool ind
     cb_cont_id->addItems(lst_bc);
     cb_cont_id->setMaxVisibleItems(COUNT_CONTEST);//2.50
     cb_cont_id->setCurrentIndex(0);
-    connect(cb_cont_id, SIGNAL(currentIndexChanged(QString)), this, SLOT(ExchangeChanged(QString)));
+    connect(cb_cont_id, SIGNAL(currentTextChanged(QString)), this, SLOT(ExchangeChanged(QString)));
 
     QLabel *l_trmn = new QLabel();
     //l_trmn->setText("Multi-Two Station:");//Transmitter
@@ -739,14 +742,14 @@ bool HvEditW::FDCheck(QString fdt)
 {
     bool f_fderr = true;
     QStringList lfd = fdt.split(" ");
-    if (lfd.count()==2)//le_in->setStyleSheet("QLineEdit {background-color :palette(Base);}");
+    if (lfd.size()==2)//le_in->setStyleSheet("QLineEdit {background-color :palette(Base);}");
     {
         QString cat = lfd.at(0);//1A-32F
         QString sec = lfd.at(1);//sec
-        int icatl = (int)cat.at(cat.count()-1).toLatin1();
+        int icatl = (int)cat.at(cat.size()-1).toLatin1();
         if (icatl>=(int)'A' && icatl<=(int)'F')
         {
-            int icat = cat.midRef(0,cat.count()-1).toInt(); //qDebug()<<cat<<sec<<icat<<sec<<cat.mid(0,cat.count()-1);
+            int icat = cat.mid(0,cat.size()-1).toInt(); //qDebug()<<cat<<sec<<icat<<sec<<cat.mid(0,cat.size()-1);
             //if (icat>0 && icat<33)//need to be 1-32  pack77 no problem ???
             if (icat>0 && icat<33)
             {
@@ -775,10 +778,10 @@ bool HvEditW::RUCheck(QString s)
             break;
         }
     }
-    if (f_ruerr) //2.74 270rc3  //&& le_exchru->text().count()==4
+    if (f_ruerr) //2.74 270rc3  //&& le_exchru->text().size()==4
     {
         bool all_dig = true;
-        for (int j = 0; j < s.count(); ++j)
+        for (int j = 0; j < s.size(); ++j)
         {
             if (s.at(j).isLetter())
             {
@@ -832,7 +835,7 @@ void HvEditW::Check(QString s_type)
 {
     if (s_type == "call")
     {
-        //if (le_call->getText().count()>1)
+        //if (le_call->getText().size()>1)
         if (THvQthLoc.isValidCallsign(le_call->getText()))
         {
             le_call->setError(false);
@@ -923,7 +926,7 @@ void HvEditW::CorrContact()
 }
 void HvEditW::SetEdit(QStringList list, int index)
 {
-    index_edit = index; //qDebug()<<list.count(); return;
+    index_edit = index; //qDebug()<<list.size(); return;
     le_call->SetText("");//zaradi duble qso
     first_dupe_flag = true;
     /*1          SSB         SSB
@@ -971,7 +974,7 @@ void HvEditW::SetEdit(QStringList list, int index)
     QString tmpf = list.at(10);// freq 1.50
     tmpf.remove(".");
     tmpf.remove(",");
-    if (tmpf.at(0) == '0') tmpf = tmpf.mid(1,tmpf.count()-1);//2.31 remove first zero 0.455.000
+    if (tmpf.at(0) == '0') tmpf = tmpf.mid(1,tmpf.size()-1);//2.31 remove first zero 0.455.000
     le_freq->SetText(tmpf);// freq 1.50
     //le_comment->setText("frq rezerve list.at(10)");
 
@@ -1133,8 +1136,8 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     add_to_log_le_frq = new QLineEdit();
     //add_to_log_le_frq->setMinimumWidth(150);
     //add_to_log_le_frq->setFixedWidth(150);
-    QRegExp rx("^[1-9][0-9]*$");//("^[1-9][0-9.]*$");
-    QValidator *validator = new QRegExpValidator(rx, this);
+    QRegularExpression rx("^[1-9][0-9]*$");//("^[1-9][0-9.]*$");
+    QValidator *validator = new QRegularExpressionValidator(rx, this);
     add_to_log_le_frq->setValidator(validator);// only digits
     //add_to_log_le_frq->setMinimumWidth(126);
     //add_to_log_le_frq->setFixedWidth(90);//100
@@ -1149,7 +1152,7 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     for (int i = 0; i<COUNT_PROP; ++i) lst_prop<<s_prop_mod[i];
     add_to_log_cb_prop->addItems(lst_prop);
     add_to_log_cb_prop->setCurrentIndex(0);
-    connect(add_to_log_cb_prop, SIGNAL(currentIndexChanged(QString)), this, SLOT(PropChanged(QString)));
+    connect(add_to_log_cb_prop, SIGNAL(currentTextChanged(QString)), this, SLOT(PropChanged(QString)));
 
     QLabel *l_satmod = new QLabel();
     l_satmod->setText(tr("Sat Mode")+":");
@@ -1181,8 +1184,8 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
         while (!in.atEnd())
         {
             QString line = in.readLine();
-            QStringList lst = line.split("|");//qDebug()<<lst.count()<<lst;
-            if (lst.count()<2) continue;
+            QStringList lst = line.split("|");//qDebug()<<lst.size()<<lst;
+            if (lst.size()<2) continue;
             if (lst.at(0).isEmpty() || lst.at(1).isEmpty()) continue;
             s_id_sat_nam.append(lst.at(0));
             lst_prop.append(lst.at(1));
@@ -1198,11 +1201,11 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
         }
     }
     //Test and copy to default -> config_prop_all.h
-    /*qDebug()<<"COUNT_SATIDN ="<<lst_prop.count()-1;
-    for (int i = 1; i<lst_prop.count(); ++i)
+    /*qDebug()<<"COUNT_SATIDN ="<<lst_prop.size()-1;
+    for (int i = 1; i<lst_prop.size(); ++i)
     {
     	if (i==1) qDebug().nospace()<<"{\n{"<<s_id_sat_nam.at(i)<<","<<lst_prop.at(i)<<"},";    
-    	else if (i==lst_prop.count()-1) qDebug().nospace()<<"{"<<s_id_sat_nam.at(i)<<","<<lst_prop.at(i)<<"}\n};";
+    	else if (i==lst_prop.size()-1) qDebug().nospace()<<"{"<<s_id_sat_nam.at(i)<<","<<lst_prop.at(i)<<"}\n};";
     	else qDebug().nospace()<<"{"<<s_id_sat_nam.at(i)<<","<<lst_prop.at(i)<<"},";
     }*/
     cb_sat_nam->addItems(lst_prop);
@@ -1210,8 +1213,8 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     QLabel *l_rxfreq = new QLabel();
     l_rxfreq->setText("RX "+tr("Frequency In")+" MHz:");
     le_rx_freq = new QLineEdit();
-    QRegExp rxd("^[0-9][0-9.]*$");//+dot+0
-    QValidator *validatorD = new QRegExpValidator(rxd, this);    
+    QRegularExpression rxd("^[0-9][0-9.]*$");//+dot+0
+    QValidator *validatorD = new QRegularExpressionValidator(rxd, this);    
     le_rx_freq->setValidator(validatorD);//only digits
 
     QHBoxLayout *H_sat= new QHBoxLayout();
@@ -1272,8 +1275,8 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     add_to_log_le = new QLineEdit();
     add_to_log_le->setMinimumWidth(110);
     //add_to_log_le->setFixedWidth(120);
-    QRegExp rx2("^[^;]*$");//2.72 exclude -> ;
-    QValidator *validator2 = new QRegExpValidator(rx2,this);
+    QRegularExpression rx2("^[^;]*$");//2.72 exclude -> ;
+    QValidator *validator2 = new QRegularExpressionValidator(rx2,this);
     add_to_log_le->setValidator(validator2);
     QHBoxLayout *H_add_log_comm= new QHBoxLayout();
     H_add_log_comm->setContentsMargins(0,0,0,0);
@@ -1298,8 +1301,8 @@ HvLogW::HvLogW(QString inst,QString app_path, bool indsty,int x,int y,QWidget *w
     H_add_log_fp_prop->addWidget(add_to_log_le_frq);
     H_add_log_fp_prop->setAlignment(Qt::AlignCenter);
 
-    //QRegExp rx1("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
-    QValidator *validator1 = new QRegExpValidator(rx, this);
+    //QRegularExpression rx1("^[1-9][0-9]*$");//^[2-9][0-9]{6}$ Out of 7 digits 1 is consumed by first position 2-9 and then next 6 digits can be from 0-9
+    QValidator *validator1 = new QRegularExpressionValidator(rx, this);
     l_txsn = new QLabel("TXSn :");
     add_to_log_le_txsn = new QLineEdit();
     add_to_log_le_txsn->setValidator(validator1);
@@ -2166,7 +2169,7 @@ void HvLogW::Show_log()// 2.28
 void HvLogW::SetPosXYWH(QString s)//2.48
 {
     QStringList list_s = s.split("#");
-    if (list_s.count()>=4)
+    if (list_s.size()>=4)
     {
         move(list_s[0].toInt(),list_s[1].toInt());
         if (!list_s[2].isEmpty() && !list_s[3].isEmpty())
@@ -2176,7 +2179,7 @@ void HvLogW::SetPosXYWH(QString s)//2.48
             {
             	resize(list_s[2].toInt(), list_s[3].toInt());
             	pend_w = list_s[2].toInt(); pend_h = list_s[3].toInt();
-            	if (list_s.count()>=4+THvLogList->model.columnCount())
+            	if (list_s.size()>=4+THvLogList->model.columnCount())
             	{
             		for (int i = 0; i<THvLogList->model.columnCount(); ++i)
             		{
@@ -2200,7 +2203,7 @@ QString HvLogW::ExtractAdifRecord(QString in,QString str)
 {
     //2.21 mode Adif 3.1.0 <mode:4>MFSK <submode:3>FT4 <-submode exeption ????
     QString out;
-    int i = in.indexOf(str,0,Qt::CaseInsensitive); //2.09 ,0,Qt::CaseInsensitive
+    int i = in.indexOf(str,0,Qt::CaseInsensitive); //2.09 ,0,Qt::CaseInsensitive qt6 Qt::CaseSensitivity::CaseInsensitive ???
     int j = in.indexOf(">",i);
     QString w = in.mid(i,j-i+1);
 
@@ -2389,7 +2392,7 @@ void HvLogW::AddExtrnalAdif()
         QString enum_sec_sta = "00"; //enum seconds 00-59
         QString enum_sec_end = "00"; //enum seconds 00-59
         QString tss_s = ExtractAdifRecord(line,"<TIME_ON:");
-        if (tss_s.count()>5) enum_sec_sta=tss_s.mid(4,2);//2.41 <time_off:6>182810
+        if (tss_s.size()>5) enum_sec_sta=tss_s.mid(4,2);//2.41 <time_off:6>182810
         tss_s=tss_s.mid(0,4);
         tss_s.insert(2,":");
         QString str_date_end = ExtractAdifRecord(line,"<QSO_DATE_OFF:");
@@ -2403,7 +2406,7 @@ void HvLogW::AddExtrnalAdif()
         }
         else
         {
-            if (tss_end.count()>5)  enum_sec_end=tss_end.mid(4,2); //2.41 <time_off:6>182810
+            if (tss_end.size()>5)  enum_sec_end=tss_end.mid(4,2); //2.41 <time_off:6>182810
             tss_end=tss_end.mid(0,4);
             tss_end.insert(2,":");
         }
@@ -2414,7 +2417,7 @@ void HvLogW::AddExtrnalAdif()
             int idot = str_frq.indexOf(".");
             if (idot==-1)
             {
-                idot=str_frq.count();
+                idot=str_frq.size();
                 str_frq.append(".0");
             }
             else if (idot==0)
@@ -2422,7 +2425,7 @@ void HvLogW::AddExtrnalAdif()
                 str_frq.prepend("0");
                 idot++;
             }
-            int iend = str_frq.count();
+            int iend = str_frq.size();
             QString fw = str_frq.mid(0,idot);
             for (int i = idot+1; i < idot+4; ++i)
             {
@@ -2489,14 +2492,14 @@ void HvLogW::AddExtrnalAdif()
         if (!rx_n1mm_exch.isEmpty()) log_rx_exch.append(rx_n1mm_exch);
         if (!rx_exch.isEmpty()) log_rx_exch.append(" "+rx_exch);
         //wsjt-x category exception
-        if (rx_rst.count()==2 || rx_rst.count()==3)
+        if (rx_rst.size()==2 || rx_rst.size()==3)
         {
             int dg = 0;
-            if (rx_rst.count()==3) dg = rx_rst.midRef(0,2).toInt();
-            else dg = rx_rst.midRef(0,1).toInt();
-            QString rx_rst1 = rx_rst.at(rx_rst.count()-1);
+            if (rx_rst.size()==3) dg = rx_rst.mid(0,2).toInt();
+            else dg = rx_rst.mid(0,1).toInt();
+            QString rx_rst1 = rx_rst.at(rx_rst.size()-1);
             rx_rst1=rx_rst1.toUpper();
-            int t1 = (int)rx_rst1.at(rx_rst1.count()-1).toLatin1();
+            int t1 = (int)rx_rst1.at(rx_rst1.size()-1).toLatin1();
             if (t1>=(int)'A' && t1<=(int)'F' && dg>=1 && dg<=32)
             {
                 log_rx_exch = rx_rst+" "+rx_exch;
@@ -2532,14 +2535,14 @@ void HvLogW::AddExtrnalAdif()
                 log_tx_exch = s_my_fd_exch;
         }
         //wsjt-x category exception
-        if (tx_rst.count()==2 || tx_rst.count()==3)
+        if (tx_rst.size()==2 || tx_rst.size()==3)
         {
             int dg = 0;
-            if (tx_rst.count()==3) dg = tx_rst.midRef(0,2).toInt();
-            else dg = tx_rst.midRef(0,1).toInt();
-            QString tx_rst1 = tx_rst.at(tx_rst.count()-1);
+            if (tx_rst.size()==3) dg = tx_rst.mid(0,2).toInt();
+            else dg = tx_rst.mid(0,1).toInt();
+            QString tx_rst1 = tx_rst.at(tx_rst.size()-1);
             tx_rst1=tx_rst1.toUpper();
-            int t1 = (int)tx_rst1.at(tx_rst1.count()-1).toLatin1();
+            int t1 = (int)tx_rst1.at(tx_rst1.size()-1).toLatin1();
             if (t1>=(int)'A' && t1<=(int)'F' && dg>=1 && dg<=32)
             {
                 log_tx_exch = tx_rst;
@@ -2660,7 +2663,7 @@ void HvLogW::SetMarkTextAllRuleChanged(bool *f,int mode,QString band)
 bool HvLogW::isDuplicate(QStringList l,QString s,int b)//2.63
 {
     bool res = false;
-    for (int j = b; j<l.count(); ++j)
+    for (int j = b; j<l.size(); ++j)
     {
         if (l.at(j)==s)
         {
@@ -2695,7 +2698,7 @@ void HvLogW::GetMarkTextAllFromLog_p(QString band,QString mode)
             l.append(s);
         }
     } //l.removeDuplicates();
-    p1 = l.count();
+    p1 = l.size();
     if (f_isCheck[3]) //qso b4 loc
     {
         for (int i = 0; i<l_count; ++i)
@@ -2713,7 +2716,7 @@ void HvLogW::GetMarkTextAllFromLog_p(QString band,QString mode)
 
             if (!f_isCheck[4])//only loc 6
             {
-                if (s.count()>5)//2.63  ==6
+                if (s.size()>5)//2.63  ==6
                 {
                     if (isDuplicate(l,s.mid(0,6),p1)) continue;
                     l.append(s.mid(0,6));
@@ -2721,10 +2724,10 @@ void HvLogW::GetMarkTextAllFromLog_p(QString band,QString mode)
             }
             else //loc 4 and 6
             {
-                if (s.count()>3)
+                if (s.size()>3)
                 {
                     if (!isDuplicate(l,s.mid(0,4),p1)) l.append(s.mid(0,4));
-                    if (s.count()>5)
+                    if (s.size()>5)
                     {
                         if (isDuplicate(l,s.mid(0,6),p1)) continue;
                         l.append(s.mid(0,6));
@@ -2733,7 +2736,7 @@ void HvLogW::GetMarkTextAllFromLog_p(QString band,QString mode)
             }
         }
     } //l.removeDuplicates();
-    emit EmitMarkTextLogAll(l,p1); //qDebug()<<l<<l.count();
+    emit EmitMarkTextLogAll(l,p1); //qDebug()<<l<<l.size();
 }
 void HvLogW::IsCallDupeInLog(QString call,QString mod,QString band,int maxqso,bool &is_exist)
 {
@@ -2894,7 +2897,7 @@ void HvLogW::EditQso()
         QMessageBox::critical(this, "MSHV", tr("Please select QSO."), QMessageBox::Ok);
         return;
     }
-    if (THvLogList->selectionModel()->selectedRows(0).count()>1)
+    if (THvLogList->selectionModel()->selectedRows(0).size()>1)
     {
         QMessageBox::critical(this, "MSHV", tr("Please select only one QSO to edit."), QMessageBox::Ok);
         return;
@@ -2965,10 +2968,10 @@ void HvLogW::DeleteSelected()
         std::sort(rows.begin(),rows.end());
 
         QString str_n;
-        if (rows.count()<11)
+        if (rows.size()<11)
         {
             str_n.append(tr("Do you want to delete the following entries from the log?")+"\n");
-            for (int j = 0; j < rows.count(); j++)
+            for (int j = 0; j < rows.size(); j++)
             {
                 for (int i = 0; i<THvLogList->model.columnCount(); i++)
                 {
@@ -2982,7 +2985,7 @@ void HvLogW::DeleteSelected()
         }
         else
         {
-            str_n.append(tr("Do you want to delete")+" "+QString("%1").arg(rows.count())+" "+tr("QSOs from the log?")+"\n");
+            str_n.append(tr("Do you want to delete")+" "+QString("%1").arg(rows.size())+" "+tr("QSOs from the log?")+"\n");
         }
 
         QMessageBox msgBox(this);
@@ -3077,10 +3080,10 @@ void HvLogW::ReadEDI(QString path,bool pbarr,bool check_format)
         {
             bool fcount25 = false;
             list = line.split(";");
-            if (list.count() == 25) fcount25 = true;//old count=25 and 24column="24"
-            if (list.count() < MIN_CCOUNT)
+            if (list.size() == 25) fcount25 = true;//old count=25 and 24column="24"
+            if (list.size() < MIN_CCOUNT)
             {
-                for (int i = list.count(); i < MIN_CCOUNT; ++i) list.append("");
+                for (int i = list.size(); i < MIN_CCOUNT; ++i) list.append("");
             }
             QStringList t_list;
             QString str_date = list.at(0);
@@ -3219,7 +3222,7 @@ void HvLogW::StartAddToDialog(QStringList in_lst)
     add_to_log_le_rxex->clear();
 
     QString str_n;
-    for (int i = 0; i < in_lst.count(); i++)
+    for (int i = 0; i < in_lst.size(); i++)
     {
         if (i==10)//freq
         {
@@ -3331,7 +3334,7 @@ void HvLogW::SetAutoLogInfo()//2.75
     if (!s.isEmpty())
     {
         s.append(aHz);
-        if (s.at(0) == '0') s = s.mid(1,s.count()-1);
+        if (s.at(0) == '0') s = s.mid(1,s.size()-1);
     }
     if (s.isEmpty())
     {
@@ -3370,78 +3373,78 @@ QString HvLogW::MakeAdifString(int l_row)
     QString out;
 
     s = s_my_call;//STATION_CALLSIGN
-    out.append("<STATION_CALLSIGN:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<STATION_CALLSIGN:"+QString("%1").arg(s.size())+">"+s);
     s = s_my_grid;//MY_GRIDSQUARE
-    out.append("<MY_GRIDSQUARE:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<MY_GRIDSQUARE:"+QString("%1").arg(s.size())+">"+s);
 
     s = THvLogList->model.item(l_row, 4)->text();            //call
-    out.append("<CALL:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<CALL:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row, 5)->text();            //gridsquare loc
-    out.append("<GRIDSQUARE:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<GRIDSQUARE:"+QString("%1").arg(s.size())+">"+s);
 
     s = THvLogList->model.item(l_row, 21)->text();//distance
-    out.append("<DISTANCE:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<DISTANCE:"+QString("%1").arg(s.size())+">"+s);
 
     /*s = THvLogList->model.item(l_row, 8)->text();          //old method mode
-    out.append("<MODE:"+QString("%1").arg(s.count())+">"+s);*/
+    out.append("<MODE:"+QString("%1").arg(s.size())+">"+s);*/
 
     //2.21 mode Adif 3.1.0 <mode:4>MFSK <submode:3>FT4 <-submode exeption ????
     s = THvLogList->model.item(l_row, 8)->text();
     if (s=="FT2")
     {
         out.append("<MODE:4>MFSK");
-        out.append("<SUBMODE:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<SUBMODE:"+QString("%1").arg(s.size())+">"+s);
     }
     else if (s=="FT4")
     {
         out.append("<MODE:4>MFSK");
-        out.append("<SUBMODE:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<SUBMODE:"+QString("%1").arg(s.size())+">"+s);
     }
     else if (s=="ISCAT-A" || s=="ISCAT-B")
     {
         out.append("<MODE:5>ISCAT");
-        out.append("<SUBMODE:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<SUBMODE:"+QString("%1").arg(s.size())+">"+s);
     }
     else if (s=="JT65A" || s=="JT65B" || s=="JT65C")
     {
         out.append("<MODE:4>JT65");
-        out.append("<SUBMODE:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<SUBMODE:"+QString("%1").arg(s.size())+">"+s);
     }
     else if (s=="Q65A" || s=="Q65B" || s=="Q65C" || s=="Q65D")//2.55
     {
         out.append("<MODE:4>MFSK");  //test -> s = "Q65";
-        out.append("<SUBMODE:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<SUBMODE:"+QString("%1").arg(s.size())+">"+s);
     }
-    else out.append("<MODE:"+QString("%1").arg(s.count())+">"+s);
+    else out.append("<MODE:"+QString("%1").arg(s.size())+">"+s);
     //qDebug()<<out;
 
     s = THvLogList->model.item(l_row, 6)->text();            //rst_sent
-    out.append("<RST_SENT:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<RST_SENT:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row, 7)->text();            //rst_rcvd
-    out.append("<RST_RCVD:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<RST_RCVD:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row, 0)->text();            //qso_date on
-    out.append("<QSO_DATE:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<QSO_DATE:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row, 1)->text();            //time_on
     s.remove(":");
     s.append(THvLogList->model.item(l_row, 13)->text());//1.82 enum sec
-    out.append("<TIME_ON:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<TIME_ON:"+QString("%1").arg(s.size())+">"+s);
 
     s = THvLogList->model.item(l_row, 2)->text();            //qso_date off
-    out.append("<QSO_DATE_OFF:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<QSO_DATE_OFF:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row, 3)->text();            //time_off
     s.remove(":");
     s.append(THvLogList->model.item(l_row, 20)->text());//1.82 enum sec end
-    out.append("<TIME_OFF:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<TIME_OFF:"+QString("%1").arg(s.size())+">"+s);
 
     s = THvLogList->model.item(l_row, 9)->text();            //band
     s = GetBandInLambda(s); //qDebug()<<s;
-    out.append("<BAND:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<BAND:"+QString("%1").arg(s.size())+">"+s);
 
     s = THvLogList->model.item(l_row, 10)->text();
     if (!s.isEmpty())
     {
         s.append("000");
-        if (s.at(0) == '0') s = s.mid(1,s.count()-1);//2.31
+        if (s.at(0) == '0') s = s.mid(1,s.size()-1);//2.31
     }
     if (s.isEmpty())
     {
@@ -3466,45 +3469,45 @@ QString HvLogW::MakeAdifString(int l_row)
     //s = GetFREQall(0,l_row);
     //output = "adif 3.1" .136000 .472000 1.800000	in MHz to Hz
     //qDebug()<<"ADIF="<<s;
-    out.append("<FREQ:"+QString("%1").arg(s.count())+">"+s);
+    out.append("<FREQ:"+QString("%1").arg(s.size())+">"+s);
     //za sega fiktivno in mhz end
 
     s = THvLogList->model.item(l_row, 11)->text();// prop
-    if (!s.isEmpty()) out.append("<PROP_MODE:"+QString("%1").arg(s.count())+">"+s);//2.65
+    if (!s.isEmpty()) out.append("<PROP_MODE:"+QString("%1").arg(s.size())+">"+s);//2.65
 
     s = THvLogList->model.item(l_row, 12)->text();    //comment
-    if (!s.isEmpty()) out.append("<COMMENT:"+QString("%1").arg(s.count())+">"+s);//2.65
+    if (!s.isEmpty()) out.append("<COMMENT:"+QString("%1").arg(s.size())+">"+s);//2.65
 
     s = THvLogList->model.item(l_row,22)->text();
-    if (!s.isEmpty()) out.append("<SAT_NAME:"+QString("%1").arg(s.count())+">"+s);
+    if (!s.isEmpty()) out.append("<SAT_NAME:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row,23)->text();
-    if (!s.isEmpty()) out.append("<SAT_MODE:"+QString("%1").arg(s.count())+">"+s);
+    if (!s.isEmpty()) out.append("<SAT_MODE:"+QString("%1").arg(s.size())+">"+s);
     s = THvLogList->model.item(l_row,24)->text();
-    if (!s.isEmpty()) out.append("<FREQ_RX:"+QString("%1").arg(s.count())+">"+s);
+    if (!s.isEmpty()) out.append("<FREQ_RX:"+QString("%1").arg(s.size())+">"+s);
 
     //sn = THvLogList->model.item(l_row, 14)->text().toInt();//TXSn
     s = THvLogList->model.item(l_row, 14)->text();//QString("%1").arg(sn);
-    if (!s.isEmpty()) out.append("<STX:"+QString("%1").arg(s.count())+">"+s);//2.65
+    if (!s.isEmpty()) out.append("<STX:"+QString("%1").arg(s.size())+">"+s);//2.65
     //int sn = THvLogList->model.item(l_row, 15)->text().toInt();//RXSn  //or <STX_STRING:3>044 <SRX_STRING:3>045
     s = THvLogList->model.item(l_row, 15)->text();//QString("%1").arg(sn);
-    if (!s.isEmpty()) out.append("<SRX:"+QString("%1").arg(s.count())+">"+s);//2.65
+    if (!s.isEmpty()) out.append("<SRX:"+QString("%1").arg(s.size())+">"+s);//2.65
 
     QString rxexch_ = THvLogList->model.item(l_row, 17)->text();
     QStringList l_rxexch_ = rxexch_.split(" ");
     l_rxexch_.append("");
     l_rxexch_.append("");
     s = l_rxexch_.at(0);
-    if (!s.isEmpty()) out.append("<APP_N1MM_EXCHANGE1:"+QString("%1").arg(s.count())+">"+s); //2.65 adif -> CLASS   ARRL_CLASS
+    if (!s.isEmpty()) out.append("<APP_N1MM_EXCHANGE1:"+QString("%1").arg(s.size())+">"+s); //2.65 adif -> CLASS   ARRL_CLASS
     s = l_rxexch_.at(1);
-    if (!s.isEmpty()) out.append("<ARRL_SECT:"+QString("%1").arg(s.count())+">"+s);//2.65
-    //out.append("<STATE:"+QString("%1").arg(s.count())+">"+s); //???   STATE:
+    if (!s.isEmpty()) out.append("<ARRL_SECT:"+QString("%1").arg(s.size())+">"+s);//2.65
+    //out.append("<STATE:"+QString("%1").arg(s.size())+">"+s); //???   STATE:
 
     s = THvLogList->model.item(l_row, 18)->text();//contest id
     int id_cont_t = s.toInt();
     if (id_cont_t>0)
     {
         s = s_cont_name_id[id_cont_t];
-        out.append("<CONTEST_ID:"+QString("%1").arg(s.count())+">"+s);
+        out.append("<CONTEST_ID:"+QString("%1").arg(s.size())+">"+s);
     }
 
     // Activity Type                id	type	dec-id       dec-type	dec-cq
@@ -3531,14 +3534,14 @@ QString HvLogW::MakeAdifString(int l_row)
     if (id_cont_t==4 || id_cont_t==9 || id_cont_t==10 || id_cont_t==11 || id_cont_t==12)
     {
         s = THvLogList->model.item(l_row, 16)->text();//my tx exchange
-        if (!s.isEmpty()) out.append("<APP_MSHV_EXCHANGE_TX:"+QString("%1").arg(s.count())+">"+s);
+        if (!s.isEmpty()) out.append("<APP_MSHV_EXCHANGE_TX:"+QString("%1").arg(s.size())+">"+s);
     }
 
     s = THvLogList->model.item(l_row, 19)->text();//contest MULTI-TWO hiden
-    if (s.toInt()>0) out.append("<APP_N1MM_RUN1RUN2:"+QString("%1").arg(s.count())+">"+s); //2.65 <APP_N1MM_RUN1RUN2:1>0
+    if (s.toInt()>0) out.append("<APP_N1MM_RUN1RUN2:"+QString("%1").arg(s.size())+">"+s); //2.65 <APP_N1MM_RUN1RUN2:1>0
 
     //n1mm rx-><APP_N1MM_EXCHANGE1:2>2A  rx-><ARRL_SECT:2>AL  <CONTEST_ID:14>ARRL-FIELD-DAY ????
-    //s = qslmsg; if (!s.isEmpty()) out.append("<QSLMSG:"+QString("%1").arg(s.count())+">"+s);
+    //s = qslmsg; if (!s.isEmpty()) out.append("<QSLMSG:"+QString("%1").arg(s.size())+">"+s);
 
     out.append("<EOR>\n");
 
@@ -3579,7 +3582,7 @@ QStringList HvLogW::MakeLoggedQSO(int l_row)
         else if (s.contains("kHz")) s.replace(" kHz","000");
     }
     s = s.remove(".");
-    if (s.at(0) == '0') s = s.mid(1,s.count()-1);//2.31
+    if (s.at(0) == '0') s = s.mid(1,s.size()-1);//2.31
     //s = GetFREQall(1,l_row);
     //output= 136000 1800000 to Hz
     //qDebug()<<"LoggedQSO="<<s;
@@ -3642,7 +3645,7 @@ QString HvLogW::CalcDistance(QString hloc)
 }
 bool HvLogW::Insert(QStringList lst, bool save_changes,bool warning_msg,int show_cont_id,bool f_maxqsoc,bool add_prop_info)
 {
-    if (lst.count() < MIN_CCOUNT) return false;//2.73 21to25 w10 protection    		    	
+    if (lst.size() < MIN_CCOUNT) return false;//2.73 21to25 w10 protection    		    	
     if (!lst.empty() && warning_msg)
     {
         if (show_cont_id==0)//show_cont_id 0=no, 1=sn, 2=exch 3=sn+exch
@@ -3808,10 +3811,10 @@ void HvLogW::SaveAllExternal(bool f)//  f true=append false=save all
     SaveEDI(AppPath+"/log/mshvlog.edim",f); //qDebug()<<"stop save"<<fsave_busy;
 }
 #include <unistd.h>
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 void *HvLogW::ThreadSaveLog(void *argom)
 {
-    HvLogW* pt = (HvLogW*)argom;
-    //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
+    HvLogW* pt = (HvLogW*)argom; //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
     if (pt->ac_use_adif_save->isChecked()) pt->ExportToAdif("",3,false);//2.65 save_all_for_ext_log_prog=3
     usleep(20000);//2.67 ???
     pt->SaveAllExternal(true);
@@ -3819,12 +3822,28 @@ void *HvLogW::ThreadSaveLog(void *argom)
     pthread_exit(NULL);
     return NULL;
 }
+#endif
 void HvLogW::RefreshSave()//1.81 inportent for big logs
 {
     if (fsave_busy) return;
     timer_refr_save->stop();
     fsave_busy = true;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    bool useAdifSave = ac_use_adif_save->isChecked();
+    QThread *thread = QThread::create([this, useAdifSave]()
+    {
+    	if (useAdifSave) ExportToAdif("", 3, false);
+        QThread::usleep(20000); // Prefer QThread::usleep over POSIX usleep
+        SaveAllExternal(true);//qDebug()<<"save";
+    });
+    QObject::connect(thread,&QThread::finished,thread,&QObject::deleteLater);
+#if defined _MACOS_
+    thread->setStackSize(8 * 1024 * 1024);// macOS port: same 8 MB as mshv_pthread_create()
+#endif
+    thread->start();
+#else
     mshv_pthread_create(&ths,HvLogW::ThreadSaveLog,(void*)this);
+#endif
 }
 void HvLogW::CreateNewLogAndSaveOld()
 {
@@ -3977,7 +3996,7 @@ void HvLogW::SaveEDI(QString path,bool fappend)
         QString fnodot = THvLogList->model.item(j, 10)->text();
         fnodot.remove(".");
         fnodot.remove(",");
-        if (fnodot.at(0) == '0') fnodot = fnodot.mid(1,fnodot.count()-1);//2.31
+        if (fnodot.at(0) == '0') fnodot = fnodot.mid(1,fnodot.size()-1);//2.31
         out  <<fnodot<<";";//freq reserve from 1.31 HV                                10
         out  <<THvLogList->model.item(j, 12)->text()<<";";//comment                   11
         out  <<THvLogList->model.item(j, 11)->text()<<";";//prop                      12
@@ -4015,14 +4034,14 @@ void HvLogW::SetMyCallGridExchAllCont(QString s,QString gr,QString cont_exch)
     s_my_call = s;
     s_my_grid = gr;
     QStringList l_exch = cont_exch.split("#");
-    //if(l_exch.count()>=2)
+    //if(l_exch.size()>=2)
     //{
     s_my_fd_exch = l_exch.at(0);//FD
     s_my_ru_exch = l_exch.at(1);//RU
     //}
 
     /*QStringList l_exchfd = s_my_fd_exch.split(" ");
-    if (l_exchfd.count()>=2 && !l_exchfd.at(1).isEmpty())
+    if (l_exchfd.size()>=2 && !l_exchfd.at(1).isEmpty())
         le_cabrillo_locat->setText(l_exchfd.at(1));
     else
         le_cabrillo_locat->setText("");*/
@@ -4086,7 +4105,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
         QString call = s_my_call;
         if (call.contains("/"))
         {
-            if (call.at(call.count()-1)=='/')
+            if (call.at(call.size()-1)=='/')
                 call.replace("/","_SLASH");
             else
                 call.replace("/","_SLASH_");
@@ -4137,7 +4156,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
         //q_Sort(rows);
         std::sort(rows.begin(),rows.end());
         /*QString str_n;
-        for (int j = 0; j < rows.count(); j++)
+        for (int j = 0; j < rows.size(); j++)
         {
             for (int i = 0; i<THvLogList->model.columnCount(); i++)
             {
@@ -4146,7 +4165,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
             }
             str_n.append("\n");
         }*/
-        to = rows.count();
+        to = rows.size();
         from = 0;
     }
     else if (f_sel_or_all==3)
@@ -4168,7 +4187,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
     //all_exp=0 sel_exp=1  save_all_for_ext_log_prog=2 append_all_for_ext_log_prog=3
     QString verr  = (QString)VER_MS;
     QString headd = (QString)APP_NAME+" ADIF Export\n<ADIF_VER:5>3.1.0\n<PROGRAMID:4>MSHV\n"
-                    "<PROGRAMVERSION:"+QString("%1").arg(verr.count())+">"+verr+"\n<EOH>\n";
+                    "<PROGRAMVERSION:"+QString("%1").arg(verr.size())+">"+verr+"\n<EOH>\n";
 
     if (f_sel_or_all==3)
     {
@@ -4187,7 +4206,7 @@ void HvLogW::ExportToAdif(QString ident,int f_sel_or_all,bool pbarr)
             if (!filew.open(QIODevice::WriteOnly | QIODevice::Text)) return;
             QTextStream outw(&filew);
             outw << headd; // 5=count head
-            for (int z = 5+((lst0.count()-5)/4); z < lst0.count(); ++z) outw << lst0.at(z) << "\n";
+            for (int z = 5+((lst0.size()-5)/4); z < lst0.size(); ++z) outw << lst0.at(z) << "\n";
             for (int x=from;  x < to; x++) outw << MakeAdifString(x);
             filew.close();
             return;
@@ -4230,7 +4249,12 @@ void HvLogW::SetUploadClubLogInfo(QString s)
         msgBox.setIcon(QMessageBox::Information);
         msgBox.setText(s);
         msgBox.setStandardButtons(QMessageBox::Ok);
-        msgBox.button(QMessageBox::Ok)->animateClick(10000);//after 10sec auto close
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+		//msgBox.button(QMessageBox::Ok)->animateClick();
+		if (QAbstractButton *okBtn = msgBox.button(QMessageBox::Ok)) QTimer::singleShot(10000, okBtn, &QAbstractButton::click);
+#else       
+        msgBox.button(QMessageBox::Ok)->animateClick(10000);//after 10sec auto close 
+#endif               
         msgBox.exec();
     }
 }
@@ -4252,7 +4276,7 @@ void HvLogW::UploadSelToClubLog()
     std::sort(rows.begin(),rows.end());//q_Sort(rows);
     THvProgrD->Show(tr("Upload QSOs"),tr("Please Wait, Uploading QSOs")+" ",510);
     upld_qso_ = 0;
-    for (int j=0;  j < rows.count(); j++)
+    for (int j=0;  j < rows.size(); j++)
     {
         int l_row = rows[j];
         out.append(MakeAdifString(l_row).toUtf8());
@@ -4267,7 +4291,7 @@ void HvLogW::SetSettings(QString s)
     if (!s.isEmpty())
     {
         QStringList ls = s.split("#");
-        if (ls.count()>9)
+        if (ls.size()>9)
         {
             le_cabrillo_club->setText(ls.at(0));
             le_cabrillo_oper->setText(ls.at(1));
@@ -4336,7 +4360,7 @@ QString HvLogW::GetPropSettings()//2.75
 void HvLogW::SetPropSettings(QString s)
 {
     QStringList ls = s.split("#");
-    if (ls.count()>5)
+    if (ls.size()>5)
     {
         int index = add_to_log_cb_prop->findText(ls.at(0),Qt::MatchCaseSensitive);
     	if (index >= 0) add_to_log_cb_prop->setCurrentIndex(index);
@@ -4387,7 +4411,7 @@ void HvLogW::CbContNameChanged(int i)
     if (i1==4)//FD
     {
         QStringList l_exchfd = s_my_fd_exch.split(" ");
-        if (l_exchfd.count()>=2 && !l_exchfd.at(1).isEmpty()) le_cabrillo_locat->setText(l_exchfd.at(1));
+        if (l_exchfd.size()>=2 && !l_exchfd.at(1).isEmpty()) le_cabrillo_locat->setText(l_exchfd.at(1));
         else le_cabrillo_locat->setText("");
     }
     //else if (i==5 || i==6 || i==7 || i==8 || i==9 || i==10 || i==11 || i==12 || i==13 || i==14 || i==15)//RU, WW Digi DX Contest, CQ WW VHF Contest
@@ -4426,8 +4450,13 @@ void HvLogW::OkCabr()
         QMessageBox::critical(this, "MSHV", text, QMessageBox::Ok);
         return;
     }
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    unsigned int dte_start = exp_dte_start->dateTime().toSecsSinceEpoch();
+    unsigned int dte_end   = exp_dte_end->dateTime().toSecsSinceEpoch();
+#else    
     unsigned int dte_start = exp_dte_start->dateTime().toTime_t();
     unsigned int dte_end   = exp_dte_end->dateTime().toTime_t();
+#endif    
     int rows =0;
     for (int i = 0; i < THvLogList->model.rowCount(); ++i)
     {
@@ -4437,7 +4466,11 @@ void HvLogW::OkCabr()
             QString dt = THvLogList->model.item(i, 2)->text();//date end
             QString tm = THvLogList->model.item(i, 3)->text();//time end
             QDateTime tdm = QDateTime::fromString(dt+tm,"yyyyMMddhh:mm");
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+			unsigned int idtm = tdm.toSecsSinceEpoch();            
+#else            
             unsigned int idtm = tdm.toTime_t();
+#endif                          
             if (dte_end>=idtm && dte_start<=idtm)
             {
                 rows++;
@@ -4483,8 +4516,13 @@ void HvLogW::ExportToCabr()
     if (!StartCabriloDialog()) return;
 
     int id_cont = pos_cont[cb_cabrillo_cont->currentIndex()];//0=none 1=my old 2=na vhf 3=eu vhf 4=arrl fd 5=arrl rtty roundup
-    unsigned int dte_start = exp_dte_start->dateTime().toTime_t(); //qDebug()<<id_cont;
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    unsigned int dte_start = exp_dte_start->dateTime().toSecsSinceEpoch();
+    unsigned int dte_end   = exp_dte_end->dateTime().toSecsSinceEpoch();
+#else    
+    unsigned int dte_start = exp_dte_start->dateTime().toTime_t();
     unsigned int dte_end   = exp_dte_end->dateTime().toTime_t();
+#endif    
     QList<int> rows;
     for (int i = 0; i < THvLogList->model.rowCount(); ++i)
     {
@@ -4494,12 +4532,16 @@ void HvLogW::ExportToCabr()
             QString dt = THvLogList->model.item(i, 2)->text();//date end
             QString tm = THvLogList->model.item(i, 3)->text();//time end
             QDateTime tdm = QDateTime::fromString(dt+tm,"yyyyMMddhh:mm");
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+            unsigned int idtm = tdm.toSecsSinceEpoch();
+#else             
             unsigned int idtm = tdm.toTime_t();
+#endif            
             if (dte_end>=idtm && dte_start<=idtm)
                 rows.append(i);
         }
     }
-    //qDebug()<<rows.count();
+    //qDebug()<<rows.size();
 
     QDateTime utc_t = QDateTime::currentDateTimeUtc();
     QString file_Path_Name;
@@ -4507,7 +4549,7 @@ void HvLogW::ExportToCabr()
     QString call = s_my_call;
     if (call.contains("/"))
     {
-        if (call.at(call.count()-1)=='/') call.replace("/","_SLASH");
+        if (call.at(call.size()-1)=='/') call.replace("/","_SLASH");
         else call.replace("/","_SLASH_");
     }
     QString c_name =s_cont_name[id_cont];
@@ -4570,7 +4612,7 @@ void HvLogW::ExportToCabr()
     /////////// end cabrillo head /////////////////
 
     int j = 0;
-    for (j = 0; j < rows.count(); j++)
+    for (j = 0; j < rows.size(); j++)
     {
         out << "QSO: ";
         QString s;
@@ -4578,7 +4620,7 @@ void HvLogW::ExportToCabr()
         if (!s.isEmpty())
         {
             s.remove(".");
-            if (s.at(0) == '0') s = s.mid(1,s.count()-1);//2.31
+            if (s.at(0) == '0') s = s.mid(1,s.size()-1);//2.31
         }
         if (s.isEmpty())
         {

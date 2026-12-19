@@ -220,6 +220,7 @@ qint64 QextSerialPortPrivate::readData_sys(char *data, qint64 maxSize)
     \warning before calling this function ensure that serial port associated with this class
     is currently open (use isOpen() function to check if port is open).
 */
+
 qint64 QextSerialPortPrivate::writeData_sys(const char *data, qint64 maxSize)
 {
     int retVal = ::write(fd, data, maxSize);
@@ -228,16 +229,21 @@ qint64 QextSerialPortPrivate::writeData_sys(const char *data, qint64 maxSize)
 
     return (qint64)retVal;
 }
-
+#include <termios.h> //2.76.8
 static void setBaudRate2Termios(termios *config, int baudRate)
 {
+/* //old version 2.76.8
 #ifdef CBAUD
     config->c_cflag &= (~CBAUD);
     config->c_cflag |= baudRate;
 #else
     ::cfsetispeed(config, baudRate);
     ::cfsetospeed(config, baudRate);
-#endif
+#endif  // end old
+*/
+	// CachyOS, glibc 2.44 test console -> ldd --version //2.76.8
+    ::cfsetispeed(config, (speed_t)baudRate);
+    ::cfsetospeed(config, (speed_t)baudRate);
 }
 
 /*
@@ -327,7 +333,16 @@ void QextSerialPortPrivate::updatePortSettings()
             setBaudRate2Termios(&currentTermios, B500000);
             break;
         case BAUD576000:
+			setBaudRate2Termios(&currentTermios, B576000);		
+/*		
+#if defined _FREEBSDHV_
+#ifdef B576000//2.78.8			  
             setBaudRate2Termios(&currentTermios, B576000);
+#endif			
+#else
+			setBaudRate2Termios(&currentTermios, B576000);
+#endif
+*/			
             break;
         case BAUD921600:
             setBaudRate2Termios(&currentTermios, B921600);
@@ -336,7 +351,16 @@ void QextSerialPortPrivate::updatePortSettings()
             setBaudRate2Termios(&currentTermios, B1000000);
             break;
         case BAUD1152000:
+			setBaudRate2Termios(&currentTermios, B1152000);		
+/*		
+#if defined _FREEBSDHV_		
+			#ifdef B1152000//2.78.8				   
             setBaudRate2Termios(&currentTermios, B1152000);
+			#endif
+#else
+			setBaudRate2Termios(&currentTermios, B1152000);
+#endif
+*/		
             break;
         case BAUD1500000:
             setBaudRate2Termios(&currentTermios, B1500000);

@@ -90,7 +90,7 @@ void HvAlsaMixer::handles_refresh()
 
 void HvAlsaMixer::RefreshAllHW()
 {	//qDebug()<<"gggg";
-    for (int i = 0; i < mixer_elem_list.count(); i++)
+    for (int i = 0; i < mixer_elem_list.size(); i++)
     {
         snd_mixer_elem_t *elem = mixer_elem_list[i];
         if ( snd_mixer_selem_is_enumerated(elem))
@@ -149,7 +149,7 @@ void HvAlsaMixer::AddWidgets(QString dev_name)
             QList<QString*>enumList;
             addEnumerated(elem, enumList);
             QList<QString>_enumValues;
-            for (int i = 0; i < enumList.count(); i++)
+            for (int i = 0; i < enumList.size(); i++)
             {
                 _enumValues.append( *(enumList.at(i)) );
             }
@@ -315,7 +315,7 @@ snd_mixer_elem_t* HvAlsaMixer::getMixerElem(int idx)
         fprintf(stderr, "Error finding mixer element -> getMixerElem -> idx == -1 \n");
         return elem;
     }
-    if ( int( mixer_sid_list.count() ) > idx )
+    if ( int( mixer_sid_list.size() ) > idx )
     {
         snd_mixer_selem_id_t * sid = mixer_sid_list[ idx ];
         // The next line (hopefully) only finds selem's, not elem's.

@@ -397,7 +397,7 @@ bool HvMakros::isErrorRUExchDig(QString s)
 {
 	bool f_ruerr = true;
     bool all_dig = true;
-    for (int j = 0; j < s.count(); ++j)
+    for (int j = 0; j < s.size(); ++j)
     {
         if (s.at(j).isLetter())
         {
@@ -417,14 +417,14 @@ void HvMakros::BExchangeChanged(QString)
     bool f_fderr = true;
     QString fdt = le_exchfd->text();
     QStringList lfd = fdt.split(" ");
-    if (lfd.count()==2)//le_in->setStyleSheet("QLineEdit {background-color :palette(Base);}");
+    if (lfd.size()==2)//le_in->setStyleSheet("QLineEdit {background-color :palette(Base);}");
     {
         QString cat = lfd.at(0);//1A-32F
         QString sec = lfd.at(1);//sec
-        int icatl = (int)cat.at(cat.count()-1).toLatin1();
+        int icatl = (int)cat.at(cat.size()-1).toLatin1();
         if (icatl>=(int)'A' && icatl<=(int)'F')
         {
-            int icat = cat.midRef(0,cat.count()-1).toInt(); //qDebug()<<cat<<sec<<icat<<sec<<cat.mid(0,cat.count()-1);
+            int icat = cat.mid(0,cat.size()-1).toInt(); //qDebug()<<cat<<sec<<icat<<sec<<cat.mid(0,cat.size()-1);
             //if (icat>0 && icat<33)//need to be 1-32  pack77 no problem ???
             if (icat>0 && icat<33)
             {
@@ -455,7 +455,7 @@ void HvMakros::BExchangeChanged(QString)
             break;
         }
     }
-    if (f_ruerr && le_exchru->text().count()==4)//2.74 270rc3 // && le_exchru->text().count()==4
+    if (f_ruerr && le_exchru->text().size()==4)//2.74 270rc3 // && le_exchru->text().size()==4
     {
         f_ruerr = isErrorRUExchDig(le_exchru->text());        
     }
@@ -658,11 +658,12 @@ void HvMakros::CbContTrmNChanged(int)
 bool HvMakros::isFindId(QString id,QString line,QString &res)
 {
     bool fres = false;
-    QRegExp rx;
+    QRegularExpression rx;
     rx.setPattern(id+"=\"?([^\"]*)\"?");
-    if (rx.indexIn(line) != -1)
+    QRegularExpressionMatch match = rx.match(line); 
+    if (match.hasMatch())//if (rx.indexIn(line) != -1)
     {
-        res = rx.cap(1);
+        res = match.captured(1);
         fres = true;
     }
     return fres;
@@ -697,7 +698,6 @@ void HvMakros::ReadSettings()
     while (!in.atEnd())
     {
         QString line = in.readLine();
-        //QRegExp rx;
 
         if (line=="[ms_macros]") //continue;
             line = in.readLine();//next line
@@ -773,7 +773,7 @@ void HvMakros::ReadSettings()
     if (!st_res[3].isEmpty())
     {
         QStringList ls = st_res[3].split("#");
-        if (ls.count()>3)
+        if (ls.size()>3)
         {
             int idc = ls.at(0).toInt(); //2.65
             if (idc==0) cb_contests->setCurrentIndex(0);
@@ -853,7 +853,7 @@ void HvMakros::Check(QString s_type)
 {
     if (s_type == "call")
     {
-        //if (le_mycall->getText().count()>1)
+        //if (le_mycall->getText().size()>1)
         if (THvQthLoc.isValidCallsign(le_mycall->getText()))
         {
             le_mycall->setError(false);

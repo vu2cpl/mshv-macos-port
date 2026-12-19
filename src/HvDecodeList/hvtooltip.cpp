@@ -8,13 +8,15 @@
 #include <QToolTip>
 //#include <QPainter>
 #include <QMouseEvent>
+#if QT_VERSION < QT_VERSION_CHECK(5, 10, 0)
 #include <QDesktopWidget>
+#endif
 //#include <QtGui>
 
 HvToolTip::HvToolTip(QWidget *w)//
         :QLabel(w,Qt::ToolTip | Qt::BypassGraphicsProxyWidget),widget(0)
         //no have shadow -> Qt::ToolTip | Qt::BypassGraphicsProxyWidget  | Qt::FramelessWindowHint
-{
+{ 
     tim_is_active = false;
     setForegroundRole(QPalette::ToolTipText);
     setBackgroundRole(QPalette::ToolTipBase);

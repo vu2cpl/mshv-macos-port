@@ -43,7 +43,12 @@
 #endif
 
 #ifdef Q_OS_WIN
-#define _TTY_NOWARN_ // 2.49 HV off WARN Messages
+//#define _TTY_NOWARN_ ////2.76.8=stop   2.49 HV off WARN Messages
+//#define USE_QESP_WARNING //2.76.8
+//#define USE_QESP_PORTABILITY_WARNING //2.76.8
+#else
+#define USE_QESP_WARNING
+#define USE_QESP_PORTABILITY_WARNING
 #endif
 
 // ### for compatible with old version. should be removed in QESP 2.0
@@ -63,8 +68,8 @@
 #ifdef QESP_NO_PORTABILITY_WARN
 #  define QESP_PORTABILITY_WARNING  while (false)qWarning
 #else
-#  define QESP_PORTABILITY_WARNING qWarning /* fall through */ 
-#endif /*QESP_NOWARN_PORT*/
+#  define QESP_PORTABILITY_WARNING qWarning // fall through 
+#endif //QESP_NOWARN_PORT
 
 #ifdef QESP_NO_WARN
 #  define QESP_WARNING while (false)qWarning

@@ -1,6 +1,11 @@
 QT += widgets network websockets
-QMAKE_CXXFLAGS += -std=gnu++14 \
- -ffast-math \
+greaterThan(QT_MAJOR_VERSION, 5) {
+    QMAKE_CXXFLAGS += -std=gnu++17
+} 
+else {
+    QMAKE_CXXFLAGS += -std=gnu++14
+}
+QMAKE_CXXFLAGS += -ffast-math \
  -fno-trapping-math \
  -funsafe-math-optimizations \
  -Wno-unknown-pragmas \
@@ -22,17 +27,34 @@ MOC_DIR = build
 # QESP_NO_UDEV: keep qextserialport from pulling in libudev.
 DEFINES += _MACOS_ QESP_NO_UDEV
 
-# PortAudio + FFTW from Homebrew. Pick the prefix from Qt's target
-# architecture so the same .pro works for both:
-#   * Apple Silicon native qmake → QT_ARCH=arm64 → /opt/homebrew
-#   * Intel-arch qmake (under Rosetta) → QT_ARCH=x86_64 → /usr/local
+# PortAudio + FFTW from Homebrew. Pick the prefix from the architecture
+# that is being built, so the same .pro works for both:
+#   * Apple Silicon build → arm64 → /opt/homebrew
+#   * Intel build (Intel Mac, or Intel qmake under Rosetta) → x86_64 → /usr/local
+# QT_ARCH can not be used for this: the Qt 6 packages from qt.io are
+# universal, and their QT_ARCH is x86_64 on Apple Silicon too.
 # Don't rely on `brew --prefix` here — PATH lookup resolves to whichever
 # brew comes first regardless of the arch we're building for, so a Mac
 # with both brews installed will silently pick the wrong prefix.
+MSHV_ARCH = $$QMAKE_APPLE_DEVICE_ARCHS
+isEmpty(MSHV_ARCH): MSHV_ARCH = $$QMAKE_HOST.arch
 HOMEBREW_PREFIX = /opt/homebrew
-contains(QT_ARCH, x86_64): HOMEBREW_PREFIX = /usr/local
-INCLUDEPATH += $$HOMEBREW_PREFIX/include
-LIBS += -L$$HOMEBREW_PREFIX/lib -lportaudio -lfftw3
+equals(MSHV_ARCH, x86_64): HOMEBREW_PREFIX = /usr/local
+
+# Qt 6.7 - 6.11 with Xcode 27 (Apple clang 21) on Apple Silicon: QtCore's
+# qyieldcpu.h calls __yield() without a declaration, and every file stops with
+# "implicitly declaring library function '__yield'". <arm_acle.h> declares it.
+# Qt 6.12 changed that header (read, not built here), so it is not added there.
+equals(QT_MAJOR_VERSION, 6):lessThan(QT_MINOR_VERSION, 12):equals(MSHV_ARCH, arm64) {
+    QMAKE_CXXFLAGS += -include arm_acle.h
+}
+# Use the packages' own folders, not all of $$HOMEBREW_PREFIX/include:
+# that folder can hold the headers of another Qt version (a linked qt@5),
+# and they would be found before the headers of the Qt in use.
+# (Boost: this tree carries the clang.hpp that src/HvMsPlayer/libsound/boost needs,
+# so Homebrew's boost is not required.)
+INCLUDEPATH += $$HOMEBREW_PREFIX/opt/portaudio/include
+LIBS += -L$$HOMEBREW_PREFIX/opt/portaudio/lib -L$$HOMEBREW_PREFIX/opt/fftw/lib -lportaudio -lfftw3
 
 # qextserialenumerator on macOS uses IOKit + CoreFoundation.
 LIBS += -framework CoreFoundation -framework IOKit -framework AppKit
@@ -345,6 +367,7 @@ SOURCES = src/main.cpp \
  src/HvRigControl/HvRigCat/racal/racal.cpp \
  src/HvRigControl/HvRigCat/sdrs/sdrs.cpp \
  src/HvRigControl/HvRigCat/network/network.cpp \
+ src/HvRigControl/HvRigCat/network/vitanetwork.cpp \
  src/HvRigControl/HvRigCat/network/flexpanel.cpp \
  src/HvRigControl/HvRigCat/mits/mits.cpp \
  src/LabWidget/labw.cpp \

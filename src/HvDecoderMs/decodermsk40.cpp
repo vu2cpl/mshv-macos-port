@@ -28,6 +28,7 @@ double DecoderMs::maxval_da_beg_to_end(double*a,int a_beg,int a_end)
     return max;
 }
 */
+#define I _Complex_I //2.76.8 QT6 problem
 void DecoderMs::first_msk40()
 {
     if (f_first_msk40)
@@ -661,9 +662,9 @@ bool DecoderMs::check_hash_msk40_swl(int hash_in,int rpt,QString &msg)
 /*bool DecoderMs::isValidCallsign(QString callsign)
 {
     bool valid = true;
-    QRegExp rx("(\\d+)");
+    QRegularExpression rx("(\\d+)");
 
-    if (callsign.count()< 3) // A callsign must be longer than two characters
+    if (callsign.size()< 3) // A callsign must be longer than two characters
         valid = false;
     else
     {
@@ -674,7 +675,7 @@ bool DecoderMs::check_hash_msk40_swl(int hash_in,int rpt,QString &msg)
             if (callsign.contains("//")) // Do not accept callsigns with //
                 valid = false;
             else
-                if ((callsign.at(0) == '/') || (callsign.at(callsign.count() - 1) == '/')) // Do not accept callsigns with / in the beginning or at the end
+                if ((callsign.at(0) == '/') || (callsign.at(callsign.size() - 1) == '/')) // Do not accept callsigns with / in the beginning or at the end
                     valid = false;
 
                 else
@@ -706,7 +707,7 @@ QString DecoderMs::FindBaseFullCallRemAllSlash(QString str)// nay be need flag o
     {
         QStringList list_str = str.split("/");
 
-        if (list_str.count() >= 3) //more then 2 shlashes SP9/LZ2HV/QRP
+        if (list_str.size() >= 3) //more then 2 shlashes SP9/LZ2HV/QRP
             res = list_str.at(1);
         else
         {// only 2 count
@@ -733,8 +734,8 @@ QString DecoderMs::FindBaseFullCallRemAllSlash(QString str)// nay be need flag o
 void DecoderMs::hash_msk40_all_calls(int id,QString calls)
 {
     QStringList list = calls.split(" ");// lista vinagi ima count 2 1.31
-    if (list.count()<2) return;//2.00
-    //qDebug()<<"list="<<list.count();
+    if (list.size()<2) return;//2.00
+    //qDebug()<<"list="<<list.size();
 
     if (list.at(0).isEmpty() || list.at(1).isEmpty()) //1.31 ako edin lipswa false inportant for static from 0 to 6
     {
@@ -835,9 +836,9 @@ void DecoderMs::SetCalsHashFileOpen(QString str)
 
     str.replace("_SLASH_","/");
 
-    QStringList lst = str.split("_");   //qDebug()<<lst.count();
+    QStringList lst = str.split("_");   //qDebug()<<lst.size();
 
-    if (lst.count()<2)
+    if (lst.size()<2)
         return;
 
     hash_msk40_all_calls(4,lst.at(0)+" "+lst.at(1));//obraten hash_msk40_all_rpt
@@ -849,7 +850,7 @@ void DecoderMs::SetCalsHashFileOpen(QString str)
 }
 void DecoderMs::SetCalsHash(QStringList l)
 {
-    if (l.count()<6) return;
+    if (l.size()<6) return;
 
     hash_msk40_all_calls(0,l.at(0)+" "+l.at(1));//prav    hash_msk40_all_rpt
     hash_msk40_all_calls(1,l.at(1)+" "+l.at(0));//obraten hash_msk40_all_rpt
@@ -1556,7 +1557,7 @@ void DecoderMs::msk144signalquality(double complex *cframe,double snr,double fre
     if (msg.at(0).toLatin1()=='<')
     {
         int next_ = msg.indexOf(">");//2.00
-        if (msg.midRef(0,next_+1).contains(" "))//2.00
+        if (msg.mid(0,next_+1).contains(" "))//2.00
         {
             NSYM = 40;
             NSPM = 240;
@@ -1648,7 +1649,7 @@ void DecoderMs::msk144signalquality(double complex *cframe,double snr,double fre
     char c_msg[55];
     for (int i = 0; i < 55; i++)
     {
-        if (i<msg.count())
+        if (i<msg.size())
             c_msg[i]=msg[i].toLatin1();
         else
             c_msg[i]=' ';

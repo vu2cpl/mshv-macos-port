@@ -86,7 +86,7 @@ HvHelpMs::~HvHelpMs()
 void HvHelpMs::SetPosXY(QString s)
 {
 	QStringList list_s = s.split("#");
-	if(list_s.count()==2)
+	if(list_s.size()==2)
 	{
 		move(list_s[0].toInt(),list_s[1].toInt());
 	}	

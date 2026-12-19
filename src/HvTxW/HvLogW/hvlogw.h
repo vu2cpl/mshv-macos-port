@@ -16,7 +16,6 @@
 #include <QCheckBox>
 #include <QFileDialog>
 #include <QMenuBar>
-//#include <QDesktopWidget>
 #include <QTimer>
 #include <QLineEdit>
 #include <QProgressDialog>
@@ -419,8 +418,10 @@ private:
 	void SaveAllExternal(bool);
     	
 protected:
-    pthread_t ths;
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    pthread_t ths;    
     static void *ThreadSaveLog(void *);
+#endif    
 	//void mousePressEvent (QMouseEvent*);
 	void keyPressEvent(QKeyEvent*);
 	void closeEvent(QCloseEvent*)

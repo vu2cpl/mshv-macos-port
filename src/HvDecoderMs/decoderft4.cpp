@@ -33,6 +33,7 @@ static const int naptypes_4[6][4]=
 //!   5        MyCall DxCall 73            (77 ap bits)
 //!   6        MyCall DxCall RR73          (77 ap bits)
 //!********
+#define I _Complex_I //2.76.8 QT6 problem
 DecoderFt4::DecoderFt4(int id)
 {
     pomFt.initPomFt();
@@ -59,6 +60,7 @@ DecoderFt4::DecoderFt4(int id)
     {
         for (int j= 0; j < 2; ++j) ndec[i][j] = 0;
     }
+    band4 = 200;
     //////////end AP7//////////////////
 }
 DecoderFt4::~DecoderFt4()
@@ -83,6 +85,11 @@ static bool s_lapon4 = false;// only in mshv
 void DecoderFt4::SetStApDecode(bool f)
 {
     s_lapon4 = f;
+}
+static uint8_t s_band4 = 0;
+void DecoderFt4::SetBandChangedStaticAll(uint8_t i)//2.76.7 for reset ap78
+{
+    s_band4 = i; 
 }
 static int s_nQSOProgress4 = 0;
 void DecoderFt4::SetStQSOProgress(int i)
@@ -216,7 +223,7 @@ void DecoderFt4::ft4_baseline(double *s,int nfa,int nfb,double *sbase)
         int ja=ia + (n-0)*nlen;
         int jb=ja+nlen-0;
 
-        for (int z = 0; z<NH1-ja; ++z) t_s[z] = s[z+ja];//NH1=1152            
+        for (int z = 0; z<NH1-ja; ++z) t_s[z] = s[z+ja];//NH1=1152
         //qDebug()<<"ja jb"<<ja<<jb<<nlen<<1920-ja;
         double base = pomAll.pctile_shell(t_s,nlen,npct);//pctile(s(ja),nlen,npct,base); //!Find lowest npct of points
         //qDebug()<<"base"<<base;
@@ -270,8 +277,7 @@ void DecoderFt4::getcandidates4(double *dd,double fa,double fb,double fa1,double
     if (first_ft4detcad)
     {
         first_ft4detcad=false;
-        for (int i = 0; i < NFFT1; ++i)
-            window_ft4[i]=0.0;
+        for (int i = 0; i < NFFT1; ++i) window_ft4[i]=0.0;
         pomFt.nuttal_window(window_ft4,NFFT1);
     }
 
@@ -290,8 +296,7 @@ void DecoderFt4::getcandidates4(double *dd,double fa,double fb,double fa1,double
         int ia=j*NSTEP;//ia=(j-1)*NSTEP + 1
         int ib=ia+NFFT1;   //ib=ia+NFFT1-1
         if (ib>NMAX) break;// if(ib.gt.NMAX) exit
-        for (int z = 0; z < NFFT1; ++z)
-            x[z]=fac*dd[ia+z]*window_ft4[z]*0.01;
+        for (int z = 0; z < NFFT1; ++z) x[z]=fac*dd[ia+z]*window_ft4[z]*0.01;
         f2a.four2a_d2c(cx,x,NFFT1,-1,0,decid);              //!r2c FFT
         for (int i = 0; i < NH1; ++i)
         {//do i=1,NH1
@@ -301,13 +306,11 @@ void DecoderFt4::getcandidates4(double *dd,double fa,double fb,double fa1,double
         }
         //savg=savg + s(1:NH1,j)                   !Average spectrum
     }
-    for (int i = 0; i < NH1; ++i)
-        savsm[i]=0.0;
+    for (int i = 0; i < NH1; ++i) savsm[i]=0.0;
     for (int i = 7; i < NH1-7; ++i)
     {//do i=8,NH1-7
         double sum = 0.0;
-        for (int j = -7; j < 8; ++j)
-            sum+=savg[i-j];
+        for (int j = -7; j < 8; ++j) sum+=savg[i-j];
         savsm[i]=sum/15.0;//savsm(i)=sum(savg(i-7:i+7))/15.
     }
 
@@ -394,10 +397,8 @@ void DecoderFt4::getcandidates4(double *dd,double fa,double fb,double fa1,double
 
             if (fabs(fpeak-nfqso)<=20.0) nq++;//int nq=count(fabs(candidatet(1,1:ncand)-nfqso)<=20.0)
 
-            if (ncand<(maxcand-1))
-                ncand++;
-            else
-                break;
+            if (ncand<(maxcand-1)) ncand++;
+            else break;
             //if(ncand.eq.maxcand) exit
         }
     }
@@ -583,6 +584,15 @@ void DecoderFt4::sync4d(double complex *cd0,int i0,double complex *ctwk,int itwk
     //sync = ps_hv(z1*fac_ft4_sync) + ps_hv(z2*fac_ft4_sync) + ps_hv(z3*fac_ft4_sync) + ps_hv(z4*fac_ft4_sync);
     sync = pow(pomAll.ps_hv(z1*fac_ft4_sync),0.5) + pow(pomAll.ps_hv(z2*fac_ft4_sync),0.5) +
            pow(pomAll.ps_hv(z3*fac_ft4_sync),0.5) + pow(pomAll.ps_hv(z4*fac_ft4_sync),0.5);
+    /*double p1=pow(pomAll.ps_hv(z1*fac_ft4_sync),0.5);
+    double p2=pow(pomAll.ps_hv(z2*fac_ft4_sync),0.5);
+    double p3=pow(pomAll.ps_hv(z3*fac_ft4_sync),0.5);
+    double p4=pow(pomAll.ps_hv(z4*fac_ft4_sync),0.5);
+    double pmin=p1;
+    if (pmin>p2) pmin=p2;
+    if (pmin>p3) pmin=p3;
+    if (pmin>p4) pmin=p4;
+    sync = p1 + p2 + p3 + p4 - pmin;*/
 }
 void DecoderFt4::gen_ft4cwaveRx(int *i4tone,double f_tx,double complex *cwave)
 {
@@ -598,8 +608,7 @@ void DecoderFt4::gen_ft4cwaveRx(int *i4tone,double f_tx,double complex *cwave)
     //! Compute the smoothed frequency waveform.
     //! Length = (nsym+2)*nsps samples, zero-padded (nsym+2)*nsps TX=215040 RX=53760
     double dphi_peak=twopi*hmod/(double)nsps;
-    for (int i= 0; i < 60500; ++i)//max rx=60480
-        dphi[i]=0.0;
+    for (int i= 0; i < 60500; ++i) dphi[i]=0.0;//max rx=60480
 
     for (int j= 0; j < nsym; ++j)
     {
@@ -646,15 +655,20 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
     if (first_subsft4)
     {
         //! Create and normalize the filter
-        double window[NFILT+100] __attribute__((aligned(16)));//double *window= new double[NFILT+100];//
+        double window[NFILT+256] __attribute__((aligned(16)));//double *window= new double[NFILT+100];//
         double fac=1.0/double(NFFT);
         double sum=0.0;
+        for (int i = 0; i < NMAX+20; ++i) 
+		{
+			if (i < NFILT+100) window[i] = 0.0;
+			cw_subsft4[i] = 0.0+0.0*I;
+		}
         for (int j = -NFILT/2; j < NFILT/2; ++j)
         {//do j=-NFILT/2,NFILT/2
             window[j+offset_w]=cos(pi*(double)j/(double)NFILT)*cos(pi*(double)j/(double)NFILT);
             sum+=window[j+offset_w];
         }
-        pomAll.zero_double_comp_beg_end(cw_subsft4,0,NMAX+25);
+        //pomAll.zero_double_comp_beg_end(cw_subsft4,0,NMAX+25);
         if (sum<=0.0) // no devide by zero
             sum=0.01;
         for (int i = 0; i < NFILT+1; ++i)
@@ -666,7 +680,7 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
         for (int i = 0; i < NMAX; ++i)
             cw_subsft4[i]*=fac;
         first_subsft4=false;
-        //delete [] window;
+        //qDebug()<<"SubCW="<<creal(cw_subsft4[13020])<<creal(cw_subsft4[50800])<<creal(cw_subsft4[60000]);
     }
 
     for (int i = 0; i < NFRAME; ++i)
@@ -687,35 +701,14 @@ void DecoderFt4::subtractft4(double *dd,int *itone,double f0,double dt)
     for (int i = 0; i < NFRAME; ++i)//if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*REAL(cfilt(i)*cref(i))
     {//do i=1,nframe
         int j=nstart+i-1;//0 -1
-        if (j>=0 && j<NMAX)
-            dd[j]-=1.94*creal(cfilt[i]*cref[i]);//2.35 1.94   2.18 1.93
+        if (j>=0 && j<NMAX) dd[j]-=1.94*creal(cfilt[i]*cref[i]);//2.35 1.94   2.18 1.93
     }
-    /*int kstop = 0;
-    for (int i = 0; i < NFRAME; ++i)//if(j.ge.1 .and. j.le.NMAX) dd(j)=dd(j)-2*REAL(cfilt(i)*cref(i))
-    {
-        int j=nstart+i-1;//0 -1
-        if (j>=0 && j<NMAX)
-        {
-            dd66[j]=1.94*creal(cfilt[i]*cref[i]);//2.35 1.94   2.26 1.93 no->2.0  //2.07 1.92<-tested    1.5,1.6  ,1.7ok,
-            kstop=j;
-        }
-    }
-    int kstart = nstart-1;
-    if (kstart<0) kstart=0;
-    for (int i = kstart; i < kstop+1; ++i)
-        dd[i]-=dd66[i];*/
 
     delete [] cref;
     delete [] cfilt;
 }
-int DecoderFt4::count_eq_bits(bool *a,int b_a,bool *b,int c)
-{
-    int ns1=0;
-    for (int x = 0; x < c; ++x)
-        if (a[x+b_a]==b[x]) ns1++;
-    return ns1;
-}
-void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220],bool &badsync,double s4_[120][4],int imetric)
+void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220],bool &badsync,double s4_[120][4],
+                                    int imetric,int mnsync)
 {
     const int NN=103;
     const int NSPS=576;
@@ -751,11 +744,8 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
         {//do i=0,255
             for (int j = 0; j < 256; ++j)
             {//do j=0,7
-                //if(iand(i,2**j).ne.0) one(i,j)=.true.
-                if ((j & (int)pow(2,i))!=0)
-                    one_ft4_2[i][j]=true;
-                else
-                    one_ft4_2[i][j]=false;
+                if ((j & (int)pow(2,i))!=0) one_ft4_2[i][j]=true;//if(iand(i,2**j).ne.0) one(i,j)=.true.
+                else one_ft4_2[i][j]=false;
             }
         }
         first_ft4bm = false;
@@ -763,9 +753,8 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
 
     for (int k = 0; k < NN; ++k)//NN=103
     {//do k=1,NN
-        int i1=k*NSS;//i1=(k-1)*NSS
-        for (int z = 0; z < NSS; ++z)//NSS=32
-            csymb[z]=cd[z+i1];      //csymb=cd(i1:i1+NSS-1)
+        int i1=k*NSS;//i1=(k-1)*NSS//NSS=32
+        for (int z = 0; z < NSS; ++z) csymb[z]=cd[z+i1];      //csymb=cd(i1:i1+NSS-1)
         f2a.four2a_c2c(csymb,NSS,-1,1,decid);//four2a(csymb,NSS,1,-1,1)
         for (int x = 0; x < 4; ++x)
         {
@@ -792,8 +781,7 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
         if (icos4d[k]==ip) is4++;           //if(icos4d(k-1).eq.(ip(1)-1)) is4=is4+1
     }
     int nsync=is1+is2+is3+is4;
-
-    if (nsync < 8)
+    if (nsync < mnsync)
     {
         badsync=true;
         return;
@@ -840,7 +828,7 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
                 double max1v=0.0;
                 for (int zz = 0; zz < nt; ++zz)
                 {
-                    if (one_ft4_2[ibmax-ib][zz]==true)
+                    if (one_ft4_2[ibmax-ib][zz])
                     {
                         double tmax1v=s2[zz];
                         if (tmax1v>max1v) max1v=tmax1v;
@@ -849,7 +837,7 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
                 double max2v=0.0;
                 for (int zz = 0; zz < nt; ++zz)
                 {
-                    if (one_ft4_2[ibmax-ib][zz]==false)
+                    if (!one_ft4_2[ibmax-ib][zz])
                     {
                         double tmax2v=s2[zz];
                         if (tmax2v>max2v) max2v=tmax2v;
@@ -867,8 +855,8 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
                 bitmetrics_[nseq-1][ipt+ib]=bm;//bitmetrics(ipt+ib,nseq)=bm
                 if (nseq==1)
                 {
-                    double den=max1v;//den=max(maxval(s2(0:nt-1),one(0:nt-1,ibmax-ib)),maxval(s2(0:nt-1),.not.one(0:nt-1,ibmax-ib)))
-                    if (den<max2v) den=max2v;
+                    double den = max1v;//den=max(maxval(s2(0:nt-1),one(0:nt-1,ibmax-ib)),maxval(s2(0:nt-1),.not.one(0:nt-1,ibmax-ib)))
+                    if (max2v > max1v) den = max2v;
                     if (den>0.0) bitmetrics_[3][ipt+ib]=bm/den;
                     else bitmetrics_[3][ipt+ib]=0.0;
                 }
@@ -887,7 +875,7 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
     {//do i=1,2*NN
         if (fabs(bitmetrics_[0][i])>=fabs(bitmetrics_[1][i]) && fabs(bitmetrics_[0][i])>=fabs(bitmetrics_[2][i])) bitmetrics_[4][i]=bitmetrics_[0][i];
         else if (fabs(bitmetrics_[1][i])>=fabs(bitmetrics_[2][i])) bitmetrics_[4][i]=bitmetrics_[1][i];
-        else bitmetrics_[4][i]=bitmetrics_[3][i];
+        else bitmetrics_[4][i]=bitmetrics_[2][i];//bitmetrics_[4][i]=bitmetrics_[3][i];
     }
     pomFt.normalizebmet(bitmetrics_[0],2*NN);
     pomFt.normalizebmet(bitmetrics_[1],2*NN);
@@ -898,9 +886,9 @@ void DecoderFt4::get_ft4_bitmetrics(double complex *cd,double bitmetrics_[5][220
 int DecoderFt4::ft4_even_odd(QString s)//res=0 (even first), or res=1 (odd second)
 {
     bool res = 0;
-    if (s.count()<6) return 0; //2.70 protection
-    int time_ss =  s.midRef(4,2).toInt();//get seconds 120023
-    int time_mm =  s.midRef(2,2).toInt();//get min 120023
+    if (s.size()<6) return 0; //2.70 protection
+    int time_ss =  s.mid(4,2).toInt();//get seconds 120023
+    int time_mm =  s.mid(2,2).toInt();//get min 120023
     int time_ms = 0;
     if (time_ss == 7 || time_ss == 22 || time_ss == 37 || time_ss == 52) time_ms = 50;
     int time_p = (time_mm*6000)+(time_ss*100)+time_ms;
@@ -908,6 +896,94 @@ int DecoderFt4::ft4_even_odd(QString s)//res=0 (even first), or res=1 (odd secon
     if (time_p<750) res = 0;
     else res = 1;
     return res;
+}
+void DecoderFt4::sync_dt_df(double complex *cd2,int iseg,int &idfbest,int &ibest,double &smax,double &smax1)
+{
+    idfbest = 0;
+    ibest = -1;
+    smax=-99.0;
+    smax1=-99.0;
+    for (int isync = 1; isync <= 2; ++isync)
+    {
+        int idfmin,idfmax,idfstp,ibmin,ibmax,ibstp;
+        ibmin = 108;
+        ibmax = 565;
+        if (isync==1)
+        {
+            idfmin=-12;//12
+            idfmax=12; //12
+            idfstp=3;  //3
+            //ibmin=-344;
+            //ibmax=1012;
+            if (iseg==1)
+            {
+                ibmin=108;
+                ibmax=565;//560
+            }
+            else if (iseg==2)
+            {
+                smax1=smax;
+                ibmin=555;//560
+                ibmax=1012;
+            }
+            else if (iseg==3)
+            {
+                ibmin=-344;
+                ibmax=118;//108
+            }
+            ibstp=4;
+        }
+        else
+        {
+            idfmin=idfbest-4;//-4
+            idfmax=idfbest+4;//4
+            idfstp=1;
+            ibmin=ibest-5;//ibmin=fmax(0,ibest-5);
+            ibmax=ibest+5;//ibmax=fmin(ibest+5,NDMAX/NDOWN-1);
+            ibstp=1;
+        }
+        ibest=-1;
+        smax=-99.0;
+        idfbest=0;
+        for (int idf = idfmin; idf <= idfmax; idf+=idfstp)
+        {//do idf=idfmin,idfmax,idfstp
+            for (int istart = ibmin; istart <= ibmax; istart+=ibstp)
+            {//do istart=ibmin,ibmax,ibstp
+                double sync=-99.0;
+                sync4d(cd2,istart,ctwk2_ft4_[idf+20],1,sync);//20  sync4d(cd2,istart,ctwk2(:,idf),1,sync)  //!Find sync power
+                if (sync>smax) //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
+                {
+                    smax=sync;
+                    ibest=istart;//+ibstp;
+                    idfbest=idf;//+idfstp;
+                }
+            }
+        }
+    }
+    if (iseg==1) smax1=smax;
+}
+double DecoderFt4::get_xibest(double complex *cd2,int ibest,int idfbest,double smax)
+{
+    const int NMAX=(21*3456);//72576
+    const int NDOWN=18;
+    const int NDMAX=NMAX/NDOWN;
+    double xibest=0.0;
+    double sm1_sub, sp1_sub, den_sub;
+    if (ibest>0 && ibest<NDMAX-1)
+    {
+        sync4d(cd2,ibest-1,ctwk2_ft4_[idfbest+20],1,sm1_sub);
+        sync4d(cd2,ibest+1,ctwk2_ft4_[idfbest+20],1,sp1_sub);
+        den_sub = sm1_sub - 2.0*smax + sp1_sub;
+        if (fabs(den_sub) > 1.0e-6)//xibest = (double)ibest + 0.5*(sm1_sub - sp1_sub)/den_sub;
+        {
+            double delta=0.5*(sm1_sub - sp1_sub)/den_sub;
+            delta=fmax(-1.0,fmin(1.0,delta));
+            xibest=(double)ibest + delta;
+        }
+        else xibest = (double)ibest;
+    }
+    else xibest = (double)ibest;
+    return xibest;
 }
 //////////AP7//////////////////
 void DecoderFt4::ft4_a7_save(QString nutc,double dt,double f,QString msg)
@@ -929,7 +1005,7 @@ void DecoderFt4::ft4_a7_save(QString nutc,double dt,double f,QString msg)
     f0[1][j][i]=f;
     msg0[1][j][i]=w[0].trimmed()+" "+w[1].trimmed();
     QString s = w[1].trimmed();
-    if (w[0].mid(0,3)=="CQ " && s.count()<=2)
+    if (w[0].mid(0,3)=="CQ " && s.size()<=2)
     {
         msg0[1][j][i]="CQ "+w[1].trimmed()+" "+w[2].trimmed();//Save "CQ DX Call_2" ???
     }
@@ -953,14 +1029,14 @@ void DecoderFt4::ft4_a7_save(QString nutc,double dt,double f,QString msg)
     ndec[1][j]++; //qDebug()<<"Save="<<j<<msg<<ndec[1][j];
 }
 void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_2,QString grid4,
-                         double &xdt,double &f0,double xbase,int &nharderrors,double &,QString &message,double &xsnr)
+                         double &xdt,double &f0,double xbase,int &nharderrors,double &dmin,QString &message,double &xsnr)
 {
     const int ndepth = 3;
     const int MAXMSG=158;//= -26 to +49
     const int ND=87;
     const int NS=16;
-    const int NMAX=(21*3456);//ft2=45000;
-    const int NDOWN=18;//ft4=18;
+    const int NMAX=(21*3456);//ft4=72576 ft2=45000;
+    const int NDOWN=18;//ft4=18; ft2=9
     const int NDMAX=NMAX/NDOWN;
     const int NN=NS+ND;
     const int NSPS=576;//ft2=288;
@@ -973,17 +1049,18 @@ void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_
     double complex cd[c_cd+500];
     double sum2=0.0;
     bool badsync = false;
-    double sm1_sub, sp1_sub, den_sub;
-    bool hbits[220];
+    //double sm1_sub, sp1_sub, den_sub;
+    //bool hbits[220];
     double s4_[NN+10][4];
-    double bitmetrics_[3][220];//NN*2
+    double bitmetrics_[5][220];//NN*2
     double llra[174];
     double llrb[174];
     double llrc[174];
     double llrd[174];
+    double llre[174];//fictive
     int itone[NN+5];//NN
-    bool hdec[178];
-    bool nxor[178];
+    //bool hdec[178];
+    //bool nxor[178];
     double dmm[MAXMSG+50];
     QString msgbest = "";
     QString msgsent = "";
@@ -1011,65 +1088,7 @@ void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_
         int ibest = -1;
         double smax=-99.0;
         double smax1=-99.0;
-        for (int isync = 1; isync <= 2; ++isync)
-        {
-            int idfmin,idfmax,idfstp,ibmin,ibmax,ibstp;
-            ibmin = 108;
-            ibmax = 565;
-            if (isync==1)
-            {
-                idfmin=-12;//12
-                idfmax=12; //12
-                idfstp=3;  //3
-                //ibmin=-344;
-                //ibmax=1012;
-                if (iseg==1)
-                {
-                    ibmin=108;
-                    ibmax=565;//560
-                }
-                else if (iseg==2)
-                {
-                    smax1=smax;
-                    ibmin=555;//560
-                    ibmax=1012;
-                }
-                else if (iseg==3)
-                {
-                    ibmin=-344;
-                    ibmax=118;//108
-                }
-                ibstp=4;
-            }
-            else
-            {
-                idfmin=idfbest-4;//-4
-                idfmax=idfbest+4;//4
-                idfstp=1;
-                ibmin=ibest-5;//ibmin=fmax(0,ibest-5);
-                ibmax=ibest+5;//ibmax=fmin(ibest+5,NDMAX/NDOWN-1);
-                ibstp=1;
-            }
-            //qDebug()<<"m/m"<<isync<<idfmin<<idfmax<<idfbest;
-            ibest=-1;
-            smax=-99.0;
-            idfbest=0;
-            for (int idf = idfmin; idf <= idfmax; idf+=idfstp)
-            {//do idf=idfmin,idfmax,idfstp
-                for (int istart = ibmin; istart <= ibmax; istart+=ibstp)
-                {//do istart=ibmin,ibmax,ibstp
-                    double sync=-99.0;
-                    sync4d(cd2,istart,ctwk2_ft4_[idf+20],1,sync);//20  sync4d(cd2,istart,ctwk2(:,idf),1,sync)  //!Find sync power
-                    if (sync>smax) //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-                    {
-                        smax=sync;
-                        ibest=istart;//+ibstp;
-                        idfbest=idf;//+idfstp;
-                    }
-                }
-            } //qDebug()<<"iseg"<<smax<<iseg<<f0<<f0+idfbest<<ibest;
-        }
-        //if (iseg==1) smax1=smax;
+        sync_dt_df(cd2,iseg,idfbest,ibest,smax,smax1);
         //if (smax<0.9) continue;//stop 038
         double smaxthresh=0.60;//0.80;//0.9;//038
         if (ndepth>=3) smaxthresh=0.42;//0.50;//0.65;//0.72;//0.65;//0.75;//038
@@ -1106,82 +1125,46 @@ void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_
             }
         } //qDebug()<<fmin(NDMAX-1,ibest+NN*NSS-1)-ibest+1<<NN*NSS+2*ibest<<c_cd<<c_cb<<f1;
 
-        get_ft4_bitmetrics(cd,bitmetrics_,badsync,s4_,0);//get_ft2a7_bitmetrics(cd,bitmetrics_,badsync,s4_);//
+        get_ft4_bitmetrics(cd,bitmetrics_,badsync,s4_,0,4);
         if (badsync) continue;
-        //qDebug()<<" 1   ibest="<<ibest;
-        //! Sub-sample DT refinement via 3-point parabolic interpolation
-        //! Improves DT accuracy from ±0.75ms (1 sample) to ±0.1ms
-        if (ibest>0 && ibest<NDMAX-1)
-        {
-            sync4d(cd2,ibest-1,ctwk2_ft4_[idfbest+20],1,sm1_sub);//sync2d(cd2,ibest-1,ctwk2(:,idfbest),1,sm1_sub);
-            sync4d(cd2,ibest+1,ctwk2_ft4_[idfbest+20],1,sp1_sub);//sync2d(cd2,ibest+1,ctwk2(:,idfbest),1,sp1_sub);
-            den_sub = sm1_sub - 2.0*smax + sp1_sub;
-            if (fabs(den_sub) > 1.0e-6) xibest = (double)ibest + 0.5*(sm1_sub - sp1_sub)/den_sub;
-            else xibest = (double)ibest;
-        }
-        else xibest = (double)ibest;
-        //qDebug()<<" --->2   xibest="<<xibest;
-        //where(bmeta>=0) hbits=1;
-        for (int x = 0; x < 2*NN; ++x)
-        {
-            if (bitmetrics_[0][x]>=0.0) hbits[x]=1;
-            else hbits[x]=0;
-        }
-        bool ms1[8] = {0,0,0,1,1,0,1,1};//count(hbits(  1:  8)==(/0,0,0,1,1,0,1,1/))
-        int ns1=count_eq_bits(hbits,0,  ms1,8);
-        bool ms2[8] = {0,1,0,0,1,1,1,0};//count(hbits( 67: 74)==(/0,1,0,0,1,1,1,0/))
-        int ns2=count_eq_bits(hbits,66, ms2,8);
-        bool ms3[8] = {1,1,1,0,0,1,0,0};//count(hbits(133:140)==(/1,1,1,0,0,1,0,0/))
-        int ns3=count_eq_bits(hbits,132,ms3,8);
-        bool ms4[8] = {1,0,1,1,0,0,0,1};//count(hbits(199:206)==(/1,0,1,1,0,0,0,1/))
-        int ns4=count_eq_bits(hbits,198,ms4,8);
-        int nsync_qual=ns1+ns2+ns3+ns4;
-        //qDebug()<<"nsync_qual="<<nsync_qual<<ns1<<ns2<<ns3<<ns4<<f1;
-        //if (nsync_qual<15) continue;//stop 038
+
+        int nsync_qual = pomFt.SyncQualFt2_4(bitmetrics_[0]);//if (nsync_qual<15) continue;//stop 038
         int nsync_qual_min=13;//15;//038
         if (ndepth>=3) nsync_qual_min=10;//12;//10;//12;//038
         if (nsync_qual<nsync_qual_min) continue;//038
-        double scalefac=2.83;  //llr[174]; =2*ND
+
+        //! Sub-sample DT refinement via 3-point parabolic interpolation
+        //! Improves DT accuracy from ±0.75ms (1 sample) to ±0.1ms
+        xibest = get_xibest(cd2,ibest,idfbest,smax);
+
+        /*double scalefac=2.83;  //llr[174]; =2*ND
         for (int x = 0; x < 58; ++x)
         {
-            llra[x]=bitmetrics_[0][x+8];
-            llra[x+58]=bitmetrics_[0][x+74];
-            llra[x+116]=bitmetrics_[0][x+140];
-            llrb[x]=bitmetrics_[1][x+8];
-            llrb[x+58]=bitmetrics_[1][x+74];
-            llrb[x+116]=bitmetrics_[1][x+140];
-            llrc[x]=bitmetrics_[2][x+8];
-            llrc[x+58]=bitmetrics_[2][x+74];
-            llrc[x+116]=bitmetrics_[2][x+140];
-        }
-        double maxval_llra_abs = 0.0;
-        for (int x = 0; x < 2*ND; ++x)//llr[174]; =2*ND
-        {
-            llra[x]=scalefac*llra[x];
-            llrb[x]=scalefac*llrb[x];
-            llrc[x]=scalefac*llrc[x];
-            double llra_abs = fabs(llra[x]);
-            if (llra_abs>maxval_llra_abs) maxval_llra_abs=llra_abs;
-        }
-        //double apmag = maxval_llra_abs*1.1;//apmag=maxval(abs(llra))*1.1
-        for (int i = 0; i < 2*ND; ++i)//c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-        {//do i=1,2*ND
-            if (fabs(llra[i])>=fabs(llrb[i]) && fabs(llra[i])>=fabs(llrc[i])) llrd[i]=llra[i];
-            else if (fabs(llrb[i])>=fabs(llrc[i])) llrd[i]=llrb[i];
-            else llrd[i]=llrc[i]; //llre[i]=(llra[i]+llrb[i]+llrc[i])/3.0;
-        }
+            llra[x]=bitmetrics_[0][x+8]*scalefac;
+            llra[x+58]=bitmetrics_[0][x+74]*scalefac;
+            llra[x+116]=bitmetrics_[0][x+140]*scalefac;
+            llrb[x]=bitmetrics_[1][x+8]*scalefac;
+            llrb[x+58]=bitmetrics_[1][x+74]*scalefac;
+            llrb[x+116]=bitmetrics_[1][x+140]*scalefac;
+            llrc[x]=bitmetrics_[2][x+8]*scalefac;
+            llrc[x+58]=bitmetrics_[2][x+74]*scalefac;
+            llrc[x+116]=bitmetrics_[2][x+140]*scalefac;
+            llrd[x]=bitmetrics_[3][x+8]*scalefac;
+            llrd[x+58]=bitmetrics_[3][x+74]*scalefac;
+            llrd[x+116]=bitmetrics_[3][x+140]*scalefac;
+        }*/
+        pomFt.SetLlrFt2_4(llra,llrb,llrc,llrd,llre,bitmetrics_,4);        
         bool c77[140];
         bool cw[180];
         pbest=0.0;
-        double dmin=1.e30;
+        dmin=1.e30;
         int count_msg = MAXMSG;
         for (int i = 0; i < MAXMSG; ++i)
         {
             QString msg;
-            if (pomFt.SetAp7Msg(call_1,std_1,call_2,std_2,grid4,i,msg,count_msg)) break;
-            
             int i3=0;
-            int n3=0;
+        	int n3=0;
+            if (pomFt.SetAp7Msg(call_1,std_1,call_2,std_2,grid4,i,msg,count_msg)) break;
             for (int z= 0; z < 176; ++z)
             {
                 if (z<100) c77[z]=0;
@@ -1203,73 +1186,8 @@ void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_
             {
                 double s88 = s4_[z][itone[z]]*0.001;//1000.0; //s8_/1000.0 = s2_  HV from v1.
                 pow0+=(s88*s88);
-            }
-
-            double da = 0.0;
-            double dbb= 0.0;
-            double dc = 0.0;
-            double dd = 0.0;
-            for (int z= 0; z < 174; ++z)
-            {
-                hdec[z] = 0;
-                if (llra[z]>=0.0) hdec[z] = 1;
-                nxor[z]=hdec[z] ^ cw[z];
-                da+=(double)nxor[z]*fabs(llra[z]);
-                hdec[z] = 0;
-                if (llrb[z]>=0.0) hdec[z] = 1;
-                nxor[z]=hdec[z] ^ cw[z];
-                dbb+=(double)nxor[z]*fabs(llrb[z]);
-                hdec[z] = 0;
-                if (llrc[z]>=0.0) hdec[z] = 1;
-                nxor[z]=hdec[z] ^ cw[z];
-                dc+=(double)nxor[z]*fabs(llrc[z]);
-                hdec[z] = 0;
-                if (llrd[z]>=0.0) hdec[z] = 1;
-                nxor[z]=hdec[z] ^ cw[z];
-                dd+=(double)nxor[z]*fabs(llrd[z]);
-            }
-
-            double dm = da;
-            if (dbb<dm) dm=dbb;
-            if (dc<dm)  dm=dc;
-            if (dd<dm)  dm=dd;
-            dmm[i]=dm;
-            if (dm<dmin)
-            {
-                dmin=dm;
-                msgbest=msgsent;
-                pbest=pow0;
-                nharderrors = -1;
-                if (dm==da)
-                {
-                    for (int z= 0; z < 174; ++z)
-                    {
-                        if ((double)(2*cw[z]-1)*llra[z]<0.0) nharderrors++;
-                    }
-                }
-                else if (dm==dbb)
-                {
-                    for (int z= 0; z < 174; ++z)
-                    {
-                        if ((double)(2*cw[z]-1)*llrb[z]<0.0) nharderrors++;
-                    }
-                }
-                else if (dm==dc)
-                {
-                    for (int z= 0; z < 174; ++z)
-                    {
-                        if ((double)(2*cw[z]-1)*llrc[z]<0.0) nharderrors++;
-                    }
-                }
-                else if (dm==dd)
-                {
-                    for (int z= 0; z < 174; ++z)
-                    {
-                        if ((double)(2*cw[z]-1)*llrd[z]<0.0) nharderrors++;
-                    }
-                }
-            }
-            //pomFt.TryDecAp7(llra,llrb,llrc,llrd,cw,dmm,i,msgsent,pow0,dmin,msgbest,pbest,nharderrors);
+            }            
+            pomFt.TryDecAp7(llra,llrb,llrc,llrd,cw,dmm,i,msgsent,pow0,dmin,msgbest,pbest,nharderrors);
         }
         int pos = 0;
         double min = dmm[0];
@@ -1293,15 +1211,13 @@ void DecoderFt4::ft4_a7d(double *dd0,bool &dobigfft,QString call_1,QString call_
             }
         }
         double dmin2 = dmm[pos];
-        message=msgbest;
+        message=msgbest; //qDebug()<<"         DEC AP7===="<<xdt<<f1<<message<<dmin<<dmin2<<nharderrors;
         msgbest += "xxxxxx";//2.70 protection
         if (dmin==0.0) dmin=0.0001;//devide by zero
         if (dmin>100.0 || dmin2/dmin<1.27) nharderrors=-1;
         if (msgbest.mid(0,3)=="CQ " && std_2 && grid4=="    ") nharderrors=-1;
         if (msgbest.mid(0,6)=="QU1RK " || message.isEmpty()) nharderrors=-1;
         if (nharderrors>95) nharderrors=-1;
-        //if (nharderrors==-1) qDebug()<<" NO DEC AP7===="<<xdt<<f1<<message<<dmin<<dmin2<<nharderrors;
-        //else qDebug()<<"         DEC AP7===="<<xdt<<f1<<message<<dmin<<dmin2<<nharderrors;
         if (nharderrors>=0)
         {
             if (xbase<=0.0) xbase=0.001;
@@ -1348,12 +1264,12 @@ void DecoderFt4::PrintMsg(QString tmm,int nsnr,double xdt,double f1,QString mess
         emit EmitDecodetTextFt(list);//1.27 psk rep   fopen bool true    false no file open
         have_dec = true; //if (do_avg) ft4_clravg(jseq_a);
     }
-    if (!s_fopen4 && message.count()>2) ft4_a7_save(s_time4,xdt,f1,message);
+    if (!s_fopen4 && message.size()>2) ft4_a7_save(s_time4,xdt,f1,message);
 }
 void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double f0b1,double fqso,bool &have_dec)//,int /*npts no need*/)
 {
     have_dec = false;
-    const int NDOWN=18;                 //!Downsample factor
+    const int NDOWN=18;//!Downsample factor
     const int NSPS=576;
     const int NSS=NSPS/NDOWN;//=32
     const int ND=87;
@@ -1365,7 +1281,7 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
     const int c_cb = NDMAX;//=4032
     const int c_cd = NN*NSS;//=3296
     const int c_cd2 = NDMAX;//=4032
-    double fs=DEC_SAMPLE_RATE/(double)NDOWN;                //!Sample rate after downsampling
+    double fs=DEC_SAMPLE_RATE/(double)NDOWN;  //!Sample rate after downsampling
     //double dt=1.0/fs;                         //!Sample interval after downsample (s)
     //tt=NSPS*dt                      //!Duration of "itone" symbols (s)
     //txt=NZ*dt                       //!Transmission length (s) without ramp up/down
@@ -1385,10 +1301,8 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
         };
     const int naptypes_4[6][4]=
         {
-            {
-                1,2,0,0
-            }
-            ,{2,3,0,0},{2,3,0,0},{3,6,0,0},{3,6,0,0},{3,1,2,0}
+            //{1,2,0,0},{2,3,0,0},{2,3,0,0},{3,6,0,0},{3,6,0,0},{3,1,2,0}
+            {1,2,0,0},{2,3,0,0},{2,3,0,0},{3,6,0,0},{3,6,0,0},{3,1,2,0}
         };
     QString hiscall = s_HisCall4;
     QString mycall  = s_MyCall4;
@@ -1403,7 +1317,7 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
     double complex cd2[NDMAX+100];
     double complex cb[NDMAX+100];
     double complex cd[4000];//(103*32-1)=3295   //!Complex waveform
-    bool   hbits[220];//(2*NN)=206
+    //bool   hbits[220];//(2*NN)=206
     double llr [180];//(2*ND)=174
     double llra[180];//(2*ND)=174
     double llrb[180];//(2*ND)=174
@@ -1449,7 +1363,6 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
     {
         if (ndec[1][jseq_a7]==0) c_zerop++; //2.66 HV add
         else c_zerop=0;
-
         int iz=ndec[1][jseq_a7];
         for (int i = 0; i < iz; ++i)
         {
@@ -1457,15 +1370,15 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
             f0[0][jseq_a7][i]   = f0[1][jseq_a7][i];
             msg0[0][jseq_a7][i] = msg0[1][jseq_a7][i];
         }
-        int t_ss1 =  s_time4.midRef(4,2).toInt();
-        int t_mm1 =  s_time4.midRef(2,2).toInt();
-        int t_hh1 =  s_time4.midRef(0,2).toInt();
+        int t_ss1 =  s_time4.mid(4,2).toInt();
+        int t_mm1 =  s_time4.mid(2,2).toInt();
+        int t_hh1 =  s_time4.mid(0,2).toInt();
         int t_p1  = (t_hh1*3600)+(t_mm1*60)+t_ss1;
-        t_ss1 =  nutc0.midRef(4,2).toInt();
-        t_mm1 =  nutc0.midRef(2,2).toInt();
-        t_hh1 =  nutc0.midRef(0,2).toInt();
-        int t_p0  = (t_hh1*3600)+(t_mm1*60)+t_ss1; 
-        if (t_p1-t_p0>22 || c_zerop>2)//2.66 HV add=3p   if (t_p1-t_p0>60 || c_zerop>3)//2.66 HV add=4p
+        t_ss1 =  nutc0.mid(4,2).toInt();
+        t_mm1 =  nutc0.mid(2,2).toInt();
+        t_hh1 =  nutc0.mid(0,2).toInt();
+        int t_p0  = (t_hh1*3600)+(t_mm1*60)+t_ss1;
+        if (t_p1-t_p0>22 || c_zerop>2 || s_band4!=band4)//2.66 HV add=3p   if (t_p1-t_p0>60 || c_zerop>3)//2.66 HV add=4p
         {
             //FT4 22 and 3 for 3 periods//30 and 4 for 4 periods ...
             //1. We lost 3 periods (no decode),= data is not actual, ap7 not permitted
@@ -1479,7 +1392,8 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
             //dt0[0][1][i]=0.0;
             //f0[0][1][i]=0.0;
             //}
-            c_zerop=0; 
+            c_zerop=0; //qDebug()<<"Reset4="<<s_band4<<band4;
+            band4=s_band4;
         }
         else
         {
@@ -1490,7 +1404,7 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
         {
             dt0[1][jseq_a7][i]=0.0;
             f0[1][jseq_a7][i]=0.0;
-        } 
+        }
         nutc0=s_time4;
     }
     //////////end AP7//////////////////
@@ -1562,8 +1476,7 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
     if (mycall!=mycall0_ft4 || hiscall!=hiscall0_ft4)
     {
         //QString sss = "";
-        for (int i = 0; i < 2*ND; ++i)
-            apbits_ft4[i]=0;
+        for (int i = 0; i < 2*ND; ++i) apbits_ft4[i]=0;
         apbits_ft4[0]=99;
         apbits_ft4[29]=99;
         for (int i = 0; i < 28; ++i)
@@ -1575,11 +1488,11 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
         int i3;
         int n3;
         bool unpk77_success;
-        if (mycall.count()<3) goto c10;//if(len(trim(mycall)) .lt. 3) go to 10
+        if (mycall.size()<3) goto c10;//if(len(trim(mycall)) .lt. 3) go to 10
 
         nohiscall=false;
         hiscall0_ft4=hiscall;
-        if (hiscall0_ft4.count()<3)//if(len(trim(hiscall0)).lt.3) then
+        if (hiscall0_ft4.size()<3)//if(len(trim(hiscall0)).lt.3) then
         {
             hiscall0_ft4=mycall;  //! use mycall for dummy hiscall - mycall won't be hashed.
             nohiscall=true;
@@ -1597,12 +1510,10 @@ void DecoderFt4::ft4_decode(double *dd,double f0a,double f0b,double f0a1,double 
             apmy_ru_ft4[i]=2*fmod(c77[i]+rvec[i+1],2)-1;
             aphis_fd_ft4[i]=2*fmod(c77[i+29]+rvec[i+28],2)-1;
         }
-        for (int i = 0; i < 77; ++i)
-            c77[i]=fmod(c77[i]+rvec[i],2);
+        for (int i = 0; i < 77; ++i) c77[i]=fmod(c77[i]+rvec[i],2);
 
         TGenFt4->encode174_91(c77,cw);
-        for (int i = 0; i < 2*ND; ++i)
-            apbits_ft4[i]=2*cw[i]-1;
+        for (int i = 0; i < 2*ND; ++i) apbits_ft4[i]=2*cw[i]-1;
         if (nohiscall) apbits_ft4[29]=99;
 c10:
         //continue;
@@ -1612,8 +1523,7 @@ c10:
 
     if (nagain)
     {
-        //ntol = 50;// +/-10 hv +/-25
-        nfa = nfqso-50;//50
+        nfa = nfqso-50;//50 //ntol = 50;// +/-10 hv +/-25
         nfb = nfqso+50;//50
     }
     nfa=fmax(200,nfa);    	//hv nfa down
@@ -1649,7 +1559,7 @@ c10:
     }
     //qDebug()<<"new==============================================";
     double xibest=0.0;//                    //!Sub-sample ibest (fractional sample)
-    double sm1_sub, sp1_sub, den_sub;   //!Parabolic interpolation temporaries
+    //double sm1_sub, sp1_sub, den_sub;   //!Parabolic interpolation temporaries
 
     int nd1 = 0;
     int nd2 = 0;
@@ -1706,69 +1616,7 @@ c10:
                 int ibest = -1;
                 double smax=-99.0;
                 double smax1=-99.0;
-                for (int isync = 1; isync <= 2; ++isync)
-                {
-                    int idfmin,idfmax,idfstp,ibmin,ibmax,ibstp;
-                    ibmin = 108;
-                    ibmax = 565;
-                    if (isync==1)
-                    {
-                        idfmin=-12;//12
-                        idfmax=12; //12
-                        idfstp=3;  //3
-                        //ibmin=-344;
-                        //ibmax=1012;
-                        if (iseg==1)
-                        {
-                            ibmin=108;
-                            ibmax=565;//560
-                        }
-                        else if (iseg==2)
-                        {
-                            smax1=smax;
-                            ibmin=555;//560
-                            ibmax=1012;
-                        }
-                        else if (iseg==3)
-                        {
-                            ibmin=-344;
-                            ibmax=118;//108
-                        }
-                        ibstp=4;
-                    }
-                    else
-                    {
-                        idfmin=idfbest-4;//-4
-                        idfmax=idfbest+4;//4
-                        idfstp=1;
-                        ibmin=ibest-5;//ibmin=fmax(0,ibest-5);
-                        ibmax=ibest+5;//ibmax=fmin(ibest+5,NDMAX/NDOWN-1);
-                        ibstp=1;
-                    }
-                    //qDebug()<<"m/m"<<isync<<idfmin<<idfmax<<idfbest;
-                    ibest=-1;
-                    smax=-99.0;
-                    idfbest=0;
-                    for (int idf = idfmin; idf <= idfmax; idf+=idfstp)
-                    {//do idf=idfmin,idfmax,idfstp
-                        for (int istart = ibmin; istart <= ibmax; istart+=ibstp)
-                        {//do istart=ibmin,ibmax,ibstp
-                            double sync=-99.0;
-                            sync4d(cd2,istart,ctwk2_ft4_[idf+20],1,sync);//20  sync4d(cd2,istart,ctwk2(:,idf),1,sync)  //!Find sync power
-                            if (sync>smax) //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-                            {
-                                smax=sync;
-                                ibest=istart;//+ibstp;
-                                idfbest=idf;//+idfstp;
-                            }
-                        }
-                    }
-                    //if(f0>1905 && f0<1930)
-                    //qDebug()<<"iseg"<<smax<<iseg<<f0<<f0+idfbest<<ibest;
-                }
-                //if(f0>1905 && f0<1930)
-                //qDebug()<<"CORR======"<<f0+idfbest<<idfbest<<ibest;
-                if (iseg==1) smax1=smax;
+                sync_dt_df(cd2,iseg,idfbest,ibest,smax,smax1);
                 if (smax<1.2) continue;
                 /*smaxthresh=0.90      ! best-3-of-4 Costas: scaled for 3/4 sync
                 if(ndepth.ge.3) smaxthresh=0.75
@@ -1780,8 +1628,7 @@ c10:
                 if ( f1<=10.0 || f1>=4990.0 ) continue;//cycle
                 ft4_downsample(dd,dobigfft,f1,cb); //!Final downsample, corrected f1
                 sum2=0.0;
-                for (int i = 0; i < c_cb; ++i)//sum2=sum(abs(cb)**2)/(real(NSS)*NN)
-                    sum2+=cabs(cb[i])*cabs(cb[i]);
+                for (int i = 0; i < c_cb; ++i) sum2+=cabs(cb[i])*cabs(cb[i]);//sum2=sum(abs(cb)**2)/(real(NSS)*NN)
                 sum2 = sum2/(double)(NSS*NN);
                 if (sum2>0.0)
                 {
@@ -1796,86 +1643,53 @@ c10:
                 {
                     int it=fmin(NDMAX-1,ibest+NN*NSS-1);
                     int np=it-ibest+1;
-                    for (int i = 0; i < np; ++i)
-                        cd[i]=cb[i+ibest];//cd(0:np-1)=cb(ibest:it)
+                    for (int i = 0; i < np; ++i) cd[i]=cb[i+ibest];//cd(0:np-1)=cb(ibest:it)
                     //qDebug()<<"kkk="<<np<<ibest<<it;
                 }
                 else
                 {
-                    //cd(-ibest:ibest+NN*NSS-1)=cb(0:NN*NSS+2*ibest-1)
-                    for (int i = 0; i < (NN*NSS+2*ibest); ++i)
+                    for (int i = 0; i < (NN*NSS+2*ibest); ++i)//cd(-ibest:ibest+NN*NSS-1)=cb(0:NN*NSS+2*ibest-1)
                     {
-                        if (i-ibest>=0)//for any case array out of bounds
-                            cd[i-ibest]=cb[i];
+                        if (i-ibest>=0) cd[i-ibest]=cb[i];//for any case array out of bounds
                     }
                 }
                 //qDebug()<<fmin(NDMAX-1,ibest+NN*NSS-1)-ibest+1<<NN*NSS+2*ibest<<c_cd<<c_cb<<f1;
 
-                get_ft4_bitmetrics(cd,bitmetrics_,badsync,s4_,imetric);
-                //qDebug()<<badsync<<f1;
+                get_ft4_bitmetrics(cd,bitmetrics_,badsync,s4_,imetric,8);
                 if (badsync) continue;
-                //hbits=0 //hbits[206]  //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
-                //where(bmeta>=0) hbits=1;
-                for (int x = 0; x < 2*NN; ++x)
-                {
-                    if (bitmetrics_[0][x]>=0.0) hbits[x]=1;
-                    else hbits[x]=0;
-                }
 
-                bool ms1[8] = {0,0,0,1,1,0,1,1};//count(hbits(  1:  8)==(/0,0,0,1,1,0,1,1/))
-                int ns1=count_eq_bits(hbits,0,  ms1,8);
-                bool ms2[8] = {0,1,0,0,1,1,1,0};//count(hbits( 67: 74)==(/0,1,0,0,1,1,1,0/))
-                int ns2=count_eq_bits(hbits,66, ms2,8);
-                bool ms3[8] = {1,1,1,0,0,1,0,0};//count(hbits(133:140)==(/1,1,1,0,0,1,0,0/))
-                int ns3=count_eq_bits(hbits,132,ms3,8);
-                bool ms4[8] = {1,0,1,1,0,0,0,1};//count(hbits(199:206)==(/1,0,1,1,0,0,0,1/))
-                int ns4=count_eq_bits(hbits,198,ms4,8);
-                int nsync_qual=ns1+ns2+ns3+ns4;
-                //qDebug()<<"nsync_qual="<<nsync_qual<<ns1<<ns2<<ns3<<ns4<<f1;
-                if (nsync_qual<20) continue;//cycle
+                int nsync_qual = pomFt.SyncQualFt2_4(bitmetrics_[0]);
+                if (nsync_qual<20) continue;
 
-                if (ibest>0 && ibest<NDMAX-1)
-                {
-                    sync4d(cd2,ibest-1,ctwk2_ft4_[idfbest+20],1,sm1_sub);//sync2d(cd2,ibest-1,ctwk2(:,idfbest),1,sm1_sub);
-                    sync4d(cd2,ibest+1,ctwk2_ft4_[idfbest+20],1,sp1_sub);//sync2d(cd2,ibest+1,ctwk2(:,idfbest),1,sp1_sub);
-                    den_sub = sm1_sub - 2.0*smax + sp1_sub;
-                    if (fabs(den_sub) > 1.0e-6) xibest = (double)ibest + 0.5*(sm1_sub - sp1_sub)/den_sub;
-                    else xibest = (double)ibest;
-                }
-                else xibest = (double)ibest;
+                xibest = get_xibest(cd2,ibest,idfbest,smax);
 
-                double scalefac=2.83;  //llr[174]; =2*ND
+                /*double scalefac=2.83;  //llr[174]; =2*ND
                 for (int x = 0; x < 58; ++x)
                 {
-                    llra[x]=bitmetrics_[0][x+8];
-                    llra[x+58]=bitmetrics_[0][x+74];
-                    llra[x+116]=bitmetrics_[0][x+140];
-                    llrb[x]=bitmetrics_[1][x+8];
-                    llrb[x+58]=bitmetrics_[1][x+74];
-                    llrb[x+116]=bitmetrics_[1][x+140];
-                    llrc[x]=bitmetrics_[2][x+8];
-                    llrc[x+58]=bitmetrics_[2][x+74];
-                    llrc[x+116]=bitmetrics_[2][x+140];
-                    llrd[x]=bitmetrics_[3][x+8];
-                    llrd[x+58]=bitmetrics_[3][x+74];
-                    llrd[x+116]=bitmetrics_[3][x+140];
-                    llre[x]=bitmetrics_[4][x+8];
-                    llre[x+58]=bitmetrics_[4][x+74];
-                    llre[x+116]=bitmetrics_[4][x+140];
-                }
+                    llra[x]=bitmetrics_[0][x+8]*scalefac;
+                    llra[x+58]=bitmetrics_[0][x+74]*scalefac;
+                    llra[x+116]=bitmetrics_[0][x+140]*scalefac;
+                    llrb[x]=bitmetrics_[1][x+8]*scalefac;
+                    llrb[x+58]=bitmetrics_[1][x+74]*scalefac;
+                    llrb[x+116]=bitmetrics_[1][x+140]*scalefac;
+                    llrc[x]=bitmetrics_[2][x+8]*scalefac;
+                    llrc[x+58]=bitmetrics_[2][x+74]*scalefac;
+                    llrc[x+116]=bitmetrics_[2][x+140]*scalefac;
+                    llrd[x]=bitmetrics_[3][x+8]*scalefac;
+                    llrd[x+58]=bitmetrics_[3][x+74]*scalefac;
+                    llrd[x+116]=bitmetrics_[3][x+140]*scalefac;
+                    llre[x]=bitmetrics_[4][x+8]*scalefac;
+                    llre[x+58]=bitmetrics_[4][x+74]*scalefac;
+                    llre[x+116]=bitmetrics_[4][x+140]*scalefac;
+                }*/
+                pomFt.SetLlrFt2_4(llra,llrb,llrc,llrd,llre,bitmetrics_,0);
                 double maxval_llra_abs = 0.0;
                 for (int x = 0; x < 2*ND; ++x)//llr[174]; =2*ND
                 {
-                    llra[x]=scalefac*llra[x];
-                    llrb[x]=scalefac*llrb[x];
-                    llrc[x]=scalefac*llrc[x];
-                    llrd[x]=scalefac*llrd[x];
-                    llre[x]=scalefac*llre[x];
                     double llra_abs = fabs(llra[x]);
                     if (llra_abs>maxval_llra_abs) maxval_llra_abs=llra_abs;
                 }
                 double apmag = maxval_llra_abs*1.1;//apmag=maxval(abs(llra))*1.1
-
                 /*int npasses;
                 if (lapon)
                 {
@@ -1912,7 +1726,7 @@ c10:
                     }
                     double napwid=80.0; //2.39 old double napwid=60.0;
                     if (ipass > 5)
-                    { 
+                    {
                         //for (int z = 0; z < 2*ND; ++z) llr_ap[z]=llrc[z]; //2.39 old llrd[z]=llra[z];
                         //iaptype=naptypes(nQSOProgress,ipass-3)
                         iaptype=naptypes_4[nQSOProgress][ipass-(5+1)];// v1 4+1
@@ -1951,8 +1765,7 @@ c10:
                     for (int z = 0; z < 174; ++z)
                     {
                         cw[z]=0;
-                        if (z<120)
-                            message91[z]=0;
+                        if (z<120) message91[z]=0;
                     }
                     double dmin=0.0;
 
@@ -2007,7 +1820,7 @@ c10:
                                 break;
                             }
                         }
-                        if (message.count()<1) ldupe=true;//2.76.6
+                        if (message.size()<1) ldupe=true;//2.76.6
                         if (ldupe) break;// inportent for subtract
 
                         decodes[ndecodes]=message;
@@ -2023,7 +1836,7 @@ c10:
                         float xdt=(float)xibest/666.67 - 0.5;
                         float qual=1.0-((float)nharderror+(float)dmin)/60.0;
                         if (qual<0.001) qual=0.0;//no show -0.0
-                        
+
                         PrintMsg(s_time4,nsnr,xdt,f1,message,iaptype,qual,have_dec,f_only_one_color,true);
                         break;//exit
                     }
@@ -2047,7 +1860,7 @@ c10:
             int i2=message.indexOf(" ",i1+1);
             QString call_1=message.mid(0,i1);
             QString call_2=message.mid(i1+1,i2-i1-1);
-            QString grid4 =message.mid(i2+1,4); //qDebug()<<i1<<i2+1<<i2+1+4<<message.count()<<message;
+            QString grid4 =message.mid(i2+1,4); //qDebug()<<i1<<i2+1<<i2+1+4<<message.size()<<message;
             //if(grid4.eq.'RR73' .or. index(grid4,'+').gt.0 .or. index(grid4,'-').gt.0) grid4='    '
             if (grid4=="RR73" || grid4.indexOf("+")>-1 || grid4.indexOf("-")>-1) grid4="    ";
             double xdt=dt0[0][jseqr][i];
@@ -2075,18 +1888,17 @@ c10:
                 }
                 if (!ldupe)
                 {
-                	/*decodes[ndecodes]=message;
-            		if (ndecodes < (maxcand-1)) ndecodes++;
-            		int i3=0; int n3=0; int i4tone[120];
-            		for (int i = 0; i < 78; ++i) c77[i]=0;            		
-            		TGenFt4->pack77(message,i3,n3,c77);
-            		TGenFt4->make_c77_i4tone(c77,i4tone);
-            		subtractft4(dd,i4tone,f1,(xdt+0.5));*/
+                    /*decodes[ndecodes]=message;
+                    if (ndecodes < (maxcand-1)) ndecodes++;
+                    int i3=0; int n3=0; int i4tone[120];
+                    for (int i = 0; i < 78; ++i) c77[i]=0;            		
+                    TGenFt4->pack77(message,i3,n3,c77);
+                    TGenFt4->make_c77_i4tone(c77,i4tone);
+                    subtractft4(dd,i4tone,f1,(xdt+0.5));*/
                     int nsnr=(int)xsnr;
                     bool fshow = true;
-                    float qual=1.0-((float)nharderrors+(float)dmin)/60.0;
+                    float qual=1.0-((float)nharderrors+(float)dmin)/130.0; //qDebug()<<"----->AP7="<<message<<qual<<dmin<<nharderrors;
                     if (nfa1>f1 || nfb1<f1 || (!s_lapon4 && qual<0.2) || (s_lapon4 && qual<0.02)) fshow = false;
-                    //qDebug()<<"         DEC AP7===="<<xdt<<f1<<message<<dmin<<nharderrors<<qual<<fshow;
                     PrintMsg(s_time4,nsnr,xdt,f1,message,7,qual,have_dec,f_only_one_color,fshow);
                 }   //if (ldupe) qDebug()<<"            DUPE DEC AP7===="<<xdt<<f1<<message<<ldupe;
             }

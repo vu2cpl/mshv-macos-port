@@ -248,7 +248,7 @@ int ListA::FindCallOrBaseCallRow(QString c)
     {
         QString call = model.item(i, 0)->text();
         QStringList	calls = call.split("/");
-        for (int j = 0; j < calls.count(); ++j)
+        for (int j = 0; j < calls.size(); ++j)
         {
             if (c==calls.at(j))
             {
@@ -290,7 +290,7 @@ void ListA::DeleteSel()
         //q_Sort( rows );
         std::sort(rows.begin(),rows.end());
         int prev = -1;
-        for ( int i = rows.count() - 1; i >= 0; i -= 1 )
+        for ( int i = rows.size() - 1; i >= 0; i -= 1 )
         {
             int current = rows[i];
             if ( current != prev )
@@ -730,8 +730,8 @@ MultiAnswerModW::MultiAnswerModW(bool f,QWidget * parent )
     connect(pb_clr_now, SIGNAL(clicked(bool)), this, SLOT(ClrNow()));
     connect(LsQueue, SIGNAL(ListCountChange(int)), this, SLOT(LQueueCountChange(int)));
     connect(LsNow, SIGNAL(ListCountChange(int)), this, SLOT(LNowCountChange(int)));
-    connect(Cbcqtype, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbCQChanged(QString)));
-    connect(CbcqtypeSF, SIGNAL(currentIndexChanged(QString)), this, SLOT(CbCQChanged(QString)));
+    connect(Cbcqtype, SIGNAL(currentTextChanged(QString)), this, SLOT(CbCQChanged(QString)));
+    connect(CbcqtypeSF, SIGNAL(currentTextChanged(QString)), this, SLOT(CbCQChanged(QString)));
     connect(LsQueue, SIGNAL(EmitClear_List()), this, SLOT(ClrQueue()));
     connect(LsNow, SIGNAL(EmitClear_List()), this, SLOT(ClrNow()));
     connect(SBslots, SIGNAL(valueChanged(int)), this, SLOT(SBslotsValueChanged(int)));
@@ -781,7 +781,7 @@ void MultiAnswerModW::SetReriodTime(float d)
 void MultiAnswerModW::SetSettings(QString s)
 {
     QStringList ls = s.split("#");
-    if (ls.count()<12) return;  //ls<<"0"<<"1"<<"1"<<"0"; //not possyble -> support for old ver
+    if (ls.size()<12) return;  //ls<<"0"<<"1"<<"1"<<"0"; //not possyble -> support for old ver
     SBqueueLimit->setValue(ls.at(0).toInt());
     SBslots->setValue(ls.at(1).toInt());
     SBmaxTP->setValue(ls.at(2).toInt());
@@ -844,9 +844,9 @@ bool MultiAnswerModW::FormatTxIfSlash6CharCall(QString &s,int tx_id,bool &f_pfx_
         bool call_0 = false;
         bool call_1 = false;
         bool fpfx   = false;
-        QStringList l_s = s.split("/"); //qDebug()<<l_my.count();
-        int cls0 = l_s.at(0).count();
-        int cls1 = l_s.at(1).count();
+        QStringList l_s = s.split("/"); //qDebug()<<l_my.size();
+        int cls0 = l_s.at(0).size();
+        int cls1 = l_s.at(1).size();
         if (cls0>6) cls0 = 6;
         if (cls1>6) cls1 = 6;
 
@@ -891,7 +891,7 @@ bool MultiAnswerModW::FormatTxIfSlash6CharCall(QString &s,int tx_id,bool &f_pfx_
     }
     else
     {
-        int cs = s.count();
+        int cs = s.size();
         if (cs>6) cs = 6;
         s = s.mid(0,cs);
     } //qDebug()<<s;
@@ -900,18 +900,18 @@ bool MultiAnswerModW::FormatTxIfSlash6CharCall(QString &s,int tx_id,bool &f_pfx_
 }
 QString MultiAnswerModW::FindBase6CharCallRemAllSlash(QString str)// nay be need flag only 6
 {
-    int cres = str.count();
+    int cres = str.size();
     if (cres>6) cres = 6;
     QString res = str.mid(0,cres);
     if (str.contains("/"))
     {
         QStringList list_str = str.split("/");
-        int cls0 = list_str.at(0).count();
-        int cls1 = list_str.at(1).count();
+        int cls0 = list_str.at(0).size();
+        int cls1 = list_str.at(1).size();
         if (cls0>6) cls0 = 6;
         if (cls1>6) cls1 = 6;
 
-        if (list_str.count() >= 3) res = list_str.at(1).mid(0,cls1); //2.00//more then 2 shlashes SP9/LZ2HV/QRP
+        if (list_str.size() >= 3) res = list_str.at(1).mid(0,cls1); //2.00//more then 2 shlashes SP9/LZ2HV/QRP
         else
         {// only 2 count
             bool call_0 = false;
@@ -938,7 +938,7 @@ QString MultiAnswerModW::FindBaseFullCallRemAllSlash(QString str)
     {
         QStringList list_str = str.split("/");
 
-        if (list_str.count() >= 3) //more then 2 shlashes SP9/LZ2HV/QRP
+        if (list_str.size() >= 3) //more then 2 shlashes SP9/LZ2HV/QRP
             res = list_str.at(1);
         else
         {// only 2 count
@@ -987,7 +987,7 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
     //??? We're in RTTY contest and have "nextCall" queued up: send a "TU; ..." message
     QString str0 = str+"xxxx";
     if (str0.mid(0,4)=="TU; ") str.remove("TU; ");
-    int cst0 = str0.count(); //bool tu0 = false;
+    int cst0 = str0.size(); //bool tu0 = false;
     if (cst0>6)
     {
         if (str0.mid(cst0-7,3)==" TU") str.remove(cst0-7,3);//2.76.5 str.remove(" TU");
@@ -1001,7 +1001,7 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
     int pos_loc_call_as_grig = 100; //2.13 exeprion call_as_grig PA70, PA70X, PA70XX
 
     QStringList ls_text = str.split(" ");
-    for (int i = ls_text.count()-1; i>=0; --i)
+    for (int i = ls_text.size()-1; i>=0; --i)
     {
         //"TA2NC RR73 SP9HWY <...> +00"
         //<...> LZ33MM +00              v2 exception
@@ -1024,7 +1024,7 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
             if (!hisCall_inmsg.isEmpty())
             {   //my be all is digits
                 bool all_dig = true;
-                for (int j = 0; j < hisCall_inmsg.count(); ++j)
+                for (int j = 0; j < hisCall_inmsg.size(); ++j)
                 {
                     if (hisCall_inmsg.at(j).isLetter())
                     {
@@ -1034,19 +1034,19 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
                 }
                 if (all_dig)// all is digits
                 {
-                    int rptsn = hisCall_inmsg.toInt(); //qDebug()<<hisCall_inmsg<<hisCall_inmsg.count()<<rptsn;
+                    int rptsn = hisCall_inmsg.toInt(); //qDebug()<<hisCall_inmsg<<hisCall_inmsg.size()<<rptsn;
                     if (rptsn>=520001 && rptsn<=592047)//new ->2047  sn_inmsg.isEmpty() &&
                     {
                         rpt_inmsg = hisCall_inmsg.mid(0,2);
                         sn_inmsg = hisCall_inmsg.mid(2,4);//2.39 old EU VHF -> hisCall_inmsg = hisCallFromLe;
                         hisCall_inmsg = "";//2.39 new EU VHF
                     }
-                    else if (rptsn>=1000 && rptsn<=7999)//1000-4095  RU DX SN     hisCall_inmsg.count() == 4 &&
+                    else if (rptsn>=1000 && rptsn<=7999)//1000-4095  RU DX SN     hisCall_inmsg.size() == 4 &&
                     {
                         sn_inmsg = hisCall_inmsg;
                         hisCall_inmsg = "";
                     }
-                    else if (rptsn>=529 && rptsn<=599)//hisCall_inmsg.count() == 3 &&
+                    else if (rptsn>=529 && rptsn<=599)//hisCall_inmsg.size() == 3 &&
                     {
                         rpt_inmsg = hisCall_inmsg;
                         hisCall_inmsg = "";
@@ -1059,10 +1059,10 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
                 }
                 else//2.01 exception no call frm to 10A-32A ARRL Field Day category
                 {
-                    if (hisCall_inmsg.count() == 3)//10A-32F  t1>="A" and t1<="F"
+                    if (hisCall_inmsg.size() == 3)//10A-32F  t1>="A" and t1<="F"
                     {
                         int t1 = (int)hisCall_inmsg.at(2).toLatin1();
-                        int dg = hisCall_inmsg.midRef(0,2).toInt();
+                        int dg = hisCall_inmsg.mid(0,2).toInt();
                         if (t1>=(int)'A' && t1<=(int)'F' && dg>=10 && dg<=32)//no need 01a-nocall -> && hisCall_inmsg.mid(0,2).toInt()>0
                         {
                             arrl_exch_imsg = hisCall_inmsg;
@@ -1098,7 +1098,7 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
                     hisCall_inmsg = "";
                 }
             }////////////////////end new MSK144MS //////////////////
-            /*if (ls_text.count()==3 && i==2 && !hisCall_inmsg.isEmpty())//2.71 LZ2HV 4UNR KN23, CQ 095 4UNR
+            /*if (ls_text.size()==3 && i==2 && !hisCall_inmsg.isEmpty())//2.71 LZ2HV 4UNR KN23, CQ 095 4UNR
             {
             	his_call_23 = hisCall_inmsg;
             	hisCall_inmsg="";            
@@ -1111,14 +1111,14 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
             if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && i>0) is_fox_msg_for_me_as2call_ft8 = true;//ft8 ft4 + fox exeption my call no first 1.69
         }
         else if (cont_r_inmsg.isEmpty() && ls_text.at(i)=="R") cont_r_inmsg = ls_text.at(i);//msk144 ft8 contest mode
-        else if (/*i>1 && i<4 && */ls_text.at(i).count()==2)//ARRL Field Day category 1A-9F  t1>="A" and t1<="F"
+        else if (/*i>1 && i<4 && */ls_text.at(i).size()==2)//ARRL Field Day category 1A-9F  t1>="A" and t1<="F"
         {
             QString s0 = ls_text.at(i);
             int t1 = (int)s0.at(1).toLatin1();
-            int dg = s0.midRef(0,1).toInt();
+            int dg = s0.mid(0,1).toInt();
             if (t1>=(int)'A' && t1<=(int)'F' && dg>=1 && dg<=9) arrl_exch_imsg = s0;//(int)s0.at(0).toLatin1()>0
         }
-        else if (ls_text.at(i).count()==4)//RU DX SN 0001-0999
+        else if (ls_text.at(i).size()==4)//RU DX SN 0001-0999
         {
             int rptsn = ls_text.at(i).toInt();
             if (rptsn>=1 && rptsn<=999) sn_inmsg = ls_text.at(i);
@@ -1143,7 +1143,7 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
            hisLoc_inmsg = "";
        }
        else*/
-    if (pos_loc_call_as_grig==3 && ls_text.count()==5)//2.75
+    if (pos_loc_call_as_grig==3 && ls_text.size()==5)//2.75
     {   //SMsg->"KK2HV RR73; LZ2HV <RP79GD> +06", LZ2HV <...> R 589 NY", <...> LZ2HV R 589 0001", WA9XYZ KA1ABC R 16A EMA
         //<RP9DD> <RP79GD> R 590057 KN23SF, <RP9DD> <RP79GD> 590057 KN23SF
         if (FindBaseFullCallRemAllSlash(hisCall_inmsg)==s_my_base_call)
@@ -1181,15 +1181,15 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
     //end 1.73 exeption DE SP9HWY/QRP R-09 and DE SP9HWY/QRP 73
 
     //qDebug()<<"1111="<<rpt_inmsg<<str<<myCall_inmsg<<hisCall_inmsg;
-    QString trpt = ls_text.at(ls_text.count()-1); //2.71 LZ2HV 4UNR kn23, CQ 095 4UNR
+    QString trpt = ls_text.at(ls_text.size()-1); //2.71 LZ2HV 4UNR kn23, CQ 095 4UNR
     //old if (hisLoc_inmsg.isEmpty() && trpt!=hisCall_inmsg && trpt!=myCall_inmsg && !some_digits/* && his_call_23.isEmpty()*/)//1.70 for slash only calls
     if (hisLoc_inmsg.isEmpty() && rr73_inmsg.isEmpty() && trpt!=hisCall_inmsg && trpt!=myCall_inmsg && !some_digits)//2.75
     {   //rpt= +12,-12,R+12,R-12,R26,26,73,RRR,599,59
         bool arrl_sec = false;
-        if (trpt!="RRR" && trpt!="73" && trpt.count()>1 && trpt.count()<4)
+        if (trpt!="RRR" && trpt!="73" && trpt.size()>1 && trpt.size()<4)
         {
             arrl_sec = true;
-            for (int j = 0; j < trpt.count(); ++j)
+            for (int j = 0; j < trpt.size(); ++j)
             {
                 if (trpt.at(j).isDigit())
                 {
@@ -1210,13 +1210,13 @@ void MultiAnswerModW::DetectTextInMsg(QString str, QString &hisCall_inmsg,QStrin
     {	//"TA2NC RR73 SP9HWY <...> +00", <...> LZ2HV +00, LZ33MM <...> +00   v2 exception
         if (is_fox_msg_for_me_as2call_ft8)
         {
-            rpt_inmsg = ls_text.at(ls_text.count()-1);
+            rpt_inmsg = ls_text.at(ls_text.size()-1);
             rr73_inmsg = "";//RR73 not for me
         }
         if (hisCall_inmsg=="...") hisCall_inmsg="";//1.69 big exeption for fox msg
     }
     //2.75 "LZ2HV/B KN23" "W0A/B KN23"
-    if (ls_text.count() == 2/*&& THvQthLoc.isValidCallsign(ls_text.at(0))*/)
+    if (ls_text.size() == 2/*&& THvQthLoc.isValidCallsign(ls_text.at(0))*/)
     {
         int idx = ls_text.at(0).indexOf("/B");
         if (idx>2 && THvQthLoc.isValidLocator(hisCall_inmsg))
@@ -1284,26 +1284,32 @@ QString MultiAnswerModW::CalcDistance(QString h, bool fkmmi)
     else dist = QString("%1").arg(THvQthLoc.getDistanceMilles(dlong1,dlat1,dlong2,dlat2));//2.70 no need for sorting ->' '
     return dist;
 }
-bool MultiAnswerModW::isStandardCall(QString w)//,bool nobc
+bool MultiAnswerModW::isStandardCall(QString w0)//,bool nobc
 {
-    //static QRegularExpression standard_call_re {
-    //  R"(
-    //      ^\s*				# optional leading spaces
-    //      ( [A-Z]{0,2} | [A-Z][0-9] | [0-9][A-Z] )  # part 1
-    //      ( [0-9][A-Z]{0,3} )                       # part 2
-    //      (/R | /P)?			# optional suffix
-    //      \s*$				# optional trailing spaces
-    //  )", QRegularExpression::CaseInsensitiveOption | QRegularExpression::ExtendedPatternSyntaxOption};
-    //return standard_call_re.match (w).hasMatch ();
-    QRegExp rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
-    rx.setCaseSensitivity(Qt::CaseInsensitive);
-    bool res0 = rx.exactMatch(w); //qDebug()<<w<<res0;
+    /*QRegularExpression rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
+    rx.setPatternOptions(QRegularExpression::CaseInsensitiveOption);//setCaseSensitivity(Qt::CaseInsensitive);
+    bool res0 = rx.match(w0).hasMatch();//bool res0 = rx.exactMatch(w); //qDebug()<<w<<res0;    
     if (id_mshf==2 && !res0)//2.76.2    && !nobc
-    {
-        QString bc = FindBaseFullCallRemAllSlash(w);
-        res0 = rx.exactMatch(bc);
+    { 
+        QString bc = FindBaseFullCallRemAllSlash(w0);
+        res0 = rx.match(bc).hasMatch();//res0 = rx.exactMatch(bc);
     } //printf(" id_mshf= %d Call= %s isStd= %s\n",id_mshf,qPrintable(w),res0 ? "true" : "false");
-    return res0; //return pomAll.isStandardCall(w);
+    return res0; //return pomAll.isStandardCall(w);*/
+    static bool s_res = true;
+	static QString ws = "_NO_CALL_";
+	if (w0.isEmpty()) return false;
+	if (w0=="CQ") return false; 
+	if (ws==w0) return s_res;
+	ws = w0;
+    QRegularExpression rx("^\\s*([A-Z]{0,2}|[A-Z][0-9]|[0-9][A-Z])([0-9][A-Z]{0,3})(/R|/P)?\\s*$");
+    rx.setPatternOptions(QRegularExpression::CaseInsensitiveOption);
+    s_res = rx.match(w0).hasMatch();
+    if (id_mshf==2 && !s_res)//2.76.2    && !nobc  
+    {
+        QString bc = FindBaseFullCallRemAllSlash(w0);
+        s_res = rx.match(bc).hasMatch();
+    } //qDebug()<<w0<<s_res;
+    return s_res;
 }
 void MultiAnswerModW::isStandardCalls(QString c1,QString c2,bool &fc1,bool &fc2,uint8_t &noQSO)
 {
@@ -1314,8 +1320,8 @@ void MultiAnswerModW::isStandardCalls(QString c1,QString c2,bool &fc1,bool &fc2,
     {
         if (id_mshf!=2)
         {
-            int c1c = c1.count();
-            int c2c = c2.count();
+            int c1c = c1.size();
+            int c2c = c2.size();
             QString c1end = c1.mid(c1c-2,2);
             QString c2end = c2.mid(c2c-2,2);
             if (fc1 && fc2)// lz2hv/r  (lz2020hv lz2hv/p)
@@ -1598,7 +1604,7 @@ QString MultiAnswerModW::DecodeMacros(int row, QString id)//row from listNow id 
     {
         QStringList l0 = str_out.split('#');
         str_out.clear();
-        for (int i = 0; i < l0.count(); ++i)//IN = "K3TT RR73; K7TT <LZ2HV> -04#K8TT LZ2HV RR73"
+        for (int i = 0; i < l0.size(); ++i)//IN = "K3TT RR73; K7TT <LZ2HV> -04#K8TT LZ2HV RR73"
         {
             QString s0 = l0.at(i);//IN = "K1TT/P RR73; K6TT/R <SV2/LZ2HV> +14"
             if (s0.indexOf("RR73;")<0)
@@ -1611,7 +1617,7 @@ QString MultiAnswerModW::DecodeMacros(int row, QString id)//row from listNow id 
                 if (s0.indexOf('/')>-1)//K8TT/P LZ2HV RR73, K8TT/R LZ2HV RR73, <K8TT/QRP> LZ2HV RR73
                 {
                     QStringList l = s0.split(' ');
-                    if (l.count()>1)
+                    if (l.size()>1)
                     {
                         s0.replace(l.at(0),FindBaseFullCallRemAllSlash(l.at(0)));
                         s0.replace(l.at(1),FindBaseFullCallRemAllSlash(l.at(1)));
@@ -1619,7 +1625,7 @@ QString MultiAnswerModW::DecodeMacros(int row, QString id)//row from listNow id 
                 }
             }
             str_out.append(s0);
-            if (i<l0.count()-1) str_out.append("#");
+            if (i<l0.size()-1) str_out.append("#");
         }
     } //qDebug()<<"OUT="<<str_out; qDebug()<<"--------------------------";
     //qDebug()<<"c_rpt="<<c_sf_rpt<<"c_r73="<<c_sf_r73<<his_call<<tx_id<<str_out;
@@ -1696,7 +1702,7 @@ void MultiAnswerModW::gen_msg()
     {
         //qDebug()<<"Msg="<<current_msg<<"Count="<<current_msg.count("#")+1;//2.59 +ft4 f_tx_rx &&
         if ((s_mode==11 || s_mode==13 || s_mode==18 || allq65) && f_auto_on && SBslots->valueS()==1) emit MamEmitMessage(current_msg,false,true,true);
-        else emit MamEmitMessage(current_msg,false,false,true); //qDebug()<<"Msg="<<current_msg.count();
+        else emit MamEmitMessage(current_msg,false,false,true); //qDebug()<<"Msg="<<current_msg.size();
     }
 }
 void MultiAnswerModW::SetSFMATxAll()//2.76sf
@@ -1730,7 +1736,7 @@ void MultiAnswerModW::SetSFMATxAll()//2.76sf
     s.append("#"+QString("%1").arg(SBslots->valueS()));//for mamdx no TX OTP if slots is full
 
     if (s0==s) return;
-    s0=s; //qDebug()<<s0.split("#")<<s0.split("#").count()<<"MADX Slots Limit="<<s0.split("#").at(6);
+    s0=s; //qDebug()<<s0.split("#")<<s0.split("#").size()<<"MADX Slots Limit="<<s0.split("#").at(6);
     s.append("#0#0");//protect
     emit EmitSFMATxAll(s);
 }
@@ -1825,7 +1831,6 @@ void MultiAnswerModW::SetBackupDB(QString call,QString txr,QString rxr,QString g
         backup_db_pos_write++;
         if (backup_db_pos_write > (MAXB_DB-1)) backup_db_pos_write = 0;
     }
-
     /*for (int i = 0; i<backup_db_pos_write; ++i)
     {
         QString sss;
@@ -2058,7 +2063,12 @@ void MultiAnswerModW::RefreshLRestrict_pub(bool f)
                               "MSHV will not operate on more than one slot\n"
                               "in the standard FT8 and FT4 HF sub-bands."));
             msgBox.setStandardButtons(QMessageBox::Ok);
-            msgBox.button(QMessageBox::Ok)->animateClick(8000);//after 15sec auto close
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0) 
+			//msgBox.button(QMessageBox::Ok)->animateClick();//???
+			if (QAbstractButton *okBtn = msgBox.button(QMessageBox::Ok)) QTimer::singleShot(8000, okBtn, &QAbstractButton::click);
+#else       
+        	msgBox.button(QMessageBox::Ok)->animateClick(8000);//after 15sec auto close
+#endif                         
             msgBox.button(QMessageBox::Ok)->setFixedWidth(85);
             msgBox.exec();
         }
@@ -2266,21 +2276,21 @@ QString MultiAnswerModW::RemWSpacesInsideAndBegEnd(QString str)
     QString s;
     //int msg_count = 0;
     //RemWSpacesInside
-    for (int i = 0; i<str.count(); i++) str.replace("  "," ");
+    for (int i = 0; i<str.size(); i++) str.replace("  "," ");
     //RemBegEndWSpaces //2.64 stop
-    /*for (msg_count = str.count()-1; msg_count>=0; msg_count--)
+    /*for (msg_count = str.size()-1; msg_count>=0; msg_count--)
     {
         if (str.at(msg_count)!=' ')
             break;
     }
     s = str.mid(0,msg_count+1);
     msg_count = 0;
-    for (msg_count = 0; msg_count<s.count(); msg_count++)
+    for (msg_count = 0; msg_count<s.size(); msg_count++)
     {
         if (s.at(msg_count)!=' ')
             break;
     }
-    s = s.mid(msg_count,(s.count()-msg_count));*/
+    s = s.mid(msg_count,(s.size()-msg_count));*/
     s = str.trimmed();
     return s;
 }
@@ -2288,7 +2298,7 @@ QString MultiAnswerModW::RemWSpacesInsideAndBegEnd(QString str)
 {
     QStringList	msg = s.split(" ");
     bool loc_once = false;
-    for (int i = msg.count()-1; i >= 0; --i)
+    for (int i = msg.size()-1; i >= 0; --i)
     {
         if (!loc_once && THvQthLoc.isValidLocator(msg.at(i)))
         {
@@ -2322,7 +2332,12 @@ void MultiAnswerModW::SetTxRxMsg(bool f)
     {
         gen_in_tx_time = "1";//1 tx 0 rx
         bool is_change = false;
-        unsigned int ttry_now = QDateTime::currentDateTimeUtc().toTime_t();
+        //unsigned int ttry_now = QDateTime::currentDateTimeUtc().toTime_t();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    	unsigned int ttry_now = QDateTime::currentDateTimeUtc().toSecsSinceEpoch();
+#else
+    	unsigned int ttry_now = QDateTime::currentDateTimeUtc().toTime_t();
+#endif        
         for (int i = LsNow->GetRowCount()-1; i >=0; --i)
         {
             unsigned int ttry = LsNow->model.item(i,8)->text().toUInt();
@@ -2495,7 +2510,12 @@ void MultiAnswerModW::RefreshLists(int c_plus)
                 QString t=utc_t.toString("hh:mm");
                 ls.replace(6,d+" "+t);
             }
-            QString ttry = QString("%1").arg(utc_t.toTime_t());//moze +15s
+            //QString ttry = QString("%1").arg(utc_t.toTime_t());//moze +15s
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    		QString ttry = QString("%1").arg(utc_t.toSecsSinceEpoch());
+#else
+    		QString ttry = QString("%1").arg(utc_t.toTime_t());
+#endif            
             ls.replace(8,ttry);  //qDebug()<<"ls.replace(8,ttry);"<<ttry;
 
             LsNow->InsertItem_hv(ls);
@@ -2675,13 +2695,13 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
         if (f_double_click && s_co_id==0 && f_multi_answer_mod_std && SBslots->valueS()==1 && !allq65) //2.71
         {
             QStringList lstr = str.split(" ");
-            if (lstr.count() > 2) //CQ 236 LZ2HV
+            if (lstr.size() > 2) //CQ 236 LZ2HV
             {
                 QString s = lstr.at(1);
-                if (s.count()<4 && lstr.at(0)=="CQ") //only kHz 236
+                if (s.size()<4 && lstr.at(0)=="CQ") //only kHz 236
                 {
                     bool alldig = true;
-                    for (int j = 0; j < s.count(); ++j)
+                    for (int j = 0; j < s.size(); ++j)
                     {
                         if (s.at(j).isLetter())
                         {
@@ -2707,35 +2727,43 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
             }
             else if (rpt_inmsg.isEmpty() && (!hisLoc_inmsg.isEmpty() || !arrl_exch_imsg.isEmpty()))//1.84 down my be for later
             {//msg=0 KN23
-                if (!cont_r_inmsg.isEmpty())  //msk144 ft8 c mode
-                    id_rpt = "3";
+                if (!cont_r_inmsg.isEmpty()) id_rpt = "3";//msk144 ft8 c mode                    
                 else
                 {
                     if (f_multi_answer_mod_std && (s_co_type==2 || s_co_type==4)) id_rpt = "2";//msk144 ft8
                     else id_rpt = "1";
                 }
                 block_rpt_all = false;
+                /*if (s_co_type==2 || s_co_type==4)//2.76.8 na vhv and arrl filed day cont
+                {
+                    ((hisBaseCall_inmsg != s_last_bccall_tolog_excp) || cont_r_inmsg.isEmpty()) block_rpt_all = false;                        	
+                }                       	
+                else block_rpt_all = false;*/
             }
-            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() && rpt_inmsg!="73")
+            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)!='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() && rpt_inmsg!="73")
             {//msg=1 +00
                 if (!cont_r_inmsg.isEmpty()) id_rpt = "3";
                 else id_rpt = "2";
                 rpt_inmsg = format_rpt_ma(rpt_inmsg);
                 block_rpt_all = false;
+                /*if (s_co_type==3 || s_co_type==5)//2.76.8 na vhv and arrl filed day cont
+                {
+                    ((hisBaseCall_inmsg != s_last_bccall_tolog_excp) || cont_r_inmsg.isEmpty()) block_rpt_all = false;                        	
+                }                       	
+                else block_rpt_all = false;*/                
             }
-            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit())
+            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit())
             {//msg=2 R+00
                 id_rpt = "3";
                 rpt_inmsg.remove("R");
                 rpt_inmsg = format_rpt_ma(rpt_inmsg);
-
                 //if(f_multi_answer_mod_std && s_id_con>0)
                 block_rpt_all = false;// i ot tx2=1 i ot tx3=2 se gubi lokatora pri std taka 4e puskaj gi
                 //else
                 //block_rpt_all = true;
             }
-            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.count()-1).isDigit() &&
-                     rpt_inmsg.at(rpt_inmsg.count()-1)=='R')
+            else if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && !rpt_inmsg.at(rpt_inmsg.size()-1).isDigit() &&
+                     rpt_inmsg.at(rpt_inmsg.size()-1)=='R')
             {//msg=3 RRR
                 id_rpt = "3";
                 block_rpt_all = true;
@@ -2753,7 +2781,7 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
             if (s_start_qso_from_tx2 && s_co_type!=3) id_rpt = "1";//2.31 no in eu vhf
             else id_rpt = "0";
             block_rpt_all = false;
-            if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.count()-1).isDigit())
+            if (!rpt_inmsg.isEmpty() && rpt_inmsg.at(0)=='R' && rpt_inmsg.at(rpt_inmsg.size()-1).isDigit())
                 rpt_inmsg.remove("R");
         }
         else return;
@@ -2823,19 +2851,32 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
         //if (id_rpt == "9" || id_rpt == "0" || id_rpt == "1")//2.22  1.80 no update MyTxRptForHim
         if (id_rpt == "0" || id_rpt == "1" || id_rpt == "2")//2.22  1.80 no update MyTxRptForHim
         {
-            /*if (f_multi_answer_mod_std && (s_co_type==3 || s_co_type==5))
-                tx_rpt = FormatRPTtoRST(tx_rpt);*/
+            //if (f_multi_answer_mod_std && (s_co_type==3 || s_co_type==5)) tx_rpt = FormatRPTtoRST(tx_rpt);                
             if (f_multi_answer_mod_std) tx_rpt = TryFormatRPTtoRST(tx_rpt); //2.59
             tx_rpt = format_rpt_ma(tx_rpt);
         }
-        else tx_rpt = "";
-        //qDebug()<<"2="<<hisCall_inmsg<<"tx_rpt="<<tx_rpt;
-
-        //if (id_0qe_1nw_2ne == 1) tx_rpt = "";//exist no update
-
-        if (id_0qe_1nw_2ne == 1)     //first upd if Now 1=Now
+        else tx_rpt = ""; //qDebug()<<"2="<<hisCall_inmsg<<"tx_rpt="<<tx_rpt;        
+		
+        if (id_0qe_1nw_2ne == 1) //first upd if Now 1=Now
         {
             QString prev_id_rpt = LsNow->model.item(row_now,7)->text();//qDebug()<<prev_id_rpt<<id_rpt;
+			if (!tx_rpt.isEmpty())// && id_rpt==prev_id_rpt
+			{   //qDebug()<<" IN RPT"<<hisCall_inmsg<<id_rpt<<prev_id_rpt<<"tx_rpt="<<tx_rpt;
+        		if (s_co_type==5) //Roundup type
+        		{
+        			if (prev_id_rpt=="0" || prev_id_rpt=="1" || prev_id_rpt=="2" || prev_id_rpt=="3" || prev_id_rpt=="4") tx_rpt="";		
+        		}
+        		/*else if (s_co_type==2 || s_co_type==4)//NA FD
+        		{
+        			if (prev_id_rpt=="2" || prev_id_rpt=="3" || prev_id_rpt=="4") tx_rpt="";		
+        		}*/
+        		else if(s_co_type==0 || s_co_type==3 || s_co_type==6)//0 and 6 and EU=3 type
+        		{
+        			if (prev_id_rpt=="1" || prev_id_rpt=="2" || prev_id_rpt=="3" || prev_id_rpt=="4") tx_rpt="";		
+        		} 
+        		//if (tx_rpt.isEmpty()) qDebug()<<"    Blocked SetRPT-TX ="<<hisCall_inmsg;
+        		//else qDebug()<<"    SetRPT-TX ="<<tx_rpt;				
+			}                                     
             if (hisCall_inmsg.contains("/")) LsNow->SetItem(row_now,0,hisCall_inmsg);//1.73 update if have slash during QSO
             if (!tx_rpt.isEmpty()) LsNow->SetItem(row_now,1,tx_rpt);//1.80 no update MyTxRptForHim
             if (!rpt_inmsg.isEmpty()) LsNow->SetItem(row_now,2,rpt_inmsg);
@@ -2843,12 +2884,17 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
             if (!hisLoc_inmsg.isEmpty()) LsNow->SetItem(row_now,4,hisLoc_inmsg);
             LsNow->SetItem(row_now,5,freq);
             LsNow->SetItem(row_now,7,id_rpt);
-            QString ttry = QString("%1").arg(QDateTime::currentDateTimeUtc().toTime_t());
+            //QString ttry = QString("%1").arg(QDateTime::currentDateTimeUtc().toTime_t());
+#if QT_VERSION >= QT_VERSION_CHECK(5, 8, 0)
+    		QString ttry = QString("%1").arg(QDateTime::currentDateTimeUtc().toSecsSinceEpoch());
+#else
+    		QString ttry = QString("%1").arg(QDateTime::currentDateTimeUtc().toTime_t());
+#endif            
             LsNow->SetItem(row_now,8,ttry);//reset time
             if (!sn_inmsg.isEmpty()) LsNow->SetItem(row_now,10,sn_inmsg);
             if (!arrl_exch_imsg.isEmpty()) LsNow->SetItem(row_now,11,arrl_exch_imsg);
 
-            //qDebug()<<"C_msg="<<current_msg<<current_msg.mid(current_msg.count()-4,4);
+            //qDebug()<<"C_msg="<<current_msg<<current_msg.mid(current_msg.size()-4,4);
             //qDebug()<<"RX= "<<LsNow->model.item(row_now,0)->text()<<"prev_id_rpt"<<prev_id_rpt<<"id_rpt"<<id_rpt;
             if (f_multi_answer_mod_std && s_co_id==15 && prev_id_rpt == "0" && id_rpt == "3")
             {
@@ -2919,7 +2965,7 @@ void MultiAnswerModW::DecListTextAll(QString tx_rpt,QString str,QString freq,boo
 void MultiAnswerModW::SetTextForAutoSeq(QStringList list_in)
 {
 #if !defined _TEST_MASF_
-    if (!list_in.isEmpty() && (s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.count()>9)//2.73 Dist Country
+    if (!list_in.isEmpty() && (s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.size()>9)//2.73 Dist Country
     {
         QString text_msg = list_in.at(4);
         QString tx_rpt = list_in.at(1);
@@ -2971,14 +3017,14 @@ void MultiAnswerModW::SetTextForAutoSeq(QStringList list_in)
             else l<<mc+" "+pf1+QString("%1").arg(i0)+sf+" "+rpt;
         }
     }
-    if (!list_in.isEmpty() && (s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.count()>9)//2.73 Dist Country
+    if (!list_in.isEmpty() && (s_mode==11 || s_mode==13 || s_mode==18 || allq65) && list_in.size()>9)//2.73 Dist Country
     {
         QString text_msg = list_in.at(4);
         QString tx_rpt = list_in.at(1);
         QString freq = list_in.at(9);//2.73 Dist Country
         QString hcap;//fictive
         QString hloc;//fictive
-        for (int i = 0; i < l.count(); ++i)
+        for (int i = 0; i < l.size(); ++i)
         {
             text_msg = l.at(i);//qDebug()<<"RX="<<text_msg;
             DecListTextAll(tx_rpt,text_msg,freq,false,hcap,hloc);//false f_double_click

@@ -199,7 +199,11 @@ void CpuWudget::ScanForCpus()
 #if defined _FREEBSDHV_
     QProcess cmd;
     cmd.setProcessChannelMode(QProcess::MergedChannels);
+	//#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)     
+    //cmd.startCommand("sysctl",QStringList() << "hw.ncpu");
+	//#else //qt6 
     cmd.start("sysctl",QStringList() << "hw.ncpu");
+	//#endif
     if (!cmd.waitForFinished()) return;
     QByteArray ba = cmd.readAll(); //hw.ncpu: 4
     QString res = QString(ba.data());
@@ -231,9 +235,10 @@ void CpuWudget::ScanForCpus()
     int cpu_count = 0;
     for (QStringList::iterator it =  Files.begin(); it != Files.end(); it++)
     {
-        QRegExp rx;
+        QRegularExpression rx;
         rx.setPattern("cpu(\\d+)");
-        if (rx.indexIn(*it) != -1) cpu_count++;
+        QRegularExpressionMatch match = rx.match(*it);
+        if (match.hasMatch()) cpu_count++;//if (rx.indexIn(*it) != -1) cpu_count++;
     }
     /*if (cpu_count <= MAX_H_DISPLY_CPU)
     {
