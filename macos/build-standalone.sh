@@ -10,7 +10,7 @@
 # Or via the .pro target:
 #   make standalone
 #
-# Prereqs: same as a regular build (qt@5, portaudio, fftw via Homebrew).
+# Prereqs: same as a regular build (Homebrew qt@5 or a Qt 6; portaudio, fftw via Homebrew).
 # Output: bin/MSHV.app — movable, redistributable to other Macs.
 #
 set -euo pipefail
@@ -33,6 +33,15 @@ fi
 # and the Qt platform plugin fails to load at runtime ("no Qt platform
 # plugin could be initialized" → abort()).
 BIN_ARCH="$(lipo -info "$BIN" 2>/dev/null | awk -F': ' '{print $NF}')"
+# `make standalone` passes the qmake that made the Makefile (MSHV_QMAKE, MSHV_macOS.pro). A Qt 6 build
+# deploys from that Qt: the default below is Homebrew qt@5, whose macdeployqt would put Qt 5 plugins
+# into a Qt 6 app (cut-release.sh on Qt 6, 2026-12-19). Qt 5 keeps the default. QT_ROOT set by the
+# caller (build-all-variants.sh) wins.
+if [[ -z "${QT_ROOT:-}" && -n "${MSHV_QMAKE:-}" && -x "${MSHV_QMAKE:-}" ]]; then
+    case "$("$MSHV_QMAKE" -query QT_VERSION 2>/dev/null)" in
+        6.*) QT_ROOT="$("$MSHV_QMAKE" -query QT_INSTALL_PREFIX)" ;;
+    esac
+fi
 case "$BIN_ARCH" in
     arm64)  QT_ROOT="${QT_ROOT:-/opt/homebrew/opt/qt@5}" ;;
     x86_64) QT_ROOT="${QT_ROOT:-/usr/local/opt/qt@5}" ;;
@@ -45,6 +54,15 @@ MACDEPLOYQT="$QT_ROOT/bin/macdeployqt"
 if [[ ! -x "$MACDEPLOYQT" ]]; then
     echo "error: macdeployqt not found at $MACDEPLOYQT" >&2
     echo "       (binary is $BIN_ARCH; expected Qt at $QT_ROOT)" >&2
+    exit 1
+fi
+# The executable and the Qt that deploys it must be the same Qt major (a direct run of this script on a
+# Qt 6 build, with no QT_ROOT, would otherwise deploy Homebrew qt@5).
+EXE_QT="$(otool -L "$BIN" | awk '/QtCore.framework/{for(i=1;i<=NF;i++) if($i=="version"){v=$(i+1)} } END{sub(/\..*/,"",v); print v}')"
+DEP_QT="$("$QT_ROOT/bin/qmake" -query QT_VERSION 2>/dev/null | cut -d. -f1 || true)"
+if [[ -n "$EXE_QT" && -n "$DEP_QT" && "$EXE_QT" != "$DEP_QT" ]]; then
+    echo "error: the executable is built with Qt $EXE_QT, but $QT_ROOT is Qt $DEP_QT." >&2
+    echo "       Run 'make standalone' (it passes the build's qmake), or set QT_ROOT to the build's Qt." >&2
     exit 1
 fi
 echo "==> using $QT_ROOT for $BIN_ARCH bundle"
@@ -144,7 +162,13 @@ embed_remaining() {
     done < <(otool -L "$target" | awk 'NR>1 {print $1}')
     return $rewrote_any
 }
-HB_LIB="${QT_ROOT%/opt/qt@5}/lib"
+# Homebrew's lib folder for @rpath dylibs. From a Homebrew qt@5 it is the prefix's lib; any other Qt
+# (the qt.io Qt 6, 2026-12-19) is not inside Homebrew, so take the prefix from the architecture.
+if [[ "$QT_ROOT" == */opt/qt@5 ]]; then
+    HB_LIB="${QT_ROOT%/opt/qt@5}/lib"
+else
+    case "$BIN_ARCH" in x86_64) HB_LIB=/usr/local/lib ;; *) HB_LIB=/opt/homebrew/lib ;; esac
+fi
 
 # Repair any "flat Qt ref" left behind by an earlier run of this script —
 # load paths like @executable_path/../Frameworks/QtCore that point at a
@@ -218,10 +242,46 @@ done
 #    detritus not allowed"). com.apple.provenance specifically is OS-
 #    managed and resists `xattr -d`. Bypass by ditto-copying to a clean
 #    sibling with --noextattr/--norsrc/--noacl, then swapping in place.
+# Run paths: a Qt that is not Homebrew's (qt.io Qt 6) builds the executable with an LC_RPATH to its own
+# lib folder (here on an external disk). macdeployqt adds @executable_path/../Frameworks but may leave the
+# build path; with it, the app would load Qt from that folder whenever it exists -- not self-contained,
+# and two copies of Qt in one process. Keep only bundle-relative run paths.
+echo "==> run paths"
+while read -r RP; do
+    case "$RP" in
+        @executable_path/*|@loader_path/*) ;;
+        *) echo "    removing run path outside the bundle: $RP"
+           install_name_tool -delete_rpath "$RP" "$BIN" ;;
+    esac
+done < <(otool -l "$BIN" | awk '/cmd LC_RPATH/{f=1} f&&/ path /{print $2; f=0}')
+if ! otool -l "$BIN" | awk '/cmd LC_RPATH/{f=1} f&&/ path /{print $2; f=0}' | /usr/bin/grep -qx '@executable_path/../Frameworks'; then
+    echo "    adding run path @executable_path/../Frameworks"
+    install_name_tool -add_rpath @executable_path/../Frameworks "$BIN"
+fi
+
+# Minimum macOS: the bundle cannot run below what its Qt needs (Qt 5.15 from Homebrew: 11.0; the qt.io
+# Qt 6.10: 13.0). Info.plist says 11.0; raise LSMinimumSystemVersion to QtCore's own minimum so an older
+# Mac shows "needs a newer macOS" instead of a crash at launch.
+QTCORE_BIN="$(ls "$FW"/QtCore.framework/Versions/*/QtCore 2>/dev/null | head -1)"
+if [[ -n "$QTCORE_BIN" ]]; then
+    QT_MINOS="$(vtool -show-build "$QTCORE_BIN" 2>/dev/null | awk '/minos/{print $2; exit}')"
+    PL_MINOS="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" 2>/dev/null || true)"
+    if [[ -n "$QT_MINOS" && -n "$PL_MINOS" ]] && \
+       [[ "$(printf '%s\n%s\n' "$QT_MINOS" "$PL_MINOS" | sort -V | tail -1)" != "$PL_MINOS" ]]; then
+        echo "==> LSMinimumSystemVersion $PL_MINOS -> $QT_MINOS (QtCore needs macOS $QT_MINOS)"
+        /usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion $QT_MINOS" "$APP/Contents/Info.plist"
+    fi
+fi
+
 echo "==> strip xattrs (clean ditto copy)"
 CLEAN="$APP.clean"
 rm -rf "$CLEAN"
-ditto --noextattr --norsrc --noacl "$APP" "$CLEAN"
+# A single-architecture executable gets single-architecture libraries: the qt.io Qt 6 frameworks are
+# universal, and ditto --arch drops the other half (fat files only; everything else is copied as is).
+case "$BIN_ARCH" in
+    arm64|x86_64) ditto --noextattr --norsrc --noacl --arch "$BIN_ARCH" "$APP" "$CLEAN" ;;
+    *)            ditto --noextattr --norsrc --noacl "$APP" "$CLEAN" ;;
+esac
 rm -rf "$APP"
 mv "$CLEAN" "$APP"
 
@@ -296,6 +356,13 @@ for LIB_PATH in "$FW"/*.dylib "$FW"/*.framework/Versions/*/[A-Z]*; do
     fi
 done
 [[ $LIB_LEAKS -eq 0 ]] && echo "  embedded libs: all clean"
+
+# Run paths and absolute references must stay inside the bundle or the system.
+RP_OUT="$(otool -l "$BIN" | awk '/cmd LC_RPATH/{f=1} f&&/ path /{print $2; f=0}' | /usr/bin/grep -v '^@' || true)"
+if [[ -n "$RP_OUT" ]]; then
+    echo "error: run path outside the bundle: $RP_OUT" >&2; exit 1
+fi
+echo "  run paths: bundle-relative only"
 
 # No Homebrew path is not enough: a bundle-relative reference to a file that
 # is not in the bundle fails just the same, at launch (2026-10-16, the missing

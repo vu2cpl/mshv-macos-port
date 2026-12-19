@@ -5,6 +5,8 @@ bin/MSHV.app.zip
 bin/MSHV
 Makefile
 .qmake.stash
+# Qt 6 qmake writes the static permission-plugin imports here (2026-12-19)
+*_plugin_import.cpp
 *.o
 *.moc
 moc_*

@@ -149,7 +149,9 @@ QMAKE_POST_LINK += ; \
 # .app runs on a Mac without Homebrew installed. See
 # macos/build-standalone.sh for the actual logic.
 standalone.target = standalone
-standalone.commands = $$Q_SRC/macos/build-standalone.sh
+# MSHV_QMAKE: the qmake that made this Makefile, so a Qt 6 build deploys its own Qt
+# (the script's default is Homebrew qt@5).
+standalone.commands = MSHV_QMAKE=$$shell_quote($$QMAKE_QMAKE) $$Q_SRC/macos/build-standalone.sh
 standalone.depends = first
 QMAKE_EXTRA_TARGETS += standalone
 

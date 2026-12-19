@@ -40,7 +40,12 @@ qt.io Qt for macOS is universal, so name the architecture:
 ```
 <Qt 6 dir>/macos/bin/qmake CONFIG+=sdk_no_version_check QMAKE_APPLE_DEVICE_ARCHS=arm64 MSHV_macOS.pro
 make -j8
+make standalone
 ```
+
+`make standalone` embeds the Qt the Makefile was made with (it passes that qmake to
+`macos/build-standalone.sh`; run on its own, the script defaults to Homebrew qt@5 and refuses a
+Qt 6 executable). A Qt 6.10 bundle needs macOS 13 or later, and its `Info.plist` says so.
 
 Output: `bin/MSHV.app`. Self-contained — bundle is movable anywhere
 including `/Applications/`. User state lives in
