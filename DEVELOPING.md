@@ -104,8 +104,9 @@ make -j8           # produces bin/MSHV.app linked to Homebrew Qt
 make standalone    # embeds Qt frameworks, ad-hoc signs, ready for /Applications
 ```
 
-Qt 6 builds too (6.10.1 tested, command in `MACOS_PORT_README.md`). A Qt 6
-build that leaves your Mac must say **Qt6** in its file name (LZ2HV's rule).
+Releases are built with Qt 6 since mac14 (6.10.1, command in
+`MACOS_PORT_README.md`); Qt 5.15 still builds. A Qt 6 build that leaves your
+Mac must say **Qt6** in its file name (LZ2HV's rule).
 
 `make standalone` is **idempotent** but doesn't refresh the binary —
 it operates on whatever's currently in `bin/MSHV.app`. If you

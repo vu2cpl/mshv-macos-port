@@ -6,8 +6,9 @@ is a Mac-only port that tracks his upstream releases.
 
 Decodes and operates **FT8, FT4, FT2, MSK144, JT65 A/B/C, JT6M,
 PI4, FSK441/315, ISCAT, Q65 A/B/C/D**, and MA (Multi-Answer) modes
-on macOS 11 or later. A prebuilt, notarised **Apple Silicon** (arm64)
-bundle is attached to each release, as a DMG and as a zip.
+on macOS 13 (Ventura) or later. A prebuilt, notarised **Apple Silicon**
+(arm64) bundle is attached to each release, as a DMG and as a zip. On
+macOS 11 or 12, use **mac13**, the last release built with Qt 5.
 
 FT2 was created by Martino Merola IU8LMC (ARI Caserta), with Salvatore
 Raccampo 9H1SR as lead C++ developer; it first went on air in Decodium
@@ -28,11 +29,16 @@ Pre-built bundles are attached to each release on the
 One download per release. Releases after mac10 carry an Apple Silicon
 bundle:
 
-- **`MSHV-macOS-AppleSilicon.dmg`** — recommended. Double-click, drag
+- **`MSHV-macOS-AppleSilicon-Qt6.dmg`** — recommended. Double-click, drag
   **MSHV** onto **Applications**, eject. A disk image is mounted rather
   than unpacked, so it opens correctly whatever tools you have.
-- `MSHV-macOS-AppleSilicon.app.zip` — the same app as a zip. Unpack it by
-  double-clicking it in the Finder.
+- `MSHV-macOS-AppleSilicon-Qt6.app.zip` — the same app as a zip. Unpack it
+  by double-clicking it in the Finder.
+
+From mac14 the app is built with Qt 6, so it needs **macOS 13 (Ventura)
+or later**, and the file names end in **-Qt6**: LZ2HV's rule says a Qt 6
+build of MSHV says so in its file name. On macOS 11 or 12, download
+**mac13** (`MSHV-macOS-AppleSilicon.dmg`, built with Qt 5).
 
 Releases up to mac10 carry the same two files as a **universal** bundle
 (`MSHV-macOS-universal.dmg` / `.app.zip`, Apple Silicon and Intel in the
@@ -147,10 +153,10 @@ make standalone   # embeds Qt frameworks, signs the bundle
 
 Output: `bin/MSHV.app`. Movable to `/Applications/`.
 
-Qt 6 also builds this tree (6.10.1 tested); see
-[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. If you give
-a Qt 6 build to anyone, say **Qt6** in its file name: that is LZ2HV's rule
-for MSHV builds made with Qt 6.
+Releases are built with Qt 6 since mac14 (6.10.1); see
+[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. Qt 5.15, as
+above, still builds. If you give a Qt 6 build to anyone, say **Qt6** in its
+file name: that is LZ2HV's rule for MSHV builds made with Qt 6.
 
 For the rebase workflow, conflict-likely files when LZ2HV releases a
 new version, and architecture notes (PortAudio backend, Library state

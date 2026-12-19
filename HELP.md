@@ -58,8 +58,13 @@ carry one Apple Silicon bundle, as a DMG and as a zip:
 
 | File | |
 |---|---|
-| [`MSHV-macOS-AppleSilicon.dmg`](../../releases) | **Recommended.** Double-click, drag **MSHV** onto **Applications**, eject. |
-| [`MSHV-macOS-AppleSilicon.app.zip`](../../releases) | The same app as a zip. Unpack it by double-clicking it in the Finder. |
+| [`MSHV-macOS-AppleSilicon-Qt6.dmg`](../../releases) | **Recommended.** Double-click, drag **MSHV** onto **Applications**, eject. |
+| [`MSHV-macOS-AppleSilicon-Qt6.app.zip`](../../releases) | The same app as a zip. Unpack it by double-clicking it in the Finder. |
+
+**macOS 13 (Ventura) or later** from mac14: it is built with Qt 6, which is
+also why the file names end in **-Qt6** (LZ2HV's rule for Qt 6 builds). On
+macOS 11 or 12, download **mac13** (`MSHV-macOS-AppleSilicon.dmg`, built
+with Qt 5).
 
 **Intel Mac:** download **mac10** (re-issued 2026-09-12) — the last
 universal release, Apple Silicon and Intel in one app, files named
@@ -446,10 +451,10 @@ make -j8
 make standalone   # creates the self-contained .app
 ```
 
-Qt 6 also builds this tree (6.10.1 tested); see
-[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. If you give
-a Qt 6 build to anyone, say **Qt6** in its file name: that is LZ2HV's rule
-for MSHV builds made with Qt 6.
+Releases are built with Qt 6 since mac14 (6.10.1); see
+[`MACOS_PORT_README.md`](MACOS_PORT_README.md) for the command. Qt 5.15, as
+above, still builds. If you give a Qt 6 build to anyone, say **Qt6** in its
+file name: that is LZ2HV's rule for MSHV builds made with Qt 6.
 
 For the full build / release / notarise workflow (Apple Silicon only
 since mac11; mac10 was the last universal release), see
